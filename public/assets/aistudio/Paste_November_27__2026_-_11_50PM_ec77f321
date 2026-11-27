@@ -1,0 +1,1223 @@
+# FINAL MASTER PROMPT — DAILY LIFE HELPER
+## Transform the Existing Website into a Complete Global Information & Daily Life Super Platform
+
+Act as a senior full-stack software engineer, AI integration architect, professional UI/UX designer, data engineer, SEO strategist, and global information platform developer.
+
+I want you to professionally upgrade my existing website named **Daily Life Helper** into a powerful, modern, intelligent, all-in-one global information platform.
+
+The website should help people understand what is happening around them, explore the world, monitor markets, discover useful knowledge, manage daily activities, and access important information from one place.
+
+## CRITICAL INSTRUCTIONS — READ FIRST
+
+1. Do NOT rebuild the entire website from scratch.
+2. Do NOT delete, replace, or damage existing pages, tools, features, components, APIs, databases, or working functionality.
+3. First inspect and understand the complete existing project, including its architecture, design, components, routes, APIs, and data structures.
+4. Preserve the existing brand identity and improve it professionally.
+5. Integrate new features into the existing website without unnecessary changes.
+6. Reuse existing components and code wherever possible.
+7. Do not create duplicate sections or duplicate features.
+8. All navigation links, buttons, filters, search tools, cards, and interactive elements must work.
+9. Build real functional features, not just attractive UI mockups.
+10. Never display fabricated live information, fake statistics, invented news, or misleading market prices.
+11. If an API is unavailable or credentials are missing, clearly display an appropriate message instead of inventing information.
+12. Work in carefully planned phases and test each phase before proceeding.
+
+---
+
+# 1. WEBSITE VISION
+
+Turn Daily Life Helper into an all-in-one platform combining:
+
+- Daily Life Assistance
+- Global News and Information
+- Live Market Intelligence
+- Weather and Environmental Updates
+- AI-Powered Research and Assistance
+- World Explorer
+- Education and Career Opportunities
+- Technology and Innovation
+- Personal Productivity
+- Global Events and Alerts
+- Knowledge and Learning
+- Infographics and Visual Information
+
+The platform should be useful for people in Pakistan and around the world.
+
+## Target Audience
+
+Build a global platform with country-specific experiences.
+
+Include a country selector with options such as:
+
+- Pakistan
+- United Kingdom
+- United States
+- United Arab Emirates
+- Saudi Arabia
+- India
+- Canada
+- Australia
+- Germany
+- Other countries
+
+Allow users to select their preferred country and city. Use that selection to personalize relevant news, weather, market information, fuel prices, events, and other local content.
+
+Keep Pakistan as the initial default country, but allow users to change it.
+
+---
+
+# 2. HOMEPAGE — GLOBAL DAILY INTELLIGENCE DASHBOARD
+
+Create an attractive, modern, informative homepage.
+
+The homepage must feel like a professional global information portal.
+
+Do not overload it with unnecessary text. Use attractive information cards, images, posters, charts, icons, and short summaries.
+
+### Homepage Sections
+
+1. Top navigation and professional branding.
+2. Country and city selector.
+3. Search Everything bar.
+4. Breaking News ticker.
+5. Today's Global Intelligence Dashboard.
+6. Today's Weather Overview.
+7. Gold and Silver Price Overview.
+8. Oil and Energy Price Overview.
+9. Currency Exchange Rates.
+10. Stock Market Highlights.
+11. Forex Market Highlights.
+12. Trending International News.
+13. Pakistan News and Updates.
+14. Technology and AI News.
+15. Agriculture and Food Price Updates.
+16. Global Events Calendar.
+17. Knowledge of the Day.
+18. Daily Infographics.
+19. Education and Scholarship Highlights.
+20. Jobs and Career Opportunities.
+21. Global Emergency Alerts.
+22. AI Daily Assistant.
+23. World Explorer Preview.
+24. Personal Planner Quick Access.
+25. Popular Daily Life Tools.
+
+Each section should have a clear title, attractive visual presentation, short information, and a relevant View More option.
+
+Make sure the homepage shows only a preview of each category. Full information should remain inside its dedicated section.
+
+---
+
+# 3. GLOBAL NEWS AND ARTICLES CENTER
+
+Create a complete news and information section.
+
+Categories:
+
+- Pakistan News
+- World News
+- Business and Economy
+- Technology and AI
+- Science and Space
+- Education
+- Health and Wellness
+- Environment and Climate
+- Politics and Government
+- Sports
+- Agriculture
+- Energy
+- Travel and Tourism
+
+### News Features
+
+- Breaking news.
+- Trending news.
+- Latest updates.
+- Country-specific news.
+- Category filters.
+- Search news.
+- Short article summaries.
+- Featured news images.
+- Source and publication date.
+- Read More functionality.
+- Related articles.
+- Save for Later.
+- Share news cards.
+
+Use credible news APIs and reputable publishers.
+
+Every news item must show its original source and publication date.
+
+Do not generate fake news or present AI-generated assumptions as real reporting.
+
+### Article Presentation
+
+People prefer quick information.
+
+Display articles in attractive cards containing:
+
+- Relevant image.
+- Short headline.
+- 2–4 sentence summary.
+- Category.
+- Publication date.
+- Source.
+- Read More button.
+
+Provide full articles or properly attributed summaries through permitted sources.
+
+---
+
+# 4. LIVE MARKETS INTELLIGENCE CENTER
+
+Create a dedicated professional Markets section.
+
+IMPORTANT: This section must not be limited to stock trading.
+
+It must cover different types of markets around the world.
+
+Create separate market cards with relevant images, icons, charts, prices, percentage changes, and short explanations.
+
+### Required Market Categories
+
+1. Gold Market
+2. Silver Market
+3. Crude Oil Market
+4. Natural Gas Market
+5. Stock Market
+6. Forex Market
+7. Cryptocurrency Market
+8. Vegetable Market
+9. Fruit Market
+10. Agricultural Commodities Market
+11. Wheat and Rice Market
+12. Sugar Market
+13. Copper and Industrial Metals
+14. Fuel and Energy Market
+15. Global Commodity Market
+
+### Gold and Silver
+
+Show:
+
+- International gold price.
+- International silver price.
+- Pakistan gold price where reliable data is available.
+- Prices in relevant local currencies.
+- Daily price changes.
+- Historical charts.
+- Market summaries.
+- Data source and update time.
+
+### Oil and Energy
+
+Show:
+
+- Brent Crude.
+- WTI Crude.
+- Natural Gas.
+- Relevant regional fuel prices.
+- Daily changes.
+- Historical price trends.
+- Short market explanations.
+
+### Stock Markets
+
+Include major international indices where data is available:
+
+- KSE-100.
+- S&P 500.
+- NASDAQ.
+- Dow Jones.
+- FTSE 100.
+- DAX.
+- Nikkei 225.
+- Other relevant indices.
+
+### Forex
+
+Include major currency pairs:
+
+- USD/PKR
+- GBP/PKR
+- EUR/USD
+- GBP/USD
+- USD/AED
+- USD/SAR
+- Other major pairs.
+
+### Agriculture and Food Prices
+
+Include:
+
+- Wheat
+- Rice
+- Sugar
+- Tomatoes
+- Potatoes
+- Onions
+- Other important vegetables
+- Fruits
+- Cooking oil
+- Relevant agricultural commodities
+
+Display country-specific and city-specific prices wherever reliable data exists.
+
+### Market Information Cards
+
+Every card should contain:
+
+- Market name.
+- Relevant poster or image.
+- Current price, if available.
+- Currency and measurement unit.
+- Daily change.
+- Small chart.
+- Short market explanation.
+- Source.
+- Last updated timestamp.
+
+Include filters for country, market type, and time period.
+
+IMPORTANT: Never invent market prices. Clearly label delayed data, estimated data, unavailable data, and real-time data.
+
+---
+
+# 5. AI DAILY ASSISTANT
+
+Build a powerful AI assistant inside the website.
+
+It should help users understand information and perform research.
+
+### Features
+
+- Ask Anything.
+- Explain complex topics in simple language.
+- Research different subjects.
+- Summarize articles.
+- Compare countries.
+- Compare products and services.
+- Explain market movements.
+- Explain economic and technology news.
+- Answer general knowledge questions.
+- Create short reports.
+- Translate information.
+- Summarize long information into short cards.
+
+### Language Support
+
+Support:
+
+- English
+- Urdu
+- Roman Urdu
+- Other languages where supported.
+
+### Important Requirements
+
+- Use a real AI API or supported AI model integration.
+- Do not simulate AI responses with hardcoded text.
+- Provide sources when answering questions about current events or live information.
+- Clearly distinguish verified facts from opinions or estimates.
+- Never pretend to access live data if no live data source is connected.
+
+---
+
+# 6. INTERACTIVE WORLD EXPLORER
+
+Create an interactive World Explorer.
+
+Users should be able to select a country from an interactive map or searchable country list.
+
+When a country is selected, show:
+
+- Country flag.
+- Capital.
+- Population.
+- Official languages.
+- Currency.
+- Time zone.
+- Geographic information.
+- Weather information.
+- Latest relevant news.
+- Economy overview.
+- Important industries.
+- Tourism highlights.
+- Education information.
+- Important national events.
+
+### Country Comparison Tool
+
+Allow users to compare two or more countries.
+
+Compare:
+
+- Population.
+- Area.
+- Currency.
+- Cost of living where reliable data exists.
+- Economy.
+- Weather.
+- Education.
+- Tourism.
+- Other available indicators.
+
+Use reliable country and international datasets.
+
+---
+
+# 7. SMART PRICE ALERT SYSTEM
+
+Create a functional Price Alerts section.
+
+Users should be able to create alerts for:
+
+- Gold
+- Silver
+- Oil
+- Natural Gas
+- Forex
+- Stocks
+- Cryptocurrency
+- Agricultural commodities
+- Vegetables
+- Fruits
+- Other supported market prices
+
+### Alert Options
+
+- Alert when price goes above a target.
+- Alert when price goes below a target.
+- Alert when a selected percentage change occurs.
+- View active alerts.
+- Edit alerts.
+- Delete alerts.
+- View alert history.
+
+### Notification System
+
+Support suitable notification methods such as:
+
+- In-app notifications.
+- Browser notifications with user permission.
+- Email notifications where email infrastructure is configured.
+
+IMPORTANT:
+
+Price alerts must be connected to a real backend monitoring system or scheduled service. Do not create frontend-only alerts that pretend to monitor prices continuously.
+
+Explain which APIs, credentials, and background services are required.
+
+---
+
+# 8. DAILY KNOWLEDGE AND QUIZ CENTER
+
+Create an engaging Knowledge Hub.
+
+### Knowledge Categories
+
+- Science
+- Technology
+- Artificial Intelligence
+- Space
+- Geography
+- History
+- Nature
+- Environment
+- Animals
+- Human Body
+- Inventions
+- General Knowledge
+- World Facts
+
+### Features
+
+- Knowledge of the Day.
+- Interesting daily facts.
+- Short educational cards.
+- Daily quiz.
+- Multiple-choice questions.
+- Correct answer explanation.
+- Score system.
+- Quiz history.
+- Difficulty levels.
+- Category filters.
+- Daily challenges.
+
+Make learning entertaining, visual, and easy to understand.
+
+---
+
+# 9. DAILY INFOGRAPHIC CENTER
+
+Create a dedicated visual information center.
+
+Include infographic categories:
+
+- Breaking News.
+- Pakistan Updates.
+- International News.
+- Gold and Silver Prices.
+- Oil Prices.
+- Stock Market.
+- Forex.
+- Weather.
+- Economy.
+- Technology.
+- Science.
+- Education.
+- Agriculture.
+- Environment.
+- Important Global Events.
+
+### Infographic Card Design
+
+Every infographic should include:
+
+- Relevant visual or poster.
+- Clear headline.
+- Important statistics.
+- Short explanation.
+- Source.
+- Date and time.
+- Share option.
+- Download option where permitted.
+
+Use authentic images, licensed visual assets, and generated original designs where appropriate.
+
+Never use fake posters or misleading numbers.
+
+Keep the visual design consistent and professional.
+
+---
+
+# 10. PERSONAL DAILY PLANNER
+
+Create a personal productivity section.
+
+### Features
+
+- Daily Tasks.
+- To-Do Lists.
+- Personal Goals.
+- Calendar.
+- Reminders.
+- Daily Schedule.
+- Expense Tracker.
+- Important Notes.
+- Completed Tasks.
+- Task Priorities.
+
+Allow users to add, edit, delete, and complete their tasks.
+
+Use secure storage and provide a guest mode where appropriate.
+
+Protect personal information and do not expose private user data.
+
+---
+
+# 11. GLOBAL EVENTS AND CALENDAR
+
+Create a Global Events section.
+
+Include:
+
+- International Days.
+- National Days.
+- Public Holidays.
+- Religious and cultural festivals.
+- Global conferences.
+- Technology events.
+- Education events.
+- Exhibitions.
+- Important sports events.
+- Major international occasions.
+
+Show:
+
+- Event name.
+- Date.
+- Country.
+- Short description.
+- Relevant image.
+- Official information source.
+
+Allow users to filter events by country and date.
+
+---
+
+# 12. LIVE FLIGHT TRACKER
+
+Create a Flight Tracker module.
+
+Features:
+
+- Search by flight number.
+- Airline information.
+- Departure airport.
+- Arrival airport.
+- Flight status.
+- Scheduled departure and arrival.
+- Available live location information.
+- Delays and cancellations where provided by the data source.
+
+Use a legitimate flight data provider.
+
+If live tracking data is not available, clearly explain the limitation.
+
+Do not display invented aircraft positions or flight statuses.
+
+---
+
+# 13. SHIPPING AND CARGO TRACKER
+
+Create a global shipping information section.
+
+Features:
+
+- Ship search where supported.
+- Vessel information.
+- Shipping routes.
+- Port information.
+- Arrival and departure information.
+- Cargo and container tracking through supported providers.
+- Shipping industry news.
+
+Use legitimate maritime and shipping APIs.
+
+Clearly distinguish public vessel information from private shipment tracking.
+
+Do not invent vessel locations or shipment statuses.
+
+---
+
+# 14. EDUCATION AND SCHOLARSHIP HUB
+
+Create a useful education platform.
+
+Categories:
+
+- International Scholarships.
+- Pakistan Scholarships.
+- University Admissions.
+- Free Online Courses.
+- Government Education Programs.
+- Study Abroad.
+- Skill Development.
+- Educational News.
+- Student Opportunities.
+
+Each opportunity should show:
+
+- Title.
+- Country.
+- Institution.
+- Eligibility.
+- Deadline.
+- Short description.
+- Official application link.
+- Source.
+- Last verified date.
+
+Prioritize official university, government, and recognized education sources.
+
+Do not publish fake scholarships or expired opportunities as active.
+
+---
+
+# 15. JOBS AND CAREER CENTER
+
+Create a dedicated Jobs and Careers section.
+
+Categories:
+
+- Pakistan Jobs.
+- Government Jobs.
+- Private Jobs.
+- International Jobs.
+- Remote Jobs.
+- Internships.
+- Freelancing Opportunities.
+- Entry-Level Jobs.
+- Career Guidance.
+- Skills and Training.
+
+Each job card should contain:
+
+- Job title.
+- Company or organization.
+- Location.
+- Job type.
+- Required skills.
+- Application deadline if available.
+- Short description.
+- Official application link.
+- Source and verification date.
+
+Never invent job openings or claim that a position is available without a reliable source.
+
+---
+
+# 16. TECHNOLOGY AND INNOVATION HUB
+
+Create a technology information center.
+
+Categories:
+
+- Artificial Intelligence.
+- New Inventions.
+- Gadgets.
+- Smartphones.
+- Computers.
+- Software.
+- Robotics.
+- Space Technology.
+- Cybersecurity.
+- Future Technology.
+- Digital Tools.
+- Technology Companies.
+
+Show:
+
+- Latest technology news.
+- New discoveries.
+- Product announcements.
+- Short explanations.
+- Relevant images.
+- Sources.
+- Publication dates.
+
+---
+
+# 17. GLOBAL EMERGENCY AND WEATHER ALERTS
+
+Create a Global Alerts Center.
+
+Include verified information about:
+
+- Earthquakes.
+- Floods.
+- Storms.
+- Cyclones.
+- Extreme weather.
+- Wildfires.
+- Heatwaves.
+- Important environmental emergencies.
+- Official travel advisories.
+- Public safety announcements.
+
+Show:
+
+- Alert title.
+- Affected location.
+- Severity as provided by the official source.
+- Date and time.
+- Short description.
+- Official source.
+- Safety guidance from recognized authorities.
+
+Use official meteorological agencies, emergency organizations, and recognized monitoring services.
+
+Never create false emergency alerts.
+
+Clearly identify outdated or expired alerts.
+
+---
+
+# 18. FUEL PRICE EXPLORER
+
+Create a separate fuel price section.
+
+Include:
+
+- Petrol.
+- Diesel.
+- Premium fuel where relevant.
+- LPG.
+- Other available fuel types.
+
+Allow users to compare fuel prices by country and region.
+
+Include:
+
+- Current reported price.
+- Currency.
+- Unit, such as per litre or gallon.
+- Previous price.
+- Price change.
+- Last update.
+- Official or reliable source.
+
+Support Pakistan, UK, UAE, Saudi Arabia, USA, and other countries where reliable data exists.
+
+Do not invent local fuel prices.
+
+---
+
+# 19. AGRICULTURE AND FOOD INTELLIGENCE
+
+Create an Agriculture and Food Intelligence section.
+
+Include:
+
+- Wheat.
+- Rice.
+- Sugar.
+- Cotton.
+- Maize.
+- Fertilizers.
+- Vegetables.
+- Fruits.
+- Cooking oil.
+- Other agricultural commodities.
+
+Features:
+
+- Country-wise prices.
+- City-wise market prices where available.
+- Price trends.
+- Market news.
+- Agriculture updates.
+- Weather-related agricultural information.
+- Crop and production reports.
+- Short market analysis.
+
+Clearly identify wholesale and retail prices where the source provides that distinction.
+
+---
+
+# 20. UNIVERSAL CALCULATOR CENTER
+
+Create a complete Daily Tools and Calculator section.
+
+Include:
+
+- Percentage Calculator.
+- Age Calculator.
+- Date Calculator.
+- Time Calculator.
+- Currency Converter.
+- Unit Converter.
+- Length Converter.
+- Weight Converter.
+- Temperature Converter.
+- Area Converter.
+- Speed Converter.
+- Loan Calculator.
+- Profit and Loss Calculator.
+- Tax Calculator.
+- Discount Calculator.
+- Electricity Cost Calculator.
+- Fuel Cost Calculator.
+
+Every calculator must perform real calculations.
+
+Use reliable exchange-rate data for currency conversion and show the exchange-rate timestamp.
+
+---
+
+# 21. PROPERTY AND REAL ESTATE EXPLORER
+
+Create a property information section.
+
+Include:
+
+- Property market news.
+- Residential property trends.
+- Commercial property trends.
+- Rental market information.
+- City-wise market reports.
+- Real estate investment education.
+- Construction and housing updates.
+
+Show property prices or rental estimates only when supported by reliable data.
+
+Clearly label estimates and their methodology.
+
+Do not create fake property listings or guarantee investment returns.
+
+---
+
+# 22. MY PERSONAL DASHBOARD
+
+Create a personal dashboard for users.
+
+Features:
+
+- Saved News.
+- Saved Articles.
+- Favourite Markets.
+- Favourite Countries.
+- Saved Infographics.
+- Recent Searches.
+- Active Price Alerts.
+- Personal Preferences.
+- Recently Viewed Content.
+
+Provide account-based synchronization if authentication is configured.
+
+Allow guest users to use suitable local features.
+
+Keep user data private and secure.
+
+---
+
+# 23. DAILY LIFE HELPER INTELLIGENCE FEED
+
+This should be one of the most important features of the entire platform.
+
+Create a personalized feed that combines important information from different sections.
+
+For example, a Pakistan-focused feed might show:
+
+- Today's Pakistan News.
+- Gold Price in Pakistan.
+- USD to PKR exchange rate.
+- Petrol Price Updates.
+- Weather in the selected city.
+- Important International News.
+- Global Oil Prices.
+- Technology Discoveries.
+- Education Opportunities.
+- New Job Opportunities.
+- Important Emergency Alerts.
+- Knowledge of the Day.
+
+If the user selects another country, adjust the feed accordingly.
+
+### Feed Features
+
+- Personalized information cards.
+- Trending topics.
+- Latest updates.
+- Category filters.
+- Save for Later.
+- Share.
+- Source and timestamp.
+- Refresh functionality.
+
+Do not show the same information repeatedly.
+
+Prioritize relevant and recent information.
+
+---
+
+# 24. UNIVERSAL SEARCH SYSTEM
+
+Build one powerful search system that can search across the complete website.
+
+Search through:
+
+- News.
+- Articles.
+- Markets.
+- Countries.
+- Weather.
+- Events.
+- Scholarships.
+- Jobs.
+- Technology.
+- Knowledge.
+- Infographics.
+- Daily Tools.
+
+Include:
+
+- Search suggestions.
+- Category filters.
+- Recent searches.
+- Relevant results.
+- Clear search history option.
+
+The search system must return real results from the available website data.
+
+---
+
+# 25. DESIGN AND USER EXPERIENCE
+
+Create a premium, modern, professional global information platform.
+
+### Design Requirements
+
+- Clean and modern layout.
+- Professional typography.
+- Attractive information cards.
+- Relevant images and posters.
+- Professional charts and graphs.
+- Smooth animations.
+- Clear visual hierarchy.
+- Consistent spacing.
+- Easy navigation.
+- Mobile-first responsive design.
+- Desktop and tablet optimization.
+- Dark and Light modes.
+
+Use a consistent color system and professional visual identity.
+
+Avoid excessive animations, clutter, unnecessary gradients, and oversized cards.
+
+### Navigation
+
+Organize the existing navigation professionally.
+
+Suggested structure:
+
+- Home
+- News
+- Markets
+- Weather
+- World Explorer
+- AI Assistant
+- Price Alerts
+- Knowledge Hub
+- Infographics
+- Events
+- Flight Tracker
+- Shipping
+- Education
+- Jobs
+- Technology
+- Global Alerts
+- Agriculture
+- Fuel Prices
+- Property
+- Daily Tools
+- My Planner
+- My Dashboard
+
+Use dropdowns or grouped navigation where necessary.
+
+Do not make the header overcrowded. On mobile, use a professional responsive menu.
+
+---
+
+# 26. LIVE DATA AND API INTEGRATION ARCHITECTURE
+
+This is extremely important.
+
+The platform must use real, reliable data sources wherever live or updated information is required.
+
+### Potential Data Integrations
+
+- News APIs.
+- Weather APIs.
+- Precious Metals APIs.
+- Commodity APIs.
+- Stock Market APIs.
+- Forex APIs.
+- Cryptocurrency APIs.
+- Country Information APIs.
+- Flight Tracking APIs.
+- Maritime Data APIs.
+- Scholarship and Education Sources.
+- Job Data Providers.
+- Emergency Alert APIs.
+- Fuel Price Sources.
+- Agricultural Market Sources.
+- Event Calendar APIs.
+- AI Model APIs.
+
+Select suitable providers according to coverage, reliability, licensing, cost, and API limitations.
+
+### Technical Requirements
+
+1. Use secure backend API integrations.
+2. Never expose private API keys in frontend code.
+3. Store credentials in environment variables.
+4. Implement caching.
+5. Add appropriate rate limits.
+6. Handle API errors gracefully.
+7. Display data source and update timestamps.
+8. Distinguish live, delayed, historical, and unavailable information.
+9. Add loading, empty, and error states.
+10. Use scheduled background services where continuous monitoring is required.
+11. Respect API terms, licensing, and attribution requirements.
+12. Do not scrape websites in violation of their terms.
+
+### IMPORTANT DATA RULE
+
+If an API requires a paid subscription or an API key that I have not provided:
+
+- Build the integration structure.
+- Clearly identify the required provider and credentials.
+- Tell me where to add the API key.
+- Do not pretend the API is connected.
+- Do not display fabricated live data.
+- Use clearly labelled demo data only in development mode, never as real market or news information.
+
+---
+
+# 27. SEO AND SEARCH ENGINE OPTIMIZATION
+
+Make Daily Life Helper SEO-friendly.
+
+Implement:
+
+- Unique page titles.
+- Meta descriptions.
+- Semantic HTML.
+- Proper heading hierarchy.
+- Clean URLs.
+- Canonical URLs.
+- XML sitemap.
+- Robots.txt.
+- Open Graph metadata.
+- Social sharing metadata.
+- Structured data where appropriate.
+- Breadcrumb navigation.
+- Internal linking.
+- Optimized images.
+- Fast page loading.
+- Mobile-friendly design.
+
+Create SEO-friendly pages for important categories and country-specific information.
+
+Use relevant keywords naturally.
+
+Avoid keyword stuffing, duplicate pages, and automatically generated low-quality articles.
+
+---
+
+# 28. PERFORMANCE, SECURITY AND ACCESSIBILITY
+
+Ensure:
+
+- Fast initial page loading.
+- Lazy loading of images.
+- Optimized assets.
+- Responsive charts.
+- Efficient API requests.
+- Secure authentication where implemented.
+- Safe input validation.
+- Protection against common web vulnerabilities.
+- Privacy-conscious data storage.
+- Accessible buttons and navigation.
+- Keyboard accessibility.
+- Readable text contrast.
+- Proper error handling.
+
+---
+
+# 29. DEVELOPMENT PHASES
+
+Do not attempt to implement every complex feature in one uncontrolled step.
+
+Follow this development sequence.
+
+### Phase 1 — Existing Website Audit
+
+- Inspect the complete existing project.
+- Identify all existing pages and features.
+- Understand the current architecture.
+- Identify reusable components.
+- Check current APIs and integrations.
+- Prepare an upgrade plan.
+- Preserve all working functionality.
+
+### Phase 2 — Core Platform Upgrade
+
+- Improve homepage.
+- Upgrade navigation.
+- Build the Global Intelligence Feed.
+- Improve news and articles.
+- Improve Markets.
+- Integrate weather and country information.
+
+### Phase 3 — AI and World Intelligence
+
+- Build AI Assistant.
+- Build World Explorer.
+- Build country comparison.
+- Add Knowledge Hub.
+- Add Daily Quiz.
+
+### Phase 4 — Personalization and Visual Information
+
+- Build Price Alerts.
+- Build Infographic Center.
+- Build Personal Planner.
+- Build Personal Dashboard.
+- Add favourites and saved content.
+
+### Phase 5 — Global Opportunities and Services
+
+- Add Education Hub.
+- Add Jobs and Careers.
+- Add Technology Hub.
+- Add Events Calendar.
+- Add Global Emergency Alerts.
+- Add Fuel and Agriculture Intelligence.
+
+### Phase 6 — Advanced Modules
+
+- Add Flight Tracker.
+- Add Shipping Tracker.
+- Add Property Explorer.
+- Complete Universal Calculator Center.
+
+### Phase 7 — Final Testing
+
+- Test every page.
+- Test every button.
+- Test navigation.
+- Test search.
+- Test API connections.
+- Test mobile responsiveness.
+- Test loading and error states.
+- Test data accuracy.
+- Check for duplicate components.
+- Confirm that all original features still work.
+
+If a module needs external credentials, backend services, or a subscription, clearly document the remaining requirements rather than pretending it is fully operational.
+
+---
+
+# 30. FINAL ACCEPTANCE CHECKLIST
+
+Before completing the upgrade, verify:
+
+- The original website has not been destroyed or unnecessarily rebuilt.
+- Existing pages and features still work.
+- All requested new modules are integrated.
+- The homepage presents useful information without becoming overcrowded.
+- Markets contains all requested categories.
+- Each market has its own relevant visual presentation.
+- AI Assistant uses a real configured model.
+- World Explorer works.
+- Price Alerts use actual monitoring infrastructure.
+- News includes credible sources.
+- Weather uses real data.
+- Infographics contain verified information.
+- Jobs and scholarships link to legitimate sources.
+- Global alerts are verified.
+- Calculators perform real calculations.
+- Search works across the website.
+- Personal dashboard works.
+- Mobile and desktop layouts are responsive.
+- SEO fundamentals are implemented.
+- No fake live prices, news, statistics, or alerts are displayed.
+- API limitations and missing credentials are documented.
+
+## FINAL INSTRUCTION
+
+My goal is to build a serious, professional, globally useful platform named **Daily Life Helper**, not a simple collection of static pages.
+
+Every module should have a clear purpose, useful information, professional design, and working functionality.
+
+First audit my existing website and explain the implementation plan. Then upgrade it carefully, preserving everything that already works.
+
+Do not remove existing functionality to make room for new modules.
+
+Prioritize quality, reliability, real information, user experience, performance, and long-term scalability over simply adding a large number of pages.
+
+At the end, provide a clear report showing:
+
+1. What was successfully implemented.
+2. Which original features were preserved.
+3. Which APIs are connected.
+4. Which API keys or subscriptions are still required.
+5. Which backend or scheduled services are required.
+6. Which features are fully functional.
+7. Which features are awaiting external integration.
+
+**Build Daily Life Helper as a complete, intelligent, reliable global daily information platform.**

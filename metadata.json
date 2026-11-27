@@ -1,0 +1,6 @@
+{
+  "name": "Daily Life Helper",
+  "description": "Your Everyday Information Companion — global weather forecasts, market and commodity prices, currency exchange rates, international news, business, technology, education, travel guides, original articles, and everyday browser tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
