@@ -14,20 +14,20 @@ export function TemperatureConverter() {
 
   return (
     <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
-      <h3 className="text-lg font-semibold text-white">Temperature Converter</h3>
+      <h3 className="text-lg font-bold text-[#3B82F6]">Temperature Converter</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <input
           type="number"
           step="any"
           value={value}
           onChange={(e) => setValue(e.target.value)}
-          className="px-3.5 py-2.5 text-sm font-mono tabular-nums text-white bg-zinc-950 rounded-lg border border-zinc-700"
+          className="px-3.5 py-2.5 text-sm font-mono tabular-nums text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
           aria-label="Temperature value"
         />
         <select
           value={unit}
           onChange={(e) => setUnit(e.target.value as 'C' | 'F' | 'K')}
-          className="px-3 py-2.5 text-sm text-white rounded-lg border border-zinc-700 bg-zinc-950"
+          className="px-3 py-2.5 text-sm text-[#FFFFFF] rounded-lg border border-zinc-700 bg-zinc-950"
         >
           <option value="C">Celsius (°C)</option>
           <option value="F">Fahrenheit (°F)</option>
@@ -36,20 +36,20 @@ export function TemperatureConverter() {
       </div>
       <div className="grid grid-cols-3 gap-3 pt-2 text-center">
         <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-          <div className="text-xs text-zinc-400">Celsius</div>
-          <div className="text-lg font-bold font-mono tabular-nums text-emerald-400">
+          <div className="text-xs text-[#FFFFFF]">Celsius</div>
+          <div className="text-lg font-bold font-mono tabular-nums text-[#22C55E]">
             {valid ? `${formatNumber(celsius, 2)} °C` : '—'}
           </div>
         </div>
         <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-          <div className="text-xs text-zinc-400">Fahrenheit</div>
-          <div className="text-lg font-bold font-mono tabular-nums text-emerald-400">
+          <div className="text-xs text-[#FFFFFF]">Fahrenheit</div>
+          <div className="text-lg font-bold font-mono tabular-nums text-[#22C55E]">
             {valid ? `${formatNumber(fahrenheit, 2)} °F` : '—'}
           </div>
         </div>
         <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-          <div className="text-xs text-zinc-400">Kelvin</div>
-          <div className="text-lg font-bold font-mono tabular-nums text-emerald-400">
+          <div className="text-xs text-[#FFFFFF]">Kelvin</div>
+          <div className="text-lg font-bold font-mono tabular-nums text-[#22C55E]">
             {valid ? `${formatNumber(kelvin, 2)} K` : '—'}
           </div>
         </div>
@@ -130,7 +130,7 @@ export function LinearUnitConverter({
 
   return (
     <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
-      <h3 className="text-lg font-semibold text-white">{title}</h3>
+      <h3 className="text-lg font-bold text-[#3B82F6]">{title}</h3>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <input
           type="number"
@@ -138,13 +138,13 @@ export function LinearUnitConverter({
           step="any"
           value={val}
           onChange={(e) => setVal(e.target.value)}
-          className="px-3.5 py-2.5 text-sm font-mono tabular-nums text-white bg-zinc-950 rounded-lg border border-zinc-700"
+          className="px-3.5 py-2.5 text-sm font-mono tabular-nums text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
           aria-label={`${title} input value`}
         />
         <select
           value={from}
           onChange={(e) => setFrom(e.target.value)}
-          className="px-3 py-2.5 text-sm text-white rounded-lg border border-zinc-700 bg-zinc-950"
+          className="px-3 py-2.5 text-sm text-[#FFFFFF] rounded-lg border border-zinc-700 bg-zinc-950"
         >
           {Object.entries(units).map(([k, u]) => (
             <option key={k} value={k}>
@@ -155,7 +155,7 @@ export function LinearUnitConverter({
         <select
           value={to}
           onChange={(e) => setTo(e.target.value)}
-          className="px-3 py-2.5 text-sm text-white rounded-lg border border-zinc-700 bg-zinc-950"
+          className="px-3 py-2.5 text-sm text-[#FFFFFF] rounded-lg border border-zinc-700 bg-zinc-950"
         >
           {Object.entries(units).map(([k, u]) => (
             <option key={k} value={k}>
@@ -165,8 +165,8 @@ export function LinearUnitConverter({
         </select>
       </div>
       <div className="p-4 rounded-lg bg-zinc-950 border border-zinc-800">
-        <div className="text-xs text-zinc-400">Result</div>
-        <div className="text-2xl font-bold font-mono tabular-nums text-emerald-400 mt-0.5">
+        <div className="text-xs text-[#FFFFFF]">Result</div>
+        <div className="text-2xl font-bold font-mono tabular-nums text-[#22C55E] mt-0.5">
           {output !== null ? `${formatNumber(output, output < 0.1 ? 6 : 4)} ${to}` : 'Enter a valid non-negative number'}
         </div>
       </div>
@@ -204,7 +204,7 @@ export function GeneralUnitConverter() {
   return (
     <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-lg font-semibold text-white">Unit Converter (Area, Volume, Speed, Data)</h3>
+        <h3 className="text-lg font-bold text-[#3B82F6]">Unit Converter (Area, Volume, Speed, Data)</h3>
         <div className="flex gap-1">
           {Object.keys(GENERAL_UNITS).map((g) => (
             <button
@@ -212,7 +212,7 @@ export function GeneralUnitConverter() {
               type="button"
               onClick={() => handleGroupChange(g as keyof typeof GENERAL_UNITS)}
               className={`px-2.5 py-1 text-xs font-medium rounded-md ${
-                group === g ? 'bg-emerald-400 text-zinc-950 font-semibold' : 'bg-zinc-950 text-zinc-300 border border-zinc-800'
+                group === g ? 'bg-[#15803D] text-[#FFFFFF] font-bold' : 'bg-zinc-950 text-[#FFFFFF] border border-zinc-800 hover:border-[#3B82F6]'
               }`}
             >
               {g}
@@ -227,12 +227,12 @@ export function GeneralUnitConverter() {
           step="any"
           value={val}
           onChange={(e) => setVal(e.target.value)}
-          className="px-3.5 py-2.5 text-sm font-mono tabular-nums text-white bg-zinc-950 rounded-lg border border-zinc-700"
+          className="px-3.5 py-2.5 text-sm font-mono tabular-nums text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
         />
         <select
           value={from}
           onChange={(e) => setFrom(e.target.value)}
-          className="px-3 py-2.5 text-sm text-white rounded-lg border border-zinc-700 bg-zinc-950"
+          className="px-3 py-2.5 text-sm text-[#FFFFFF] rounded-lg border border-zinc-700 bg-zinc-950"
         >
           {Object.entries(units).map(([k, u]) => (
             <option key={k} value={k}>
@@ -243,7 +243,7 @@ export function GeneralUnitConverter() {
         <select
           value={to}
           onChange={(e) => setTo(e.target.value)}
-          className="px-3 py-2.5 text-sm text-white rounded-lg border border-zinc-700 bg-zinc-950"
+          className="px-3 py-2.5 text-sm text-[#FFFFFF] rounded-lg border border-zinc-700 bg-zinc-950"
         >
           {Object.entries(units).map(([k, u]) => (
             <option key={k} value={k}>
@@ -253,7 +253,7 @@ export function GeneralUnitConverter() {
         </select>
       </div>
       <div className="p-4 rounded-lg bg-zinc-950 border border-zinc-800">
-        <div className="text-2xl font-bold font-mono tabular-nums text-emerald-400">
+        <div className="text-2xl font-bold font-mono tabular-nums text-[#22C55E]">
           {output !== null ? `${formatNumber(output, 4)} ${units[to]?.label}` : 'Enter valid value'}
         </div>
       </div>
@@ -307,23 +307,23 @@ export function TimeZoneConverter() {
 
   return (
     <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
-      <h3 className="text-lg font-semibold text-white">Time Zone Converter</h3>
+      <h3 className="text-lg font-bold text-[#3B82F6]">Time Zone Converter</h3>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
         <div>
-          <label className="block text-xs text-zinc-400 mb-1">Date &amp; Time</label>
+          <label className="block text-xs text-[#FFFFFF] mb-1">Date &amp; Time</label>
           <input
             type="datetime-local"
             value={dateTime}
             onChange={(e) => setDateTime(e.target.value)}
-            className="w-full px-3 py-2 text-sm font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700"
+            className="w-full px-3 py-2 text-sm font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
           />
         </div>
         <div>
-          <label className="block text-xs text-zinc-400 mb-1">From Time Zone</label>
+          <label className="block text-xs text-[#FFFFFF] mb-1">From Time Zone</label>
           <select
             value={fromTz}
             onChange={(e) => setFromTz(e.target.value)}
-            className="w-full px-3 py-2 text-sm text-white rounded-lg border border-zinc-700 bg-zinc-950"
+            className="w-full px-3 py-2 text-sm text-[#FFFFFF] rounded-lg border border-zinc-700 bg-zinc-950"
           >
             {TIMEZONES.map((z) => (
               <option key={z.tz} value={z.tz}>
@@ -333,11 +333,11 @@ export function TimeZoneConverter() {
           </select>
         </div>
         <div>
-          <label className="block text-xs text-zinc-400 mb-1">To Time Zone</label>
+          <label className="block text-xs text-[#FFFFFF] mb-1">To Time Zone</label>
           <select
             value={toTz}
             onChange={(e) => setToTz(e.target.value)}
-            className="w-full px-3 py-2 text-sm text-white rounded-lg border border-zinc-700 bg-zinc-950"
+            className="w-full px-3 py-2 text-sm text-[#FFFFFF] rounded-lg border border-zinc-700 bg-zinc-950"
           >
             {TIMEZONES.map((z) => (
               <option key={z.tz} value={z.tz}>
@@ -348,8 +348,8 @@ export function TimeZoneConverter() {
         </div>
       </div>
       <div className="p-4 rounded-lg bg-zinc-950 border border-zinc-800">
-        <div className="text-xs text-zinc-400">Converted Local Time</div>
-        <div className="text-lg font-bold font-mono text-emerald-400 mt-1">
+        <div className="text-xs text-[#FFFFFF]">Converted Local Time</div>
+        <div className="text-lg font-bold font-mono text-[#22C55E] mt-1">
           {formatInZone(dateTime, fromTz, toTz)}
         </div>
       </div>
@@ -379,15 +379,15 @@ export function WorldClockWidget() {
   return (
     <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-lg font-semibold text-white">World Clock</h3>
-        <span className="text-xs text-emerald-400">Live Browser Clock</span>
+        <h3 className="text-lg font-bold text-[#3B82F6]">World Clock</h3>
+        <span className="text-xs font-semibold text-[#22C55E]">Live Browser Clock</span>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         {clockCities.map((c) => (
           <div key={c.id} className="p-4 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-sm font-semibold text-white">{c.name}</div>
-            <div className="text-xs text-zinc-400 mb-2">{c.country}</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-emerald-400">
+            <div className="text-sm font-bold text-[#3B82F6]">{c.name}</div>
+            <div className="text-xs text-[#FFFFFF] mb-2">{c.country}</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#22C55E]">
               {now.toLocaleTimeString('en-US', {
                 timeZone: c.timezone,
                 hour: '2-digit',
@@ -395,7 +395,7 @@ export function WorldClockWidget() {
                 second: '2-digit',
               })}
             </div>
-            <div className="text-[11px] text-zinc-400 mt-0.5">
+            <div className="text-[11px] text-[#FFFFFF] mt-0.5">
               {now.toLocaleDateString('en-US', {
                 timeZone: c.timezone,
                 weekday: 'short',

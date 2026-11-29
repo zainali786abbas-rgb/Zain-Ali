@@ -45,26 +45,26 @@ function downloadPosterPng(spec: InfographicSpec) {
   ctx.fillStyle = '#09090b';
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  ctx.strokeStyle = '#34d399';
+  ctx.strokeStyle = '#22C55E';
   ctx.lineWidth = 4;
   ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
 
-  ctx.fillStyle = '#34d399';
+  ctx.fillStyle = '#3B82F6';
   ctx.font = 'bold 20px sans-serif';
   ctx.fillText(`DAILY LIFE HELPER · ${spec.category.toUpperCase()}`, 60, 82);
 
-  ctx.fillStyle = '#ffffff';
+  ctx.fillStyle = '#22C55E';
   ctx.font = 'bold 38px serif';
   ctx.fillText(spec.title.slice(0, 56), 60, 140);
 
-  ctx.fillStyle = '#a1a1aa';
+  ctx.fillStyle = '#FFFFFF';
   ctx.font = '20px sans-serif';
   ctx.fillText(spec.subtitle.slice(0, 82), 60, 180);
 
   const maxVal = Math.max(...spec.bars.map((b) => Math.abs(b.value)), 1);
   spec.bars.slice(0, 6).forEach((bar, idx) => {
     const y = 235 + idx * 66;
-    ctx.fillStyle = '#e4e4e7';
+    ctx.fillStyle = '#FFFFFF';
     ctx.font = 'bold 20px sans-serif';
     ctx.fillText(bar.label.slice(0, 26), 60, y + 22);
 
@@ -74,15 +74,15 @@ function downloadPosterPng(spec: InfographicSpec) {
     ctx.fillRect(trackX, y, trackW, 28);
 
     const fillW = Math.max(12, Math.round((Math.abs(bar.value) / maxVal) * trackW));
-    ctx.fillStyle = idx === 0 ? '#34d399' : '#10b981';
+    ctx.fillStyle = idx === 0 ? '#22C55E' : '#3B82F6';
     ctx.fillRect(trackX, y, fillW, 28);
 
-    ctx.fillStyle = '#34d399';
+    ctx.fillStyle = '#22C55E';
     ctx.font = 'bold 20px monospace';
     ctx.fillText(bar.display, 945, y + 22);
   });
 
-  ctx.fillStyle = '#71717a';
+  ctx.fillStyle = '#FFFFFF';
   ctx.font = '16px sans-serif';
   ctx.fillText(`Verified Source: ${spec.source} · Updated: ${spec.updatedAt}`, 60, 660);
 
@@ -391,17 +391,17 @@ export function InfographicsPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         <div>
-          <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">
+          <div className="text-xs font-semibold text-[#3B82F6] mb-1">
             Daily Infographic Center · 15 Visual Categories
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
-            <PieChart className="w-8 h-8 text-emerald-500 shrink-0" aria-hidden="true" />
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#22C55E] flex items-center gap-2.5">
+            <PieChart className="w-8 h-8 text-[#22C55E] shrink-0" aria-hidden="true" />
             <span>Verified Data Posters &amp; Visual Explainers</span>
           </h1>
-          <p className="text-sm text-slate-600 dark:text-zinc-400 mt-1.5">
+          <p className="text-sm text-[#FFFFFF] mt-1.5">
             Generated cleanly from live platform metrics and verified references—download any poster as a high-res PNG or save to your dashboard.
           </p>
-          {shareNote && <p className="text-xs text-emerald-500 mt-1.5">{shareNote}</p>}
+          {shareNote && <p className="text-xs text-[#22C55E] mt-1.5 font-medium">{shareNote}</p>}
         </div>
 
         <div className="flex flex-wrap gap-1.5">
@@ -412,8 +412,8 @@ export function InfographicsPage() {
               onClick={() => setSelectedCat(cat)}
               className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
                 selectedCat === cat
-                  ? 'bg-emerald-400 text-zinc-950 border-emerald-400 font-semibold'
-                  : 'bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-800 hover:border-emerald-500'
+                  ? 'bg-[#15803D] text-[#FFFFFF] border-[#22C55E] font-semibold'
+                  : 'bg-zinc-900 text-[#FFFFFF] border-zinc-800 hover:border-[#22C55E]'
               }`}
             >
               {cat}
@@ -429,32 +429,32 @@ export function InfographicsPage() {
               <article
                 key={spec.id}
                 id={spec.id}
-                className="rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-6 flex flex-col justify-between space-y-5"
+                className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 flex flex-col justify-between space-y-5"
               >
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">{spec.category}</div>
-                      <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white mt-0.5">{spec.title}</h2>
-                      <p className="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">{spec.subtitle}</p>
+                      <div className="text-xs font-semibold text-[#3B82F6]">{spec.category}</div>
+                      <h2 className="font-serif text-xl font-bold text-[#3B82F6] mt-0.5">{spec.title}</h2>
+                      <p className="text-xs text-[#FFFFFF] mt-0.5">{spec.subtitle}</p>
                     </div>
                   </div>
 
                   {/* SVG Data Chart Poster */}
-                  <div className="rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 p-4 space-y-3">
+                  <div className="rounded-xl bg-zinc-950 border border-zinc-800 p-4 space-y-3">
                     {spec.bars.map((bar, i) => {
                       const pct = Math.max(6, Math.round((Math.abs(bar.value) / maxVal) * 100));
                       return (
                         <div key={`${spec.id}-${bar.label}`} className="space-y-1">
                           <div className="flex items-center justify-between text-xs gap-2">
-                            <span className="text-slate-700 dark:text-zinc-200 font-medium truncate">{bar.label}</span>
-                            <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400 tabular-nums shrink-0">
+                            <span className="text-[#FFFFFF] font-medium truncate">{bar.label}</span>
+                            <span className="font-mono font-bold text-[#22C55E] tabular-nums shrink-0">
                               {bar.display}
                             </span>
                           </div>
-                          <div className="w-full h-2.5 rounded bg-slate-200 dark:bg-zinc-800 overflow-hidden">
+                          <div className="w-full h-2.5 rounded bg-zinc-800 overflow-hidden">
                             <div
-                              className={`h-full rounded ${i === 0 ? 'bg-emerald-400' : 'bg-emerald-500/80'}`}
+                              className={`h-full rounded ${i === 0 ? 'bg-[#22C55E]' : 'bg-[#3B82F6]'}`}
                               style={{ width: `${pct}%` }}
                             />
                           </div>
@@ -464,8 +464,8 @@ export function InfographicsPage() {
                   </div>
                 </div>
 
-                <div className="pt-3 border-t border-slate-200 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-                  <span className="text-slate-500 dark:text-zinc-500 tabular-nums">
+                <div className="pt-3 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+                  <span className="text-[#FFFFFF] tabular-nums">
                     Source: {spec.source} · {spec.updatedAt}
                   </span>
                   <div className="flex items-center gap-2 shrink-0">
@@ -483,8 +483,8 @@ export function InfographicsPage() {
                       }
                       className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-medium ${
                         saved
-                          ? 'bg-emerald-400 text-zinc-950 border-emerald-400 font-semibold'
-                          : 'border-slate-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-emerald-500'
+                          ? 'bg-[#15803D] text-[#FFFFFF] border-[#22C55E] font-semibold'
+                          : 'border-zinc-700 bg-zinc-950 text-[#FFFFFF] hover:border-[#22C55E]'
                       }`}
                     >
                       <Bookmark className="w-3.5 h-3.5" />
@@ -493,7 +493,7 @@ export function InfographicsPage() {
                     <button
                       type="button"
                       onClick={() => void handleShare(spec)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 text-slate-700 dark:text-zinc-300 hover:border-emerald-500"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-zinc-700 bg-zinc-950 text-[#FFFFFF] hover:border-[#22C55E]"
                     >
                       <Share2 className="w-3.5 h-3.5" />
                       <span>Share</span>
@@ -501,7 +501,7 @@ export function InfographicsPage() {
                     <button
                       type="button"
                       onClick={() => downloadPosterPng(spec)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-400 text-zinc-950 hover:bg-emerald-300 font-semibold"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#15803D] text-[#FFFFFF] hover:bg-[#166534] font-semibold"
                     >
                       <Download className="w-3.5 h-3.5" />
                       <span>PNG</span>

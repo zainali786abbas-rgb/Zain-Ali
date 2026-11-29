@@ -167,17 +167,17 @@ export function StandardCalculator({ scientific = false }: { scientific?: boolea
   return (
     <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-5">
       <div>
-        <h3 className="text-lg font-semibold text-white">
+        <h3 className="text-lg font-bold text-[#3B82F6]">
           {scientific ? 'Scientific Calculator (Degrees)' : 'Standard Calculator'}
         </h3>
-        <p className="text-xs text-zinc-400 mt-0.5">
+        <p className="text-xs text-[#FFFFFF] mt-0.5">
           {scientific
             ? 'Supports sin, cos, tan (deg), log10, ln, sqrt, powers (^), pi, e, and parentheses.'
             : 'Fast everyday arithmetic with instant calculation history.'}
         </p>
       </div>
 
-      <div className="rounded-xl bg-black border border-zinc-800 text-white p-4 space-y-1.5">
+      <div className="rounded-xl bg-black border border-zinc-800 text-[#FFFFFF] p-4 space-y-1.5">
         <input
           type="text"
           value={expression}
@@ -187,10 +187,10 @@ export function StandardCalculator({ scientific = false }: { scientific?: boolea
           }}
           placeholder="Type or tap numbers..."
           aria-label="Calculator expression"
-          className="w-full bg-transparent text-right text-sm font-mono text-emerald-300 placeholder:text-zinc-600 focus:outline-none"
+          className="w-full bg-transparent text-right text-sm font-mono text-[#22C55E] placeholder:text-[#FFFFFF]/65 focus:outline-none"
         />
-        <div className="text-right text-3xl font-bold font-mono tabular-nums truncate text-white">
-          {error ? <span className="text-base text-amber-300">{error}</span> : result}
+        <div className="text-right text-3xl font-bold font-mono tabular-nums truncate text-[#FFFFFF]">
+          {error ? <span className="text-base text-[#EF4444]">{error}</span> : result}
         </div>
       </div>
 
@@ -201,7 +201,7 @@ export function StandardCalculator({ scientific = false }: { scientific?: boolea
               key={btn}
               type="button"
               onClick={() => append(btn)}
-              className="py-2 text-xs font-mono font-semibold rounded-lg bg-zinc-950 hover:bg-zinc-800 hover:text-emerald-400 text-zinc-200 border border-zinc-800 transition-colors"
+              className="py-2 text-xs font-mono font-semibold rounded-lg bg-zinc-950 hover:bg-zinc-800 hover:text-[#22C55E] text-[#FFFFFF] border border-zinc-800 transition-colors"
             >
               {btn}
             </button>
@@ -213,15 +213,15 @@ export function StandardCalculator({ scientific = false }: { scientific?: boolea
         <button
           type="button"
           onClick={clearAll}
-          className="col-span-2 py-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-semibold inline-flex items-center justify-center gap-1.5"
+          className="col-span-2 py-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[#FFFFFF] text-sm font-semibold inline-flex items-center justify-center gap-1.5"
         >
-          <RotateCcw className="w-4 h-4" />
+          <RotateCcw className="w-4 h-4 text-[#EF4444]" />
           <span>Clear</span>
         </button>
         <button
           type="button"
           onClick={backspace}
-          className="py-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white text-sm font-semibold inline-flex items-center justify-center"
+          className="py-3 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-[#FFFFFF] text-sm font-semibold inline-flex items-center justify-center"
           aria-label="Backspace"
         >
           <Delete className="w-4 h-4" />
@@ -229,7 +229,7 @@ export function StandardCalculator({ scientific = false }: { scientific?: boolea
         <button
           type="button"
           onClick={() => append('+')}
-          className="py-3 rounded-lg bg-emerald-950/70 border border-emerald-700/50 hover:bg-emerald-900 text-emerald-300 text-base font-mono font-bold"
+          className="py-3 rounded-lg bg-zinc-950 border border-[#3B82F6]/60 hover:bg-zinc-800 text-[#3B82F6] text-base font-mono font-bold"
         >
           +
         </button>
@@ -241,8 +241,8 @@ export function StandardCalculator({ scientific = false }: { scientific?: boolea
             onClick={() => append(btn)}
             className={`py-3 rounded-lg text-base font-mono font-semibold transition-colors ${
               ['÷', '×', '-'].includes(btn)
-                ? 'bg-emerald-950/70 border border-emerald-700/50 hover:bg-emerald-900 text-emerald-300'
-                : 'bg-zinc-950 hover:bg-zinc-800 text-white border border-zinc-800'
+                ? 'bg-zinc-950 border border-[#3B82F6]/60 hover:bg-zinc-800 text-[#3B82F6]'
+                : 'bg-zinc-950 hover:bg-zinc-800 text-[#FFFFFF] border border-zinc-800'
             }`}
           >
             {btn}
@@ -252,7 +252,7 @@ export function StandardCalculator({ scientific = false }: { scientific?: boolea
         <button
           type="button"
           onClick={evaluate}
-          className="col-span-4 py-3 rounded-lg bg-emerald-400 hover:bg-emerald-300 text-zinc-950 text-base font-semibold transition-colors"
+          className="col-span-4 py-3 rounded-lg bg-[#15803D] hover:bg-[#166534] text-[#FFFFFF] text-base font-bold transition-colors"
         >
           Calculate (=)
         </button>
@@ -260,8 +260,8 @@ export function StandardCalculator({ scientific = false }: { scientific?: boolea
 
       {history.length > 0 && (
         <div className="pt-3 border-t border-zinc-800">
-          <div className="text-xs font-semibold text-zinc-400 mb-1.5">Recent Calculations</div>
-          <ul className="space-y-1 text-xs font-mono tabular-nums text-zinc-300">
+          <div className="text-xs font-bold text-[#3B82F6] mb-1.5">Recent Calculations</div>
+          <ul className="space-y-1 text-xs font-mono tabular-nums text-[#FFFFFF]">
             {history.map((item, idx) => (
               <li key={idx}>{item}</li>
             ))}

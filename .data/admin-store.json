@@ -1,0 +1,44 @@
+{
+  "adminCredentialHash": null,
+  "siteSettings": {
+    "siteTitle": "Daily Life Helper",
+    "siteTagline": "Global Live Information Platform",
+    "heroTitle": "Everything You Need to Know, All in One Place.",
+    "heroSubtitle": "Verified international news, automatic local weather, global stock markets, bullion & crypto rates, cricket scores, emergency advisories, career portals, and practical everyday tools.",
+    "contactEmail": "zainali786abbas@gmail.com",
+    "contactPhone": "03078378871",
+    "announcement": {
+      "enabled": false,
+      "text": "",
+      "tone": "emerald",
+      "linkLabel": "",
+      "linkUrl": ""
+    },
+    "maintenanceMode": {
+      "enabled": false,
+      "message": "We are currently performing scheduled updates to our live data feeds. Please check back shortly."
+    },
+    "sections": {
+      "intelligenceModules": true,
+      "breakingNews": true,
+      "trending": true,
+      "globalSnapshot": true,
+      "localWeather": true,
+      "stockMarkets": true,
+      "goldSilverOil": true,
+      "pakistanNews": true,
+      "worldNews": true,
+      "sports": true,
+      "emergencies": true,
+      "jobs": true,
+      "techAi": true,
+      "entertainment": true,
+      "companies": true,
+      "articles": true,
+      "exploreCategories": true
+    },
+    "updatedAt": "2026-11-28T10:22:24.396Z"
+  },
+  "customBulletins": [],
+  "contactMessages": []
+}

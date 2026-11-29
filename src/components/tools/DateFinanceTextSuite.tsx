@@ -36,9 +36,9 @@ export function AgeCalculator() {
 
   return (
     <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
-      <h3 className="text-lg font-semibold text-white">Age Calculator</h3>
+      <h3 className="text-lg font-bold text-[#3B82F6]">Age Calculator</h3>
       <div>
-        <label htmlFor="dob-input" className="block text-xs font-medium text-zinc-400 mb-1">
+        <label htmlFor="dob-input" className="block text-xs font-medium text-[#FFFFFF] mb-1">
           Date of Birth
         </label>
         <input
@@ -46,34 +46,34 @@ export function AgeCalculator() {
           type="date"
           value={dob}
           onChange={(e) => setDob(e.target.value)}
-          className="px-3.5 py-2 text-sm font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700"
+          className="px-3.5 py-2 text-sm font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
         />
       </div>
       {calc && 'error' in calc ? (
-        <p className="text-sm text-rose-400">{calc.error}</p>
+        <p className="text-sm text-[#EF4444]">{calc.error}</p>
       ) : calc ? (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-1">
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-xs text-zinc-400">Exact Age</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-emerald-400">
+            <div className="text-xs text-[#FFFFFF]">Exact Age</div>
+            <div className="text-lg font-bold font-mono tabular-nums text-[#22C55E]">
               {calc.years}y {calc.months}m {calc.days}d
             </div>
           </div>
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-xs text-zinc-400">Total Days Lived</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-white">
+            <div className="text-xs text-[#FFFFFF]">Total Days Lived</div>
+            <div className="text-lg font-bold font-mono tabular-nums text-[#FFFFFF]">
               {calc.totalDays.toLocaleString('en-US')}
             </div>
           </div>
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-xs text-zinc-400">Next Birthday</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-white">
+            <div className="text-xs text-[#FFFFFF]">Next Birthday</div>
+            <div className="text-lg font-bold font-mono tabular-nums text-[#FFFFFF]">
               {calc.daysUntilNext} days
             </div>
           </div>
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-xs text-zinc-400">Approx. Months</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-white">
+            <div className="text-xs text-[#FFFFFF]">Approx. Months</div>
+            <div className="text-lg font-bold font-mono tabular-nums text-[#FFFFFF]">
               {calc.years * 12 + calc.months}
             </div>
           </div>
@@ -110,40 +110,40 @@ export function DateDifferenceCalculator() {
 
   return (
     <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
-      <h3 className="text-lg font-semibold text-white">Date Difference Calculator</h3>
+      <h3 className="text-lg font-bold text-[#3B82F6]">Date Difference Calculator</h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs text-zinc-400 mb-1">Start Date</label>
+          <label className="block text-xs text-[#FFFFFF] mb-1">Start Date</label>
           <input
             type="date"
             value={startDate}
             onChange={(e) => setStartDate(e.target.value)}
-            className="w-full px-3 py-2 text-sm font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700"
+            className="w-full px-3 py-2 text-sm font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
           />
         </div>
         <div>
-          <label className="block text-xs text-zinc-400 mb-1">End Date</label>
+          <label className="block text-xs text-[#FFFFFF] mb-1">End Date</label>
           <input
             type="date"
             value={endDate}
             onChange={(e) => setEndDate(e.target.value)}
-            className="w-full px-3 py-2 text-sm font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700"
+            className="w-full px-3 py-2 text-sm font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
           />
         </div>
       </div>
       {diff && (
         <div className="grid grid-cols-3 gap-3">
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-xs text-zinc-400">Calendar Days</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-emerald-400">{diff.days}</div>
+            <div className="text-xs text-[#FFFFFF]">Calendar Days</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#22C55E]">{diff.days}</div>
           </div>
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-xs text-zinc-400">Weeks</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-white">{diff.weeks}</div>
+            <div className="text-xs text-[#FFFFFF]">Weeks</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#FFFFFF]">{diff.weeks}</div>
           </div>
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-xs text-zinc-400">Weekdays (Mon–Fri)</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-white">{diff.weekdays}</div>
+            <div className="text-xs text-[#FFFFFF]">Weekdays (Mon–Fri)</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#FFFFFF]">{diff.weekdays}</div>
           </div>
         </div>
       )}
@@ -173,53 +173,53 @@ export function PercentageAndDiscountCalculators() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
-        <h3 className="text-lg font-semibold text-white">Percentage Calculator</h3>
+        <h3 className="text-lg font-bold text-[#3B82F6]">Percentage Calculator</h3>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <label className="block text-xs text-zinc-400 mb-1">Percentage (%)</label>
+            <label className="block text-xs text-[#FFFFFF] mb-1">Percentage (%)</label>
             <input
               type="number"
               step="any"
               value={pct}
               onChange={(e) => setPct(e.target.value)}
-              className="w-full px-3 py-2 text-sm font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700"
+              className="w-full px-3 py-2 text-sm font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
             />
           </div>
           <div>
-            <label className="block text-xs text-zinc-400 mb-1">Of Total Value</label>
+            <label className="block text-xs text-[#FFFFFF] mb-1">Of Total Value</label>
             <input
               type="number"
               step="any"
               value={ofVal}
               onChange={(e) => setOfVal(e.target.value)}
-              className="w-full px-3 py-2 text-sm font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700"
+              className="w-full px-3 py-2 text-sm font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
             />
           </div>
         </div>
         <div className="p-4 rounded-lg bg-zinc-950 border border-zinc-800">
-          <div className="text-xs text-zinc-400">{pct || 0}% of {ofVal || 0}</div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-emerald-400">
+          <div className="text-xs text-[#FFFFFF]">{pct || 0}% of {ofVal || 0}</div>
+          <div className="text-2xl font-bold font-mono tabular-nums text-[#22C55E]">
             {pctResult !== null ? formatNumber(pctResult, 2) : '—'}
           </div>
         </div>
       </div>
 
       <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
-        <h3 className="text-lg font-semibold text-white">Discount Calculator</h3>
+        <h3 className="text-lg font-bold text-[#3B82F6]">Discount Calculator</h3>
         <div className="grid grid-cols-3 gap-3">
           <div>
-            <label className="block text-xs text-zinc-400 mb-1">Original Price</label>
+            <label className="block text-xs text-[#FFFFFF] mb-1">Original Price</label>
             <input
               type="number"
               min="0"
               step="any"
               value={origPrice}
               onChange={(e) => setOrigPrice(e.target.value)}
-              className="w-full px-3 py-2 text-sm font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700"
+              className="w-full px-3 py-2 text-sm font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
             />
           </div>
           <div>
-            <label className="block text-xs text-zinc-400 mb-1">Discount (%)</label>
+            <label className="block text-xs text-[#FFFFFF] mb-1">Discount (%)</label>
             <input
               type="number"
               min="0"
@@ -227,31 +227,31 @@ export function PercentageAndDiscountCalculators() {
               step="any"
               value={discPct}
               onChange={(e) => setDiscPct(e.target.value)}
-              className="w-full px-3 py-2 text-sm font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700"
+              className="w-full px-3 py-2 text-sm font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
             />
           </div>
           <div>
-            <label className="block text-xs text-zinc-400 mb-1">Sales Tax (%)</label>
+            <label className="block text-xs text-[#FFFFFF] mb-1">Sales Tax (%)</label>
             <input
               type="number"
               min="0"
               step="any"
               value={taxPct}
               onChange={(e) => setTaxPct(e.target.value)}
-              className="w-full px-3 py-2 text-sm font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700"
+              className="w-full px-3 py-2 text-sm font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
             />
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-xs text-zinc-400">You Save</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-emerald-400">
+            <div className="text-xs text-[#FFFFFF]">You Save</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#22C55E]">
               {savings !== null ? formatNumber(savings, 2) : '—'}
             </div>
           </div>
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-xs text-zinc-400">Final Price</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-white">
+            <div className="text-xs text-[#FFFFFF]">Final Price</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#FFFFFF]">
               {finalWithTax !== null ? formatNumber(finalWithTax, 2) : '—'}
             </div>
           </div>
@@ -275,8 +275,8 @@ export function WordAndCharCounter() {
     <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="text-lg font-semibold text-white">Word &amp; Character Counter</h3>
-          <p className="text-xs text-zinc-400">
+          <h3 className="text-lg font-bold text-[#3B82F6]">Word &amp; Character Counter</h3>
+          <p className="text-xs text-[#FFFFFF]">
             Count words, characters (with/without spaces), sentences, paragraphs, and reading time.
           </p>
         </div>
@@ -284,7 +284,7 @@ export function WordAndCharCounter() {
           <button
             type="button"
             onClick={() => setText('')}
-            className="text-xs font-medium text-emerald-400 hover:underline"
+            className="text-xs font-semibold text-[#EF4444] hover:underline"
           >
             Clear Text
           </button>
@@ -295,7 +295,7 @@ export function WordAndCharCounter() {
         value={text}
         onChange={(e) => setText(e.target.value)}
         placeholder="Paste or type your paragraph, essay, or post here..."
-        className="w-full p-3.5 text-sm text-white bg-zinc-950 rounded-lg border border-zinc-700 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+        className="w-full p-3.5 text-sm text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700 placeholder:text-[#FFFFFF]/65 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
       />
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {[
@@ -307,8 +307,8 @@ export function WordAndCharCounter() {
           { label: 'Read Time', val: `${readingMinutes} min` },
         ].map((stat) => (
           <div key={stat.label} className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-xs text-zinc-400">{stat.label}</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-emerald-400 mt-0.5">
+            <div className="text-xs text-[#FFFFFF]">{stat.label}</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#22C55E] mt-0.5">
               {stat.val}
             </div>
           </div>
@@ -328,49 +328,49 @@ export function BmiCalculator() {
   const bmi = valid ? w / Math.pow(h / 100, 2) : null;
 
   const getCategory = (val: number) => {
-    if (val < 18.5) return { label: 'Underweight', tone: 'text-amber-400' };
-    if (val < 25) return { label: 'Healthy Weight Range', tone: 'text-emerald-400' };
-    if (val < 30) return { label: 'Overweight', tone: 'text-amber-400' };
-    return { label: 'Obesity Range', tone: 'text-rose-400' };
+    if (val < 18.5) return { label: 'Underweight', tone: 'text-[#3B82F6]' };
+    if (val < 25) return { label: 'Healthy Weight Range', tone: 'text-[#22C55E]' };
+    if (val < 30) return { label: 'Overweight', tone: 'text-[#EF4444]' };
+    return { label: 'Obesity Range', tone: 'text-[#EF4444]' };
   };
 
   const status = bmi !== null ? getCategory(bmi) : null;
 
   return (
     <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
-      <h3 className="text-lg font-semibold text-white">BMI Calculator</h3>
+      <h3 className="text-lg font-bold text-[#3B82F6]">BMI Calculator</h3>
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="block text-xs text-zinc-400 mb-1">Weight (kg)</label>
+          <label className="block text-xs text-[#FFFFFF] mb-1">Weight (kg)</label>
           <input
             type="number"
             min="1"
             step="any"
             value={weightKg}
             onChange={(e) => setWeightKg(e.target.value)}
-            className="w-full px-3 py-2 text-sm font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700"
+            className="w-full px-3 py-2 text-sm font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
           />
         </div>
         <div>
-          <label className="block text-xs text-zinc-400 mb-1">Height (cm)</label>
+          <label className="block text-xs text-[#FFFFFF] mb-1">Height (cm)</label>
           <input
             type="number"
             min="1"
             step="any"
             value={heightCm}
             onChange={(e) => setHeightCm(e.target.value)}
-            className="w-full px-3 py-2 text-sm font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700"
+            className="w-full px-3 py-2 text-sm font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
           />
         </div>
       </div>
       <div className="p-4 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-between">
         <div>
-          <div className="text-xs text-zinc-400">Body Mass Index</div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-white">
+          <div className="text-xs text-[#FFFFFF]">Body Mass Index</div>
+          <div className="text-2xl font-bold font-mono tabular-nums text-[#FFFFFF]">
             {bmi !== null ? formatNumber(bmi, 1) : '—'}
           </div>
         </div>
-        {status && <div className={`text-sm font-semibold ${status.tone}`}>{status.label}</div>}
+        {status && <div className={`text-sm font-bold ${status.tone}`}>{status.label}</div>}
       </div>
     </div>
   );
@@ -407,54 +407,54 @@ export function FinancialCalculatorsSuite() {
   return (
     <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-6">
       <div>
-        <h3 className="text-lg font-semibold text-white">
+        <h3 className="text-lg font-bold text-[#3B82F6]">
           Loan / EMI, Simple Interest &amp; Compound Interest Calculators
         </h3>
-        <p className="text-xs text-zinc-400 mt-0.5">
+        <p className="text-xs text-[#FFFFFF] mt-0.5">
           Adjust principal, annual interest rate, duration, and compounding schedule below.
         </p>
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div>
-          <label className="block text-xs text-zinc-400 mb-1">Principal Amount</label>
+          <label className="block text-xs text-[#FFFFFF] mb-1">Principal Amount</label>
           <input
             type="number"
             min="1"
             step="any"
             value={principal}
             onChange={(e) => setPrincipal(e.target.value)}
-            className="w-full px-3 py-2 text-sm font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700"
+            className="w-full px-3 py-2 text-sm font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
           />
         </div>
         <div>
-          <label className="block text-xs text-zinc-400 mb-1">Annual Rate (%)</label>
+          <label className="block text-xs text-[#FFFFFF] mb-1">Annual Rate (%)</label>
           <input
             type="number"
             min="0"
             step="any"
             value={annualRate}
             onChange={(e) => setAnnualRate(e.target.value)}
-            className="w-full px-3 py-2 text-sm font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700"
+            className="w-full px-3 py-2 text-sm font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
           />
         </div>
         <div>
-          <label className="block text-xs text-zinc-400 mb-1">Duration (Years)</label>
+          <label className="block text-xs text-[#FFFFFF] mb-1">Duration (Years)</label>
           <input
             type="number"
             min="0.5"
             step="0.5"
             value={years}
             onChange={(e) => setYears(e.target.value)}
-            className="w-full px-3 py-2 text-sm font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700"
+            className="w-full px-3 py-2 text-sm font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700"
           />
         </div>
         <div>
-          <label className="block text-xs text-zinc-400 mb-1">Compounding</label>
+          <label className="block text-xs text-[#FFFFFF] mb-1">Compounding</label>
           <select
             value={compoundFreq}
             onChange={(e) => setCompoundFreq(e.target.value)}
-            className="w-full px-3 py-2 text-sm text-white rounded-lg border border-zinc-700 bg-zinc-950"
+            className="w-full px-3 py-2 text-sm text-[#FFFFFF] rounded-lg border border-zinc-700 bg-zinc-950"
           >
             <option value="1">Annually (1/yr)</option>
             <option value="2">Semi-Annually (2/yr)</option>
@@ -466,34 +466,34 @@ export function FinancialCalculatorsSuite() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-          <div className="text-xs font-semibold text-emerald-400">Loan / EMI Schedule</div>
-          <div className="text-sm text-zinc-400">Monthly Payment:</div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-white">
+          <div className="text-xs font-bold text-[#3B82F6]">Loan / EMI Schedule</div>
+          <div className="text-sm text-[#FFFFFF]">Monthly Payment:</div>
+          <div className="text-2xl font-bold font-mono tabular-nums text-[#22C55E]">
             {emi !== null ? formatNumber(emi, 2) : '—'}
           </div>
-          <div className="text-xs text-zinc-400 font-mono tabular-nums">
+          <div className="text-xs text-[#FFFFFF] font-mono tabular-nums">
             Total Interest: {totalLoanInterest !== null ? formatNumber(totalLoanInterest, 2) : '—'}
           </div>
         </div>
 
         <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-          <div className="text-xs font-semibold text-emerald-400">Simple Interest</div>
-          <div className="text-sm text-zinc-400">Total Maturity Value:</div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-white">
+          <div className="text-xs font-bold text-[#3B82F6]">Simple Interest</div>
+          <div className="text-sm text-[#FFFFFF]">Total Maturity Value:</div>
+          <div className="text-2xl font-bold font-mono tabular-nums text-[#22C55E]">
             {simpleTotal !== null ? formatNumber(simpleTotal, 2) : '—'}
           </div>
-          <div className="text-xs text-zinc-400 font-mono tabular-nums">
+          <div className="text-xs text-[#FFFFFF] font-mono tabular-nums">
             Interest Earned: {simpleInterest !== null ? formatNumber(simpleInterest, 2) : '—'}
           </div>
         </div>
 
         <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
-          <div className="text-xs font-semibold text-emerald-400">Compound Interest</div>
-          <div className="text-sm text-zinc-400">Total Maturity Value:</div>
-          <div className="text-2xl font-bold font-mono tabular-nums text-white">
+          <div className="text-xs font-bold text-[#3B82F6]">Compound Interest</div>
+          <div className="text-sm text-[#FFFFFF]">Total Maturity Value:</div>
+          <div className="text-2xl font-bold font-mono tabular-nums text-[#22C55E]">
             {compoundTotal !== null ? formatNumber(compoundTotal, 2) : '—'}
           </div>
-          <div className="text-xs text-zinc-400 font-mono tabular-nums">
+          <div className="text-xs text-[#FFFFFF] font-mono tabular-nums">
             Compound Gain: {compoundInterest !== null ? formatNumber(compoundInterest, 2) : '—'}
           </div>
         </div>
@@ -517,35 +517,35 @@ export function TimeCalculator() {
 
   return (
     <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
-      <h3 className="text-lg font-semibold text-white">Time Duration Calculator</h3>
+      <h3 className="text-lg font-bold text-[#3B82F6]">Time Duration Calculator</h3>
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5 items-end text-xs">
         <div>
-          <label className="block text-zinc-400 mb-1">Hours 1</label>
-          <input type="number" min="0" value={hoursA} onChange={(e) => setHoursA(e.target.value)} className="w-full px-3 py-2 font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700" />
+          <label className="block text-[#FFFFFF] mb-1">Hours 1</label>
+          <input type="number" min="0" value={hoursA} onChange={(e) => setHoursA(e.target.value)} className="w-full px-3 py-2 font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
         </div>
         <div>
-          <label className="block text-zinc-400 mb-1">Mins 1</label>
-          <input type="number" min="0" max="59" value={minsA} onChange={(e) => setMinsA(e.target.value)} className="w-full px-3 py-2 font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700" />
+          <label className="block text-[#FFFFFF] mb-1">Mins 1</label>
+          <input type="number" min="0" max="59" value={minsA} onChange={(e) => setMinsA(e.target.value)} className="w-full px-3 py-2 font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
         </div>
         <div>
-          <label className="block text-zinc-400 mb-1">Operation</label>
-          <select value={op} onChange={(e) => setOp(e.target.value as 'add' | 'sub')} className="w-full px-3 py-2 text-white bg-zinc-950 rounded-lg border border-zinc-700">
+          <label className="block text-[#FFFFFF] mb-1">Operation</label>
+          <select value={op} onChange={(e) => setOp(e.target.value as 'add' | 'sub')} className="w-full px-3 py-2 text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700">
             <option value="add">+ Add</option>
             <option value="sub">− Subtract</option>
           </select>
         </div>
         <div>
-          <label className="block text-zinc-400 mb-1">Hours 2</label>
-          <input type="number" min="0" value={hoursB} onChange={(e) => setHoursB(e.target.value)} className="w-full px-3 py-2 font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700" />
+          <label className="block text-[#FFFFFF] mb-1">Hours 2</label>
+          <input type="number" min="0" value={hoursB} onChange={(e) => setHoursB(e.target.value)} className="w-full px-3 py-2 font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
         </div>
         <div>
-          <label className="block text-zinc-400 mb-1">Mins 2</label>
-          <input type="number" min="0" max="59" value={minsB} onChange={(e) => setMinsB(e.target.value)} className="w-full px-3 py-2 font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700" />
+          <label className="block text-[#FFFFFF] mb-1">Mins 2</label>
+          <input type="number" min="0" max="59" value={minsB} onChange={(e) => setMinsB(e.target.value)} className="w-full px-3 py-2 font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
         </div>
       </div>
       <div className="p-4 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-between">
-        <span className="text-xs text-zinc-400">Result Duration</span>
-        <span className="text-xl font-bold font-mono tabular-nums text-emerald-400">
+        <span className="text-xs text-[#FFFFFF]">Result Duration</span>
+        <span className="text-xl font-bold font-mono tabular-nums text-[#22C55E]">
           {outH}h {outM}m ({resultMins} mins)
         </span>
       </div>
@@ -574,55 +574,55 @@ export function ProfitLossAndTaxCalculators() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
-        <h3 className="text-lg font-semibold text-white">Profit &amp; Loss Calculator</h3>
+        <h3 className="text-lg font-bold text-[#3B82F6]">Profit &amp; Loss Calculator</h3>
         <div className="grid grid-cols-2 gap-3 text-xs">
           <div>
-            <label className="block text-zinc-400 mb-1">Cost Price</label>
-            <input type="number" min="0" step="any" value={costPrice} onChange={(e) => setCostPrice(e.target.value)} className="w-full px-3 py-2 font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700" />
+            <label className="block text-[#FFFFFF] mb-1">Cost Price</label>
+            <input type="number" min="0" step="any" value={costPrice} onChange={(e) => setCostPrice(e.target.value)} className="w-full px-3 py-2 font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
           </div>
           <div>
-            <label className="block text-zinc-400 mb-1">Selling Price</label>
-            <input type="number" min="0" step="any" value={sellPrice} onChange={(e) => setSellPrice(e.target.value)} className="w-full px-3 py-2 font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700" />
+            <label className="block text-[#FFFFFF] mb-1">Selling Price</label>
+            <input type="number" min="0" step="any" value={sellPrice} onChange={(e) => setSellPrice(e.target.value)} className="w-full px-3 py-2 font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
           </div>
         </div>
         <div className="grid grid-cols-3 gap-3 text-xs">
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-zinc-400">{net >= 0 ? 'Net Profit' : 'Net Loss'}</div>
-            <div className={`text-lg font-bold font-mono tabular-nums ${net >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+            <div className="text-[#FFFFFF]">{net >= 0 ? 'Net Profit' : 'Net Loss'}</div>
+            <div className={`text-lg font-bold font-mono tabular-nums ${net >= 0 ? 'text-[#22C55E]' : 'text-[#EF4444]'}`}>
               {formatNumber(net, 2)}
             </div>
           </div>
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-zinc-400">Profit Margin</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-white">{marginPct.toFixed(1)}%</div>
+            <div className="text-[#FFFFFF]">Profit Margin</div>
+            <div className="text-lg font-bold font-mono tabular-nums text-[#FFFFFF]">{marginPct.toFixed(1)}%</div>
           </div>
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-zinc-400">Markup %</div>
-            <div className="text-lg font-bold font-mono tabular-nums text-white">{markupPct.toFixed(1)}%</div>
+            <div className="text-[#FFFFFF]">Markup %</div>
+            <div className="text-lg font-bold font-mono tabular-nums text-[#FFFFFF]">{markupPct.toFixed(1)}%</div>
           </div>
         </div>
       </div>
 
       <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
-        <h3 className="text-lg font-semibold text-white">Income / Sales Tax Calculator</h3>
+        <h3 className="text-lg font-bold text-[#3B82F6]">Income / Sales Tax Calculator</h3>
         <div className="grid grid-cols-2 gap-3 text-xs">
           <div>
-            <label className="block text-zinc-400 mb-1">Gross Amount / Income</label>
-            <input type="number" min="0" step="any" value={grossIncome} onChange={(e) => setGrossIncome(e.target.value)} className="w-full px-3 py-2 font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700" />
+            <label className="block text-[#FFFFFF] mb-1">Gross Amount / Income</label>
+            <input type="number" min="0" step="any" value={grossIncome} onChange={(e) => setGrossIncome(e.target.value)} className="w-full px-3 py-2 font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
           </div>
           <div>
-            <label className="block text-zinc-400 mb-1">Effective Tax Rate (%)</label>
-            <input type="number" min="0" max="100" step="0.1" value={taxRatePct} onChange={(e) => setTaxRatePct(e.target.value)} className="w-full px-3 py-2 font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700" />
+            <label className="block text-[#FFFFFF] mb-1">Effective Tax Rate (%)</label>
+            <input type="number" min="0" max="100" step="0.1" value={taxRatePct} onChange={(e) => setTaxRatePct(e.target.value)} className="w-full px-3 py-2 font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 text-xs">
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-zinc-400">Estimated Tax Payable</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-amber-400">{formatNumber(taxAmt, 2)}</div>
+            <div className="text-[#FFFFFF]">Estimated Tax Payable</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#EF4444]">{formatNumber(taxAmt, 2)}</div>
           </div>
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-zinc-400">Net Take-Home Amount</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-emerald-400">{formatNumber(netAfterTax, 2)}</div>
+            <div className="text-[#FFFFFF]">Net Take-Home Amount</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#22C55E]">{formatNumber(netAfterTax, 2)}</div>
           </div>
         </div>
       </div>
@@ -652,57 +652,57 @@ export function UtilityCostCalculators() {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <div id="electricity-cost" className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
-        <h3 className="text-lg font-semibold text-white">Electricity Cost Calculator</h3>
+        <h3 className="text-lg font-bold text-[#3B82F6]">Electricity Cost Calculator</h3>
         <div className="grid grid-cols-3 gap-2.5 text-xs">
           <div>
-            <label className="block text-zinc-400 mb-1">Appliance Watts</label>
-            <input type="number" min="1" value={watts} onChange={(e) => setWatts(e.target.value)} className="w-full px-3 py-2 font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700" />
+            <label className="block text-[#FFFFFF] mb-1">Appliance Watts</label>
+            <input type="number" min="1" value={watts} onChange={(e) => setWatts(e.target.value)} className="w-full px-3 py-2 font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
           </div>
           <div>
-            <label className="block text-zinc-400 mb-1">Hours / Day</label>
-            <input type="number" min="0" max="24" step="0.5" value={hoursDay} onChange={(e) => setHoursDay(e.target.value)} className="w-full px-3 py-2 font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700" />
+            <label className="block text-[#FFFFFF] mb-1">Hours / Day</label>
+            <input type="number" min="0" max="24" step="0.5" value={hoursDay} onChange={(e) => setHoursDay(e.target.value)} className="w-full px-3 py-2 font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
           </div>
           <div>
-            <label className="block text-zinc-400 mb-1">Rate / kWh</label>
-            <input type="number" min="0" step="any" value={tariffUnit} onChange={(e) => setTariffUnit(e.target.value)} className="w-full px-3 py-2 font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700" />
+            <label className="block text-[#FFFFFF] mb-1">Rate / kWh</label>
+            <input type="number" min="0" step="any" value={tariffUnit} onChange={(e) => setTariffUnit(e.target.value)} className="w-full px-3 py-2 font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 text-xs">
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-zinc-400">30-Day Units (kWh)</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-white">{formatNumber(monthlyKwh, 1)} kWh</div>
+            <div className="text-[#FFFFFF]">30-Day Units (kWh)</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#FFFFFF]">{formatNumber(monthlyKwh, 1)} kWh</div>
           </div>
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-zinc-400">Estimated Monthly Cost</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-emerald-400">{formatNumber(monthlyBill, 0)}</div>
+            <div className="text-[#FFFFFF]">Estimated Monthly Cost</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#22C55E]">{formatNumber(monthlyBill, 0)}</div>
           </div>
         </div>
       </div>
 
       <div id="fuel-cost" className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
-        <h3 className="text-lg font-semibold text-white">Fuel Trip Cost Calculator</h3>
+        <h3 className="text-lg font-bold text-[#3B82F6]">Fuel Trip Cost Calculator</h3>
         <div className="grid grid-cols-3 gap-2.5 text-xs">
           <div>
-            <label className="block text-zinc-400 mb-1">Distance (km)</label>
-            <input type="number" min="0" step="any" value={distanceKm} onChange={(e) => setDistanceKm(e.target.value)} className="w-full px-3 py-2 font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700" />
+            <label className="block text-[#FFFFFF] mb-1">Distance (km)</label>
+            <input type="number" min="0" step="any" value={distanceKm} onChange={(e) => setDistanceKm(e.target.value)} className="w-full px-3 py-2 font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
           </div>
           <div>
-            <label className="block text-zinc-400 mb-1">Mileage (km/L)</label>
-            <input type="number" min="1" step="any" value={mileageKmPerL} onChange={(e) => setMileageKmPerL(e.target.value)} className="w-full px-3 py-2 font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700" />
+            <label className="block text-[#FFFFFF] mb-1">Mileage (km/L)</label>
+            <input type="number" min="1" step="any" value={mileageKmPerL} onChange={(e) => setMileageKmPerL(e.target.value)} className="w-full px-3 py-2 font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
           </div>
           <div>
-            <label className="block text-zinc-400 mb-1">Fuel Price / L</label>
-            <input type="number" min="0" step="any" value={fuelPriceL} onChange={(e) => setFuelPriceL(e.target.value)} className="w-full px-3 py-2 font-mono text-white bg-zinc-950 rounded-lg border border-zinc-700" />
+            <label className="block text-[#FFFFFF] mb-1">Fuel Price / L</label>
+            <input type="number" min="0" step="any" value={fuelPriceL} onChange={(e) => setFuelPriceL(e.target.value)} className="w-full px-3 py-2 font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3 text-xs">
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-zinc-400">Fuel Required</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-white">{formatNumber(litersNeeded, 2)} L</div>
+            <div className="text-[#FFFFFF]">Fuel Required</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#FFFFFF]">{formatNumber(litersNeeded, 2)} L</div>
           </div>
           <div className="p-3 rounded-lg bg-zinc-950 border border-zinc-800">
-            <div className="text-zinc-400">Total Trip Fuel Cost</div>
-            <div className="text-xl font-bold font-mono tabular-nums text-emerald-400">{formatNumber(tripCost, 0)}</div>
+            <div className="text-[#FFFFFF]">Total Trip Fuel Cost</div>
+            <div className="text-xl font-bold font-mono tabular-nums text-[#22C55E]">{formatNumber(tripCost, 0)}</div>
           </div>
         </div>
       </div>

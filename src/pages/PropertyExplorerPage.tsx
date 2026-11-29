@@ -66,68 +66,68 @@ export function PropertyExplorerPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         <div>
-          <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">
+          <div className="text-xs font-bold text-[#3B82F6] mb-1">
             Property &amp; Real Estate Explorer
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
-            <Building className="w-8 h-8 text-emerald-500 shrink-0" aria-hidden="true" />
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#22C55E] flex items-center gap-2.5">
+            <Building className="w-8 h-8 text-[#22C55E] shrink-0" aria-hidden="true" />
             <span>Real Estate Guides, Mortgage &amp; Rental Yield Estimator</span>
           </h1>
         </div>
 
-        <div className="rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-4 flex items-start gap-3 text-xs text-slate-600 dark:text-zinc-300">
-          <ShieldAlert className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" aria-hidden="true" />
+        <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-4 flex items-start gap-3 text-xs text-[#FFFFFF]">
+          <ShieldAlert className="w-4 h-4 text-[#EF4444] shrink-0 mt-0.5" aria-hidden="true" />
           <span>
             Honest Data Notice: Live residential property MLS listings require a licensed regional real-estate feed integration (Zameen/Bayut/MLS API). Zero fabricated home prices or fake listings are displayed—below are verified educational guides and interactive calculations from your own inputs.
           </span>
         </div>
 
         {/* Interactive Mortgage + Rental Yield Estimator */}
-        <section className="rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-6 space-y-6">
-          <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <Calculator className="w-5 h-5 text-emerald-500" aria-hidden="true" />
+        <section className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-6">
+          <h2 className="font-serif text-xl font-bold text-[#3B82F6] flex items-center gap-2">
+            <Calculator className="w-5 h-5 text-[#22C55E]" aria-hidden="true" />
             <span>Interactive Home Financing &amp; Rental Yield Calculator</span>
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
             <div>
-              <label className="block text-slate-500 dark:text-zinc-400 mb-1">Property Value</label>
-              <input type="number" min="0" value={propertyPrice} onChange={(e) => setPropertyPrice(e.target.value)} className="w-full px-3 py-2 font-mono text-sm text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700" />
+              <label className="block text-[#FFFFFF] mb-1">Property Value</label>
+              <input type="number" min="0" value={propertyPrice} onChange={(e) => setPropertyPrice(e.target.value)} className="w-full px-3 py-2 font-mono text-sm text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
             </div>
             <div>
-              <label className="block text-slate-500 dark:text-zinc-400 mb-1">Down Payment (%)</label>
-              <input type="number" min="0" max="100" value={downPaymentPct} onChange={(e) => setDownPaymentPct(e.target.value)} className="w-full px-3 py-2 font-mono text-sm text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700" />
+              <label className="block text-[#FFFFFF] mb-1">Down Payment (%)</label>
+              <input type="number" min="0" max="100" value={downPaymentPct} onChange={(e) => setDownPaymentPct(e.target.value)} className="w-full px-3 py-2 font-mono text-sm text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
             </div>
             <div>
-              <label className="block text-slate-500 dark:text-zinc-400 mb-1">Annual Rate (%)</label>
-              <input type="number" min="0" step="0.1" value={interestRatePct} onChange={(e) => setInterestRatePct(e.target.value)} className="w-full px-3 py-2 font-mono text-sm text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700" />
+              <label className="block text-[#FFFFFF] mb-1">Annual Rate (%)</label>
+              <input type="number" min="0" step="0.1" value={interestRatePct} onChange={(e) => setInterestRatePct(e.target.value)} className="w-full px-3 py-2 font-mono text-sm text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
             </div>
             <div>
-              <label className="block text-slate-500 dark:text-zinc-400 mb-1">Tenure (Years)</label>
-              <input type="number" min="1" max="40" value={tenureYears} onChange={(e) => setTenureYears(e.target.value)} className="w-full px-3 py-2 font-mono text-sm text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700" />
+              <label className="block text-[#FFFFFF] mb-1">Tenure (Years)</label>
+              <input type="number" min="1" max="40" value={tenureYears} onChange={(e) => setTenureYears(e.target.value)} className="w-full px-3 py-2 font-mono text-sm text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
             </div>
             <div>
-              <label className="block text-slate-500 dark:text-zinc-400 mb-1">Expected Monthly Rent</label>
-              <input type="number" min="0" value={monthlyRent} onChange={(e) => setMonthlyRent(e.target.value)} className="w-full px-3 py-2 font-mono text-sm text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700" />
+              <label className="block text-[#FFFFFF] mb-1">Expected Monthly Rent</label>
+              <input type="number" min="0" value={monthlyRent} onChange={(e) => setMonthlyRent(e.target.value)} className="w-full px-3 py-2 font-mono text-sm text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700" />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
-              <div className="text-xs text-slate-500 dark:text-zinc-400">Financed Loan Amount</div>
-              <div className="text-2xl font-bold font-mono tabular-nums text-slate-900 dark:text-white mt-1">
+            <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800">
+              <div className="text-xs text-[#3B82F6] font-semibold">Financed Loan Amount</div>
+              <div className="text-2xl font-bold font-mono tabular-nums text-[#FFFFFF] mt-1">
                 {formatNumber(loanPrincipal, 0)}
               </div>
             </div>
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
-              <div className="text-xs text-slate-500 dark:text-zinc-400">Estimated Monthly Installment</div>
-              <div className="text-2xl font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400 mt-1">
+            <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800">
+              <div className="text-xs text-[#3B82F6] font-semibold">Estimated Monthly Installment</div>
+              <div className="text-2xl font-bold font-mono tabular-nums text-[#22C55E] mt-1">
                 {formatNumber(monthlyMortgage, 0)}
               </div>
             </div>
-            <div className="p-4 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
-              <div className="text-xs text-slate-500 dark:text-zinc-400">Annual Gross Rental Yield</div>
-              <div className="text-2xl font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400 mt-1">
+            <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800">
+              <div className="text-xs text-[#3B82F6] font-semibold">Annual Gross Rental Yield</div>
+              <div className="text-2xl font-bold font-mono tabular-nums text-[#22C55E] mt-1">
                 {grossYieldPct.toFixed(2)}%
               </div>
             </div>
@@ -136,16 +136,16 @@ export function PropertyExplorerPage() {
 
         <section className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {PROPERTY_GUIDES.map((g) => (
-            <div key={g.title} className="rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-5 space-y-2">
-              <h3 className="text-base font-semibold text-slate-900 dark:text-white">{g.title}</h3>
-              <p className="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">{g.summary}</p>
+            <div key={g.title} className="rounded-xl bg-zinc-900 border border-zinc-800 p-5 space-y-2">
+              <h3 className="text-base font-bold text-[#3B82F6]">{g.title}</h3>
+              <p className="text-xs text-[#FFFFFF] leading-relaxed">{g.summary}</p>
             </div>
           ))}
         </section>
 
         {economyNews.length > 0 && (
           <section className="space-y-4">
-            <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">Macro Economy &amp; Rate Trends</h2>
+            <h2 className="font-serif text-2xl font-bold text-[#22C55E]">Macro Economy &amp; Rate Trends</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
               {economyNews.map((item) => <NewsCard key={item.id} item={item} />)}
             </div>

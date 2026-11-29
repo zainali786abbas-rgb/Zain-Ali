@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ShieldCheck } from 'lucide-react';
 import { SeoHead } from '../components/SeoHead';
+import { ContactPhoneLogoIcon, GmailLogoIcon } from '../components/ContactIcons';
+import { useSiteConfig } from '../context/SiteConfigContext';
 
 const POLICY_SECTIONS = [
   {
@@ -53,11 +55,15 @@ const POLICY_SECTIONS = [
   },
   {
     heading: '13. Contact Information',
-    body: 'If you have any questions about this Privacy Policy or how website data is handled, please contact us at zainali786abbas@gmail.com or visit our Contact Us page.',
+    body: 'If you have any questions about this Privacy Policy or how website data is handled, please contact us directly by phone at 03078378871, by Gmail at zainali786abbas@gmail.com, or visit our Contact Us page.',
   },
 ];
 
 export function PrivacyPolicyPage() {
+  const { siteConfig } = useSiteConfig();
+  const contactEmail = siteConfig.contactEmail || 'zainali786abbas@gmail.com';
+  const contactPhone = siteConfig.contactPhone || '03078378871';
+
   return (
     <>
       <SeoHead
@@ -68,37 +74,82 @@ export function PrivacyPolicyPage() {
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
         <header className="space-y-3 border-b border-zinc-800 pb-6">
-          <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-400">
-            <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 text-xs font-bold text-[#3B82F6]">
+            <ShieldCheck className="w-4 h-4 text-[#22C55E]" aria-hidden="true" />
             <span>Legal &amp; Transparency</span>
           </div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#22C55E]">
             Privacy Policy – Daily Life Helper
           </h1>
-          <p className="text-sm text-zinc-400">
-            Last updated: November 27, 2026 · Contact Email:{' '}
-            <a href="mailto:zainali786abbas@gmail.com" className="text-emerald-400 hover:underline">
-              zainali786abbas@gmail.com
-            </a>
+          <p className="text-sm text-[#FFFFFF] flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>Last updated: November 27, 2026</span>
+            <span>·</span>
+            <span>
+              Gmail:{' '}
+              <a href={`mailto:${contactEmail}`} className="text-[#22C55E] hover:text-[#3B82F6] hover:underline">
+                {contactEmail}
+              </a>
+            </span>
+            <span>·</span>
+            <span>
+              Contact:{' '}
+              <a href={`tel:${contactPhone}`} className="text-[#22C55E] hover:text-[#3B82F6] hover:underline font-mono tabular-nums">
+                {contactPhone}
+              </a>
+            </span>
           </p>
         </header>
 
         <div className="space-y-5">
           {POLICY_SECTIONS.map((sec) => (
             <section key={sec.heading} className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-2">
-              <h2 className="text-lg font-semibold text-white">{sec.heading}</h2>
-              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">{sec.body}</p>
+              <h2 className="text-lg font-bold text-[#3B82F6]">{sec.heading}</h2>
+              <p className="text-sm sm:text-base text-[#FFFFFF] leading-relaxed">
+                {sec.heading.startsWith('13.')
+                  ? `If you have any questions about this Privacy Policy or how website data is handled, please contact us directly by phone at ${contactPhone}, by Gmail at ${contactEmail}, or visit our Contact Us page.`
+                  : sec.body}
+              </p>
             </section>
           ))}
         </div>
 
+        {/* Dedicated Privacy Contact & Gmail Logo Cards */}
+        <section aria-label="Direct Privacy Contact" className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <a
+            href={`tel:${contactPhone}`}
+            className="rounded-xl bg-zinc-900 border border-zinc-800 hover:border-[#22C55E] transition-colors p-6 flex flex-col items-center text-center gap-3"
+          >
+            <ContactPhoneLogoIcon className="w-11 h-11" />
+            <div className="space-y-1">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#3B82F6]">Contact</div>
+              <div className="text-lg font-bold font-mono tabular-nums text-[#22C55E]">{contactPhone}</div>
+            </div>
+          </a>
+
+          <a
+            href={`mailto:${contactEmail}`}
+            className="rounded-xl bg-zinc-900 border border-zinc-800 hover:border-[#22C55E] transition-colors p-6 flex flex-col items-center text-center gap-3"
+          >
+            <GmailLogoIcon className="w-11 h-11" />
+            <div className="space-y-1">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#3B82F6]">Gmail</div>
+              <div className="text-base font-semibold text-[#FFFFFF] break-all">{contactEmail}</div>
+            </div>
+          </a>
+        </section>
+
         <div className="pt-4 border-t border-zinc-800 flex flex-wrap items-center justify-between gap-4 text-sm">
-          <Link to="/about" className="font-semibold text-emerald-400 hover:underline">
+          <Link to="/about" className="font-semibold text-[#22C55E] hover:text-[#3B82F6] hover:underline">
             About Daily Life Helper
           </Link>
-          <Link to="/contact" className="font-semibold text-emerald-400 hover:underline">
-            Contact Us
-          </Link>
+          <div className="flex items-center gap-5">
+            <Link to="/terms" className="font-semibold text-[#22C55E] hover:text-[#3B82F6] hover:underline">
+              Terms &amp; Disclaimer
+            </Link>
+            <Link to="/contact" className="font-semibold text-[#22C55E] hover:text-[#3B82F6] hover:underline">
+              Contact Us
+            </Link>
+          </div>
         </div>
       </div>
     </>

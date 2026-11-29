@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { motion } from 'motion/react';
 import { CurrencyConverterWidget } from '../components/CurrencyConverterWidget';
+import { EASE_OUT_EXPO } from '../components/MotionPrimitives';
 import { SeoHead } from '../components/SeoHead';
+import { trackPlatformEvent } from '../context/SiteConfigContext';
 import { StandardCalculator } from '../components/tools/CalculatorSuite';
 import {
   GeneralUnitConverter,
@@ -33,6 +36,7 @@ export function ToolsPage() {
   useEffect(() => {
     const t = searchParams.get('tool');
     if (!t) return;
+    trackPlatformEvent({ path: '/tools', toolId: t });
     if (['standard-calc', 'scientific-calc', 'percentage-calc', 'discount-calc', 'profit-loss'].includes(t)) {
       setTab('calculators');
     } else if (['currency-conv', 'temp-conv', 'length-conv', 'weight-conv', 'unit-conv'].includes(t)) {
@@ -62,11 +66,11 @@ export function ToolsPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         <div>
-          <div className="text-xs font-semibold text-emerald-400 mb-1">Universal Calculator &amp; Tool Center</div>
-          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+          <div className="text-xs font-bold text-[#3B82F6] mb-1">Universal Calculator &amp; Tool Center</div>
+          <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#22C55E]">
             {TOOLS_INDEX.length} Everyday Calculators, Converters &amp; Browser Utilities
           </h1>
-          <p className="text-sm text-zinc-400 mt-1.5 max-w-2xl">
+          <p className="text-sm text-[#FFFFFF] mt-1.5 max-w-2xl">
             Instant, accurate calculations running directly in your browser—plus live global currency exchange rates.
           </p>
         </div>
@@ -78,23 +82,39 @@ export function ToolsPage() {
             { id: 'converters', label: 'Currency & Units' },
             { id: 'time-text', label: 'Dates, Time & Text' },
             { id: 'finance-health', label: 'Finance, Bills & BMI' },
-          ].map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setTab(item.id as ToolTab)}
-              className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                tab === item.id ? 'bg-emerald-400 text-zinc-950' : 'text-zinc-300 hover:text-white'
-              }`}
-            >
-              {item.label}
-            </button>
-          ))}
+          ].map((item) => {
+            const active = tab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  setTab(item.id as ToolTab);
+                  trackPlatformEvent({ path: '/tools', toolId: `suite:${item.id}` });
+                }}
+                className="relative px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 text-[#FFFFFF]"
+              >
+                {active && (
+                  <motion.span
+                    layoutId="tools-active-tab"
+                    transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                    className="absolute inset-0 rounded-md bg-[#15803D]"
+                  />
+                )}
+                <span className="relative z-10">{item.label}</span>
+              </button>
+            );
+          })}
         </div>
 
         {(tab === 'all' || tab === 'calculators') && (
-          <section className="space-y-6">
-            <h2 className="font-serif text-2xl font-bold text-white">
+          <motion.section
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+            className="space-y-6"
+          >
+            <h2 className="font-serif text-2xl font-bold text-[#3B82F6]">
               Calculators, Percentage &amp; Discounts
             </h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -102,12 +122,17 @@ export function ToolsPage() {
               <StandardCalculator scientific />
             </div>
             <PercentageAndDiscountCalculators />
-          </section>
+          </motion.section>
         )}
 
         {(tab === 'all' || tab === 'converters') && (
-          <section className="space-y-6">
-            <h2 className="font-serif text-2xl font-bold text-white">
+          <motion.section
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+            className="space-y-6"
+          >
+            <h2 className="font-serif text-2xl font-bold text-[#3B82F6]">
               Currency &amp; Unit Converters
             </h2>
             <CurrencyConverterWidget showHistoryChart={false} />
@@ -117,12 +142,17 @@ export function ToolsPage() {
               <WeightConverter />
               <GeneralUnitConverter />
             </div>
-          </section>
+          </motion.section>
         )}
 
         {(tab === 'all' || tab === 'time-text') && (
-          <section className="space-y-6">
-            <h2 className="font-serif text-2xl font-bold text-white">
+          <motion.section
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+            className="space-y-6"
+          >
+            <h2 className="font-serif text-2xl font-bold text-[#3B82F6]">
               Dates, Time Duration, World Clock &amp; Text Counters
             </h2>
             <WorldClockWidget />
@@ -133,19 +163,24 @@ export function ToolsPage() {
             </div>
             <TimeCalculator />
             <WordAndCharCounter />
-          </section>
+          </motion.section>
         )}
 
         {(tab === 'all' || tab === 'finance-health') && (
-          <section className="space-y-6">
-            <h2 className="font-serif text-2xl font-bold text-white">
+          <motion.section
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+            className="space-y-6"
+          >
+            <h2 className="font-serif text-2xl font-bold text-[#22C55E]">
               Finance, Profit, Tax, Utility Bills &amp; Health
             </h2>
             <FinancialCalculatorsSuite />
             <ProfitLossAndTaxCalculators />
             <UtilityCostCalculators />
             <BmiCalculator />
-          </section>
+          </motion.section>
         )}
       </div>
     </>

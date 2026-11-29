@@ -45,22 +45,22 @@ export function TechnologyHubPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-10">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">
+            <div className="text-xs font-bold text-[#3B82F6] mb-1">
               Technology &amp; Innovation Hub
             </div>
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
-              <Cpu className="w-8 h-8 text-emerald-500 shrink-0" aria-hidden="true" />
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#22C55E] flex items-center gap-2.5">
+              <Cpu className="w-8 h-8 text-[#22C55E] shrink-0" aria-hidden="true" />
               <span>AI, Computing, Cybersecurity &amp; Science News</span>
             </h1>
           </div>
-          <Link to="/ai-assistant" className="px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-400 text-zinc-950 hover:bg-emerald-300">
+          <Link to="/ai-assistant" className="px-4 py-2 text-xs font-semibold rounded-lg bg-[#15803D] text-[#FFFFFF] hover:bg-[#166534]">
             Launch AI Daily Assistant
           </Link>
         </div>
 
         <section className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">Live Tech, AI &amp; Science Headlines</h2>
+            <h2 className="font-serif text-2xl font-bold text-[#3B82F6]">Live Tech, AI &amp; Science Headlines</h2>
             <div className="flex flex-wrap gap-1.5">
               {TECH_TOPICS.map((t) => (
                 <button
@@ -69,8 +69,8 @@ export function TechnologyHubPage() {
                   onClick={() => setTopic(t)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors ${
                     topic === t
-                      ? 'bg-emerald-400 text-zinc-950 border-emerald-400 font-semibold'
-                      : 'bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-800 hover:border-emerald-500'
+                      ? 'bg-[#15803D] text-[#FFFFFF] border-[#22C55E] font-semibold'
+                      : 'bg-zinc-900 text-[#FFFFFF] border-zinc-800 hover:border-[#22C55E]'
                   }`}
                 >
                   {t}
@@ -79,7 +79,7 @@ export function TechnologyHubPage() {
             </div>
           </div>
           {loading ? (
-            <div className="text-xs text-slate-500 dark:text-zinc-400">Loading technology feeds...</div>
+            <div className="text-xs text-[#FFFFFF]">Loading technology feeds...</div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {techNews.map((item) => <NewsCard key={item.id} item={item} />)}
@@ -88,14 +88,14 @@ export function TechnologyHubPage() {
         </section>
 
         <section className="space-y-4">
-          <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">Practical Technology &amp; Security Guides</h2>
+          <h2 className="font-serif text-2xl font-bold text-[#3B82F6]">Practical Technology &amp; Security Guides</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {TECH_GUIDES.map((g) => <GuideCard key={g.id} guide={g} />)}
           </div>
         </section>
 
         <section className="space-y-4">
-          <h2 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">In-Depth Tech &amp; AI Articles</h2>
+          <h2 className="font-serif text-2xl font-bold text-[#22C55E]">In-Depth Tech &amp; AI Articles</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {techArticles.map((a) => <ArticleCard key={a.slug} article={a} />)}
           </div>

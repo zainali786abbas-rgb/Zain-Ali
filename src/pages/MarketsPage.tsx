@@ -8,12 +8,17 @@ import {
   TrendingDown,
   TrendingUp,
 } from 'lucide-react';
+import { motion } from 'motion/react';
+import { AdPlacementSlot } from '../components/AdPlacementSlot';
 import { CurrencyConverterWidget } from '../components/CurrencyConverterWidget';
 import { ImageWithFallback } from '../components/ImageWithFallback';
+import { EASE_OUT_EXPO, FadeInSection } from '../components/MotionPrimitives';
 import { ProduceMarketPanel } from '../components/ProduceMarketPanel';
+import { ScopedAnnouncementBanner } from '../components/ScopedAnnouncementBanner';
 import { SeoHead } from '../components/SeoHead';
 import { SparklineChart } from '../components/SparklineChart';
 import { NewsCard } from '../components/cards/NewsCard';
+import { useSiteConfig } from '../context/SiteConfigContext';
 import {
   MARKET_CATEGORIES,
   MARKET_REGIONS,
@@ -43,21 +48,25 @@ function QuoteCard({ quote }: { quote: MarketQuote }) {
   const isPositive = (quote.change ?? 0) >= 0;
 
   return (
-    <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-5 flex flex-col justify-between space-y-4">
+    <motion.div
+      whileHover={{ y: -2 }}
+      transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
+      className="rounded-xl bg-zinc-900 border border-zinc-800 hover:border-[#22C55E]/50 transition-colors p-5 flex flex-col justify-between space-y-4"
+    >
       <div>
-        <div className="flex items-center justify-between text-xs text-zinc-400 mb-1.5">
-          <span className="font-mono text-emerald-400">{quote.symbol}</span>
+        <div className="flex items-center justify-between text-xs text-[#FFFFFF] mb-1.5">
+          <span className="font-mono font-semibold text-[#3B82F6]">{quote.symbol}</span>
           <span>{formatDataModeLabel(quote.dataMode)}</span>
         </div>
-        <h3 className="text-base font-semibold text-white">{quote.name}</h3>
+        <h3 className="text-base font-bold text-[#3B82F6]">{quote.name}</h3>
         <div className="mt-2 flex items-baseline gap-2.5 flex-wrap">
-          <span className="text-2xl font-bold font-mono tabular-nums text-white">
+          <span className="text-2xl font-bold font-mono tabular-nums text-[#FFFFFF]">
             {quote.price !== null ? `${quote.currency} ${formatNumber(quote.price, 2)}` : 'Data temporarily unavailable'}
           </span>
           {quote.change !== null && quote.changePercent !== null && (
             <span
               className={`text-xs font-mono font-semibold tabular-nums inline-flex items-center gap-1 ${
-                isPositive ? 'text-emerald-400' : 'text-rose-400'
+                isPositive ? 'text-[#22C55E]' : 'text-[#EF4444]'
               }`}
             >
               {isPositive ? (
@@ -71,11 +80,11 @@ function QuoteCard({ quote }: { quote: MarketQuote }) {
             </span>
           )}
         </div>
-        <div className="text-xs text-zinc-400 mt-1">
+        <div className="text-xs text-[#FFFFFF] mt-1">
           Unit: {quote.unit} · Status: {quote.marketState}
         </div>
         {(quote.exchangeTimezone || quote.tradingHoursNote) && (
-          <div className="text-[11px] text-zinc-500 mt-0.5">
+          <div className="text-[11px] text-[#FFFFFF] mt-0.5">
             {quote.exchangeTimezone}
             {quote.tradingHoursNote ? ` · ${quote.tradingHoursNote}` : ''}
           </div>
@@ -88,20 +97,21 @@ function QuoteCard({ quote }: { quote: MarketQuote }) {
           height={90}
         />
       ) : (
-        <div className="text-xs text-zinc-400 bg-zinc-950 rounded-lg p-3 border border-zinc-800">
+        <div className="text-xs text-[#FFFFFF] bg-zinc-950 rounded-lg p-3 border border-zinc-800">
           {quote.note || 'Historical series unavailable.'}
         </div>
       )}
 
-      <div className="text-[11px] text-zinc-500 border-t border-zinc-800 pt-2 flex justify-between gap-2">
+      <div className="text-[11px] text-[#FFFFFF] border-t border-zinc-800 pt-2 flex justify-between gap-2">
         <span className="truncate">{quote.sourceName}</span>
         <span className="tabular-nums shrink-0">{formatTimestamp(quote.lastUpdated)}</span>
       </div>
-    </div>
+    </motion.div>
   );
 }
 
 export function MarketsPage() {
+  const { marketControls } = useSiteConfig();
   const [markets, setMarkets] = useState<MarketsResponse | null>(null);
   const [currency, setCurrency] = useState<CurrencyResponse | null>(null);
   const [marketNews, setMarketNews] = useState<NewsItem[]>([]);
@@ -151,17 +161,29 @@ export function MarketsPage() {
     void loadData();
   }, []);
 
+  const enabledCategories = useMemo(() => {
+    const controls = marketControls.categoryControls || {};
+    return MARKET_CATEGORIES.filter((cat) => controls[cat.slug]?.enabled !== false);
+  }, [marketControls.categoryControls]);
+
   const filteredCategories = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return MARKET_CATEGORIES.filter((cat) => {
-      const matchesRegion =
-        regionFilter === 'Global Markets' || cat.regions.includes(regionFilter);
-      if (!matchesRegion) return false;
-      if (!q) return true;
-      const hay = `${cat.name} ${cat.shortTitle} ${cat.tagline} ${cat.keywords.join(' ')}`.toLowerCase();
-      return hay.includes(q);
-    });
-  }, [regionFilter, searchQuery]);
+    const controls = marketControls.categoryControls || {};
+    return enabledCategories
+      .filter((cat) => {
+        const matchesRegion =
+          regionFilter === 'Global Markets' || cat.regions.includes(regionFilter);
+        if (!matchesRegion) return false;
+        if (!q) return true;
+        const hay = `${cat.name} ${cat.shortTitle} ${cat.tagline} ${cat.keywords.join(' ')}`.toLowerCase();
+        return hay.includes(q);
+      })
+      .sort((a, b) => {
+        const fa = controls[a.slug]?.featured ? 1 : 0;
+        const fb = controls[b.slug]?.featured ? 1 : 0;
+        return fb - fa;
+      });
+  }, [enabledCategories, marketControls.categoryControls, regionFilter, searchQuery]);
 
   const filteredNews = useMemo(() => {
     if (newsTopic === 'all') {
@@ -219,17 +241,20 @@ export function MarketsPage() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+        <ScopedAnnouncementBanner section="markets" />
+        <AdPlacementSlot slotId="markets_top" />
+
         {/* Page Header + Search & Region Controls */}
         <section className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div className="max-w-3xl">
-              <div className="text-xs font-semibold text-emerald-400 mb-1">
+              <div className="text-xs font-semibold text-[#3B82F6] mb-1">
                 Global Financial &amp; Commodity Information Portal
               </div>
-              <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+              <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#22C55E]">
                 Global Markets: 15 Live Sectors &amp; Benchmarks
               </h1>
-              <p className="text-sm text-zinc-400 mt-1.5 leading-relaxed">
+              <p className="text-sm text-[#FFFFFF] mt-1.5 leading-relaxed">
                 Verified feeds across Gold &amp; Silver, Crude Oil, Natural Gas, Wholesale Vegetables &amp; Fruits, Stock Exchanges, Forex, Crypto, Crops, Petrol &amp; Diesel, Industrial Metals, Food Commodities, Government Bonds, and Global Indices. Informational data only—never simulated.
               </p>
             </div>
@@ -240,7 +265,7 @@ export function MarketsPage() {
                 void loadData();
               }}
               disabled={loading}
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-white bg-zinc-900 border border-zinc-700 hover:border-emerald-500 rounded-lg transition-colors self-start md:self-auto whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 text-sm font-medium text-[#FFFFFF] bg-zinc-900 border border-zinc-700 hover:border-[#22C55E] rounded-lg transition-colors self-start md:self-auto whitespace-nowrap shrink-0"
             >
               <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} aria-hidden="true" />
               <span>Refresh All Markets</span>
@@ -252,7 +277,7 @@ export function MarketsPage() {
             <div className="flex flex-col lg:flex-row lg:items-center gap-4">
               <div className="relative flex-1">
                 <Search
-                  className="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2"
+                  className="w-4 h-4 text-[#FFFFFF] absolute left-3.5 top-1/2 -translate-y-1/2"
                   aria-hidden="true"
                 />
                 <input
@@ -261,11 +286,11 @@ export function MarketsPage() {
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search gold, silver, oil, tomato, apple, PSX, NASDAQ, USD, bitcoin, petrol, copper, wheat, bonds..."
                   aria-label="Search market categories"
-                  className="w-full pl-10 pr-4 py-2.5 text-sm text-white bg-zinc-950 border border-zinc-700 rounded-lg placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full pl-10 pr-4 py-2.5 text-sm text-[#FFFFFF] bg-zinc-950 border border-zinc-700 rounded-lg placeholder:text-[#FFFFFF]/65 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
                 />
               </div>
-              <div className="text-xs text-zinc-400 tabular-nums shrink-0">
-                Showing <span className="font-semibold text-white">{filteredCategories.length}</span> of{' '}
+              <div className="text-xs text-[#FFFFFF] tabular-nums shrink-0">
+                Showing <span className="font-semibold text-[#22C55E]">{filteredCategories.length}</span> of{' '}
                 {MARKET_CATEGORIES.length} market categories
               </div>
             </div>
@@ -278,8 +303,8 @@ export function MarketsPage() {
                   onClick={() => setRegionFilter(reg)}
                   className={`px-3.5 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
                     regionFilter === reg
-                      ? 'bg-emerald-400 text-zinc-950 border-emerald-400'
-                      : 'bg-zinc-950 text-zinc-300 border-zinc-800 hover:border-emerald-500'
+                      ? 'bg-[#15803D] text-[#FFFFFF] border-[#22C55E]'
+                      : 'bg-zinc-950 text-[#FFFFFF] border-zinc-800 hover:border-[#22C55E]'
                   }`}
                 >
                   {reg}
@@ -293,14 +318,14 @@ export function MarketsPage() {
         <section className="space-y-5">
           <div className="flex items-end justify-between gap-4">
             <div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#3B82F6]">
                 All Market Categories
               </h2>
-              <p className="text-xs text-zinc-400 mt-1">
+              <p className="text-xs text-[#FFFFFF] mt-1">
                 Select any market category to open its full historical chart (1D–1Y), city/regional breakdowns, price drivers, and news.
               </p>
             </div>
-            <span className="text-xs text-zinc-500 tabular-nums hidden sm:inline">
+            <span className="text-xs text-[#FFFFFF] tabular-nums hidden sm:inline">
               Updated: {formatTimestamp(markets?.lastUpdated)}
             </span>
           </div>
@@ -309,47 +334,59 @@ export function MarketsPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {filteredCategories.map((cat) => {
                 const s = getCategoryCardSummary(cat, markets, currency, regionFilter);
+                const ctrl = marketControls.categoryControls?.[cat.slug];
+                const posterSrc = ctrl?.posterUrl?.trim() ? ctrl.posterUrl : cat.poster;
                 const hasPct = s.changePercent !== null;
                 const isPos = (s.changePercent ?? 0) >= 0;
 
                 return (
-                  <article
+                  <motion.article
                     key={cat.slug}
-                    className="group rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden hover:border-emerald-500/60 transition-colors flex flex-col justify-between"
+                    whileHover={{ y: -3 }}
+                    transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
+                    className={`group rounded-xl bg-zinc-900 border overflow-hidden hover:border-[#22C55E]/60 transition-colors flex flex-col justify-between ${
+                      ctrl?.featured ? 'border-[#22C55E]/50' : 'border-zinc-800'
+                    }`}
                   >
                     <div>
                       <Link to={`/markets/${cat.slug}`} className="block aspect-[4/3] bg-zinc-950 overflow-hidden relative">
                         <ImageWithFallback
-                          src={cat.poster}
+                          src={posterSrc}
                           alt={cat.posterAlt}
-                          className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200"
+                          className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out"
                         />
                         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/80 via-black/35 to-transparent" />
                       </Link>
 
                       <div className="p-5 space-y-3">
-                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-400">
-                          <span className="font-semibold text-emerald-400">{cat.shortTitle}</span>
+                        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#FFFFFF]">
+                          <span className="font-semibold text-[#3B82F6]">
+                            {cat.shortTitle}
+                            {ctrl?.featured ? ' · Featured' : ''}
+                          </span>
                           <span>{s.statusLabel}</span>
                         </div>
+                        {ctrl?.customNote && (
+                          <p className="text-[11px] text-[#22C55E] leading-snug">{ctrl.customNote}</p>
+                        )}
 
-                        <h3 className="text-xl font-serif font-bold text-white leading-snug">
+                        <h3 className="text-xl font-serif font-bold text-[#3B82F6] leading-snug">
                           <Link
                             to={`/markets/${cat.slug}`}
-                            className="hover:text-emerald-400 transition-colors"
+                            className="hover:text-[#22C55E] transition-colors"
                           >
                             {cat.name}
                           </Link>
                         </h3>
 
                         <div className="pt-1 flex items-baseline justify-between gap-2 flex-wrap">
-                          <span className="text-2xl font-bold font-mono tabular-nums text-white">
+                          <span className="text-2xl font-bold font-mono tabular-nums text-[#FFFFFF]">
                             {loading && !markets ? 'Loading...' : s.latestPriceText}
                           </span>
                           {hasPct && (
                             <span
                               className={`inline-flex items-center gap-1 text-xs font-mono font-semibold tabular-nums ${
-                                isPos ? 'text-emerald-400' : 'text-rose-400'
+                                isPos ? 'text-[#22C55E]' : 'text-[#EF4444]'
                               }`}
                             >
                               {isPos ? (
@@ -363,33 +400,33 @@ export function MarketsPage() {
                           )}
                         </div>
 
-                        <div className="text-xs text-zinc-300">{s.currencyUnitText}</div>
-                        <div className="text-xs text-zinc-500 tabular-nums">
+                        <div className="text-xs text-[#FFFFFF]">{s.currencyUnitText}</div>
+                        <div className="text-xs text-[#FFFFFF] tabular-nums">
                           Previous Close / Ref: {s.previousCloseText}
                         </div>
                       </div>
                     </div>
 
                     <div className="px-5 py-3.5 bg-zinc-950/60 border-t border-zinc-800 flex items-center justify-between gap-3">
-                      <div className="min-w-0 text-[11px] text-zinc-500">
+                      <div className="min-w-0 text-[11px] text-[#FFFFFF]">
                         <div className="truncate">{s.sourceName}</div>
                         <div className="tabular-nums">{formatTimestamp(s.lastUpdated)}</div>
                       </div>
                       <Link
                         to={`/markets/${cat.slug}`}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-zinc-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-[#FFFFFF] bg-[#15803D] hover:bg-[#166534] rounded-lg transition-colors whitespace-nowrap shrink-0"
                       >
                         <span>View Details</span>
-                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-150" aria-hidden="true" />
                       </Link>
                     </div>
-                  </article>
+                  </motion.article>
                 );
               })}
             </div>
           ) : (
             <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-8 text-center space-y-3">
-              <div className="text-base font-semibold text-white">
+              <div className="text-base font-semibold text-[#FFFFFF]">
                 No market categories match &ldquo;{searchQuery}&rdquo; in {regionFilter}
               </div>
               <button
@@ -398,7 +435,7 @@ export function MarketsPage() {
                   setSearchQuery('');
                   setRegionFilter('Global Markets');
                 }}
-                className="px-4 py-2 text-xs font-semibold bg-emerald-400 text-zinc-950 rounded-lg hover:bg-emerald-300 transition-colors"
+                className="px-4 py-2 text-xs font-semibold bg-[#15803D] text-[#FFFFFF] rounded-lg hover:bg-[#166534] transition-colors"
               >
                 Reset Search &amp; Region Filters
               </button>
@@ -418,29 +455,35 @@ export function MarketsPage() {
               { id: 'commodities', label: 'Metals, Crops & Food' },
               { id: 'bonds', label: 'Bonds & Treasury' },
               { id: 'crypto', label: 'Cryptocurrency' },
-            ].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                className={`px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                  activeTab === tab.id
-                    ? 'bg-emerald-400 text-zinc-950'
-                    : 'text-zinc-300 hover:text-white'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
+            ].map((tab) => {
+              const active = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setActiveTab(tab.id as typeof activeTab)}
+                  className="relative px-3.5 py-2 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 text-[#FFFFFF]"
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="markets-workbench-tab"
+                      transition={{ type: 'spring', stiffness: 450, damping: 34 }}
+                      className="absolute inset-0 rounded-md bg-[#15803D]"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
           </div>
 
           {(activeTab === 'all' || activeTab === 'indices') && (
             <section id="indices" className="space-y-5">
               <div>
-                <h2 className="font-serif text-2xl font-bold text-white">
+                <h2 className="font-serif text-2xl font-bold text-[#3B82F6]">
                   Stock Markets &amp; Global Indices
                 </h2>
-                <p className="text-xs text-zinc-400 mt-1">
+                <p className="text-xs text-[#FFFFFF] mt-1">
                   PSX KSE-100, S&amp;P 500, Dow Jones, NASDAQ, FTSE 100, DAX, Nikkei 225, Hang Seng, and Shanghai Composite with exchange timezones.
                 </p>
               </div>
@@ -455,33 +498,33 @@ export function MarketsPage() {
           {(activeTab === 'all' || activeTab === 'gold') && (
             <section id="bullion" className="space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-                <h2 className="font-serif text-2xl font-bold text-white">
+                <h2 className="font-serif text-2xl font-bold text-[#3B82F6]">
                   Gold &amp; Silver Prices (International &amp; Pakistan)
                 </h2>
-                <span className="text-xs text-zinc-400">
+                <span className="text-xs text-[#FFFFFF]">
                   {bullion ? 'Spot-Derived PKR Equivalent (XAU/XAG × Live USD/PKR)' : 'International Bullion'}
                 </span>
               </div>
 
               {bullion && (
                 <div className="rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden">
-                  <div className="px-6 py-4 bg-zinc-950 border-b border-zinc-800 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="px-6 py-4 bg-zinc-950 border-b border-zinc-800 text-[#FFFFFF] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <h3 className="text-base font-semibold text-emerald-400">
+                      <h3 className="text-base font-bold text-[#3B82F6]">
                         Pakistan Spot-Derived Gold (24K–18K) &amp; Silver (Gram, Oz, Tola, Kg)
                       </h3>
-                      <p className="text-xs text-zinc-400 mt-0.5">
+                      <p className="text-xs text-[#FFFFFF] mt-0.5">
                         Gold ${formatNumber(bullion.xauUsdUsed, 2)}/oz · Silver ${formatNumber(bullion.xagUsdUsed, 2)}/oz · USD/PKR {formatNumber(bullion.usdToPkrUsed, 2)}
                       </p>
                     </div>
-                    <span className="text-xs text-zinc-400 tabular-nums">
+                    <span className="text-xs text-[#FFFFFF] tabular-nums">
                       Updated: {formatTimestamp(bullion.lastUpdated)}
                     </span>
                   </div>
 
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm text-left">
-                      <thead className="bg-zinc-950/60 text-xs text-zinc-400 border-b border-zinc-800">
+                      <thead className="bg-zinc-950 text-xs text-[#3B82F6] border-b border-zinc-800">
                         <tr>
                           <th className="py-3 px-6 font-semibold">Purity / Metal</th>
                           <th className="py-3 px-6 font-semibold text-right">Per Gram (PKR)</th>
@@ -489,49 +532,49 @@ export function MarketsPage() {
                           <th className="py-3 px-6 font-semibold text-right">Per Tola / Kg (PKR)</th>
                         </tr>
                       </thead>
-                      <tbody className="divide-y divide-zinc-800 font-mono tabular-nums text-zinc-200">
+                      <tbody className="divide-y divide-zinc-800 font-mono tabular-nums text-[#FFFFFF]">
                         <tr>
-                          <td className="py-3 px-6 font-sans font-semibold text-white">24K Gold (Pure 999)</td>
+                          <td className="py-3 px-6 font-sans font-semibold text-[#FFFFFF]">24K Gold (Pure 999)</td>
                           <td className="py-3 px-6 text-right">{formatInteger(bullion.perGram24k)}</td>
                           <td className="py-3 px-6 text-right">{formatInteger(bullion.per10Grams24k)} / 10g</td>
-                          <td className="py-3 px-6 text-right font-bold text-emerald-400">
+                          <td className="py-3 px-6 text-right font-bold text-[#22C55E]">
                             {formatInteger(bullion.perTola24k)} / tola
                           </td>
                         </tr>
                         <tr>
-                          <td className="py-3 px-6 font-sans font-medium text-zinc-200">22K Gold (916)</td>
+                          <td className="py-3 px-6 font-sans font-medium text-[#FFFFFF]">22K Gold (916)</td>
                           <td className="py-3 px-6 text-right">{formatInteger(bullion.perGram22k)}</td>
                           <td className="py-3 px-6 text-right">{formatInteger(bullion.perGram22k * 10)} / 10g</td>
                           <td className="py-3 px-6 text-right font-semibold">{formatInteger(bullion.perTola22k)} / tola</td>
                         </tr>
                         <tr>
-                          <td className="py-3 px-6 font-sans font-medium text-zinc-200">21K Gold (875)</td>
+                          <td className="py-3 px-6 font-sans font-medium text-[#FFFFFF]">21K Gold (875)</td>
                           <td className="py-3 px-6 text-right">{formatInteger(bullion.perGram21k)}</td>
                           <td className="py-3 px-6 text-right">{formatInteger(bullion.perGram21k * 10)} / 10g</td>
                           <td className="py-3 px-6 text-right font-semibold">{formatInteger(bullion.perTola21k)} / tola</td>
                         </tr>
                         <tr>
-                          <td className="py-3 px-6 font-sans font-medium text-zinc-200">18K Gold (750)</td>
+                          <td className="py-3 px-6 font-sans font-medium text-[#FFFFFF]">18K Gold (750)</td>
                           <td className="py-3 px-6 text-right">{formatInteger(bullion.perGram18k)}</td>
                           <td className="py-3 px-6 text-right">{formatInteger(bullion.perGram18k * 10)} / 10g</td>
                           <td className="py-3 px-6 text-right font-semibold">{formatInteger(bullion.perTola18k)} / tola</td>
                         </tr>
                         <tr className="bg-zinc-950/40">
-                          <td className="py-3 px-6 font-sans font-semibold text-white">
+                          <td className="py-3 px-6 font-sans font-semibold text-[#FFFFFF]">
                             Silver (Gram, Oz, Tola &amp; Kg)
                           </td>
                           <td className="py-3 px-6 text-right">{formatInteger(bullion.silverPerGramPkr)}</td>
-                          <td className="py-3 px-6 text-right text-zinc-300">
+                          <td className="py-3 px-6 text-right text-[#FFFFFF]">
                             {formatInteger(bullion.silverPerOuncePkr)} / oz
                           </td>
-                          <td className="py-3 px-6 text-right font-bold text-emerald-400">
+                          <td className="py-3 px-6 text-right font-bold text-[#22C55E]">
                             {formatInteger(bullion.silverPerTolaPkr)} / tola · {formatInteger(bullion.silverPerKgPkr)} / kg
                           </td>
                         </tr>
                       </tbody>
                     </table>
                   </div>
-                  <div className="px-6 py-3 bg-zinc-950 border-t border-zinc-800 text-xs text-zinc-400">
+                  <div className="px-6 py-3 bg-zinc-950 border-t border-zinc-800 text-xs text-[#FFFFFF]">
                     {bullion.note}
                   </div>
                 </div>
@@ -548,10 +591,10 @@ export function MarketsPage() {
           {(activeTab === 'all' || activeTab === 'produce') && (
             <section id="produce" className="space-y-5">
               <div>
-                <h2 className="font-serif text-2xl font-bold text-white">
+                <h2 className="font-serif text-2xl font-bold text-[#3B82F6]">
                   Vegetable &amp; Fruit Markets (Country &amp; City Wholesale Mandis)
                 </h2>
-                <p className="text-xs text-zinc-400 mt-1">
+                <p className="text-xs text-[#FFFFFF] mt-1">
                   Live daily wholesale auction rates from AMIS Punjab across Lahore, Faisalabad, Rawalpindi, Multan, and other cities—clearly labeled as wholesale mandi rates.
                 </p>
               </div>
@@ -562,10 +605,10 @@ export function MarketsPage() {
           {(activeTab === 'all' || activeTab === 'energy') && (
             <section id="energy" className="space-y-6">
               <div>
-                <h2 className="font-serif text-2xl font-bold text-white">
+                <h2 className="font-serif text-2xl font-bold text-[#3B82F6]">
                   Crude Oil, Natural Gas &amp; Petrol / Diesel Markets
                 </h2>
-                <p className="text-xs text-zinc-400 mt-1">
+                <p className="text-xs text-[#FFFFFF] mt-1">
                   Official Pakistan State Oil (PSO) fuel pump rates alongside Brent Crude, WTI, Henry Hub Natural Gas, RBOB Gasoline, and ULSD Diesel futures.
                 </p>
               </div>
@@ -573,14 +616,14 @@ export function MarketsPage() {
               {markets?.fuelPakistan && (
                 <div className="rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden">
                   <div className="px-6 py-3.5 bg-zinc-950 border-b border-zinc-800 flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-emerald-400">
+                    <span className="text-sm font-bold text-[#3B82F6]">
                       Pakistan Domestic Fuel Rates (Pakistan State Oil · Effective {markets.fuelPakistan[0]?.effectiveDate})
                     </span>
                     <a
                       href="https://psopk.com/en/fuels/fuel-prices"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:underline"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#22C55E] hover:underline"
                     >
                       <span>PSO Official Page</span>
                       <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -589,11 +632,11 @@ export function MarketsPage() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-zinc-800">
                     {markets.fuelPakistan.map((f) => (
                       <div key={f.id} className="p-4 space-y-1">
-                        <div className="text-xs font-medium text-zinc-300 line-clamp-1">{f.name}</div>
-                        <div className="text-lg font-bold font-mono tabular-nums text-white">
+                        <div className="text-xs font-medium text-[#FFFFFF] line-clamp-1">{f.name}</div>
+                        <div className="text-lg font-bold font-mono tabular-nums text-[#22C55E]">
                           {f.price !== null ? `${f.currency} ${formatNumber(f.price, 2)}` : 'Unavailable'}
                         </div>
-                        <div className="text-[11px] text-zinc-500">{f.unit}</div>
+                        <div className="text-[11px] text-[#FFFFFF]">{f.unit}</div>
                       </div>
                     ))}
                   </div>
@@ -611,10 +654,10 @@ export function MarketsPage() {
           {(activeTab === 'all' || activeTab === 'commodities') && (
             <section id="commodities" className="space-y-6">
               <div>
-                <h2 className="font-serif text-2xl font-bold text-white">
+                <h2 className="font-serif text-2xl font-bold text-[#3B82F6]">
                   Industrial Metals, Agricultural Crops &amp; Food Commodities
                 </h2>
-                <p className="text-xs text-zinc-400 mt-1">
+                <p className="text-xs text-[#FFFFFF] mt-1">
                   Copper, Aluminum, Iron Ore, Wheat, Rough Rice, Corn, Cotton, Sugar, Soybean/Cooking Oil, Coffee, and Cocoa benchmarks.
                 </p>
               </div>
@@ -629,10 +672,10 @@ export function MarketsPage() {
           {(activeTab === 'all' || activeTab === 'bonds') && (
             <section id="bonds" className="space-y-5">
               <div>
-                <h2 className="font-serif text-2xl font-bold text-white">
+                <h2 className="font-serif text-2xl font-bold text-[#3B82F6]">
                   Bonds &amp; Government Securities
                 </h2>
-                <p className="text-xs text-zinc-400 mt-1">
+                <p className="text-xs text-[#FFFFFF] mt-1">
                   Official U.S. Department of the Treasury daily yield curve alongside Treasury yield benchmarks.
                 </p>
               </div>
@@ -640,14 +683,14 @@ export function MarketsPage() {
               {markets?.bondsSummary && markets.bondsSummary.usTreasuryCurve.length > 0 && (
                 <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-5 space-y-3">
                   <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                    <span className="font-semibold text-emerald-400">
+                    <span className="font-bold text-[#3B82F6]">
                       U.S. Treasury Daily Par Yield Curve ({markets.bondsSummary.yieldCurveDate})
                     </span>
                     <a
                       href={markets.bondsSummary.sourceUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-semibold text-emerald-400 hover:underline"
+                      className="inline-flex items-center gap-1 font-semibold text-[#22C55E] hover:underline"
                     >
                       <span>Treasury.gov</span>
                       <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -656,8 +699,8 @@ export function MarketsPage() {
                   <div className="grid grid-cols-2 sm:grid-cols-5 lg:grid-cols-10 gap-2.5 font-mono tabular-nums">
                     {markets.bondsSummary.usTreasuryCurve.map((pt) => (
                       <div key={pt.maturity} className="rounded-lg bg-zinc-950 border border-zinc-800 p-2.5 text-center">
-                        <div className="text-[11px] font-sans text-zinc-400">{pt.maturity}</div>
-                        <div className="text-sm font-bold text-white mt-0.5">{formatNumber(pt.yieldPct, 2)}%</div>
+                        <div className="text-[11px] font-sans text-[#FFFFFF]">{pt.maturity}</div>
+                        <div className="text-sm font-bold text-[#22C55E] mt-0.5">{formatNumber(pt.yieldPct, 2)}%</div>
                       </div>
                     ))}
                   </div>
@@ -675,10 +718,10 @@ export function MarketsPage() {
           {(activeTab === 'all' || activeTab === 'crypto') && (
             <section id="crypto" className="space-y-5">
               <div>
-                <h2 className="font-serif text-2xl font-bold text-white">
+                <h2 className="font-serif text-2xl font-bold text-[#3B82F6]">
                   Cryptocurrency Markets (24/7 Spot USD)
                 </h2>
-                <p className="text-xs text-zinc-400 mt-1">
+                <p className="text-xs text-[#FFFFFF] mt-1">
                   Live USD spot prices and 30-day trend series for Bitcoin, Ethereum, BNB, Solana, XRP, and Cardano.
                 </p>
               </div>
@@ -696,16 +739,16 @@ export function MarketsPage() {
           <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {markets.referenceNotices.map((notice) => (
               <div key={notice.name} className="rounded-xl bg-zinc-900 border border-zinc-800 p-5 space-y-2">
-                <div className="text-xs font-semibold text-emerald-400">{notice.category}</div>
-                <h3 className="text-base font-semibold text-white">{notice.name}</h3>
-                <p className="text-sm text-zinc-300 leading-relaxed">{notice.note}</p>
-                <div className="pt-2 flex items-center justify-between text-xs text-zinc-400">
+                <div className="text-xs font-semibold text-[#3B82F6]">{notice.category}</div>
+                <h3 className="text-base font-bold text-[#3B82F6]">{notice.name}</h3>
+                <p className="text-sm text-[#FFFFFF] leading-relaxed">{notice.note}</p>
+                <div className="pt-2 flex items-center justify-between text-xs text-[#FFFFFF]">
                   <span>{notice.status}</span>
                   <a
                     href={notice.officialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-semibold text-emerald-400 hover:underline"
+                    className="inline-flex items-center gap-1 font-semibold text-[#22C55E] hover:underline"
                   >
                     <span>{notice.officialSource}</span>
                     <ExternalLink className="w-3 h-3" aria-hidden="true" />
@@ -717,43 +760,45 @@ export function MarketsPage() {
         )}
 
         {/* Forex & Currency Converter */}
-        <section id="currency" className="space-y-6 pt-4 border-t border-zinc-800">
-          <div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">
-              Forex Market &amp; Live Currency Converter
-            </h2>
-            <p className="text-sm text-zinc-400 mt-1">
-              Interbank foreign exchange rates across USD, GBP, EUR, AED, SAR, PKR, and global currencies with historical charts.
-            </p>
-          </div>
+        <FadeInSection>
+          <section id="currency" className="space-y-6 pt-4 border-t border-zinc-800">
+            <div>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#3B82F6]">
+                Forex Market &amp; Live Currency Converter
+              </h2>
+              <p className="text-sm text-[#FFFFFF] mt-1">
+                Interbank foreign exchange rates across USD, GBP, EUR, AED, SAR, PKR, and global currencies with historical charts.
+              </p>
+            </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
-            {fxPairs.map((pair) => (
-              <div key={pair.label} className="rounded-xl bg-zinc-900 border border-zinc-800 p-4">
-                <div className="text-xs font-medium text-zinc-400">{pair.label}</div>
-                <div className="text-lg font-bold font-mono tabular-nums text-emerald-400 mt-1">
-                  {typeof pair.rate === 'number' ? formatNumber(pair.rate, pair.unit === 'PKR' ? 2 : 4) : '—'}
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+              {fxPairs.map((pair) => (
+                <div key={pair.label} className="interactive-lift rounded-xl bg-zinc-900 border border-zinc-800 hover:border-[#22C55E]/50 p-4">
+                  <div className="text-xs font-medium text-[#FFFFFF]">{pair.label}</div>
+                  <div className="text-lg font-bold font-mono tabular-nums text-[#22C55E] mt-1">
+                    {typeof pair.rate === 'number' ? formatNumber(pair.rate, pair.unit === 'PKR' ? 2 : 4) : '—'}
+                  </div>
+                  <div className="text-[11px] text-[#FFFFFF]">{pair.unit}</div>
                 </div>
-                <div className="text-[11px] text-zinc-500">{pair.unit}</div>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
 
-          <CurrencyConverterWidget showHistoryChart />
-        </section>
+            <CurrencyConverterWidget showHistoryChart />
+          </section>
+        </FadeInSection>
 
         {/* Dedicated Market News & Analysis Area */}
         <section className="space-y-5 pt-4 border-t border-zinc-800">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#3B82F6]">
                 Market News &amp; Economic Analysis
               </h2>
-              <p className="text-xs text-zinc-400 mt-1">
+              <p className="text-xs text-[#FFFFFF] mt-1">
                 Filter verified market reporting across Gold &amp; Silver, Oil &amp; Energy, Stocks, Currencies, Agriculture, Crypto, and Global Economy.
               </p>
             </div>
-            <Link to="/news" className="text-sm font-semibold text-emerald-400 hover:underline whitespace-nowrap shrink-0">
+            <Link to="/news" className="text-sm font-semibold text-[#22C55E] hover:underline whitespace-nowrap shrink-0">
               All Global News
             </Link>
           </div>
@@ -766,8 +811,8 @@ export function MarketsPage() {
                 onClick={() => setNewsTopic(topic.id)}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
                   newsTopic === topic.id
-                    ? 'bg-emerald-400 text-zinc-950 border-emerald-400'
-                    : 'bg-zinc-900 text-zinc-300 border-zinc-800 hover:border-emerald-500'
+                    ? 'bg-[#15803D] text-[#FFFFFF] border-[#22C55E]'
+                    : 'bg-zinc-900 text-[#FFFFFF] border-zinc-800 hover:border-[#22C55E]'
                 }`}
               >
                 {topic.label}
@@ -782,7 +827,7 @@ export function MarketsPage() {
               ))}
             </div>
           ) : (
-            <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 text-sm text-zinc-400">
+            <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 text-sm text-[#FFFFFF]">
               {loading
                 ? 'Loading verified market headlines...'
                 : 'No headlines matched this sub-topic in the current news cycle. Select "All Market News" to view latest financial reporting.'}

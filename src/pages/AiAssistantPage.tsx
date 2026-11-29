@@ -14,6 +14,7 @@ import {
 import { SeoHead } from '../components/SeoHead';
 import { useCity } from '../context/CityContext';
 import { usePersonalStore } from '../context/PersonalStoreContext';
+import { useSiteConfig } from '../context/SiteConfigContext';
 import type { AiChatMessage, AiChatSource } from '../types';
 import { formatTimestamp } from '../utils/formatters';
 
@@ -35,17 +36,47 @@ const QUICK_PROMPTS = [
   'Give me a concise briefing in Urdu on today’s weather and key global headlines.',
 ];
 
+const MODE_CONFIG_KEY: Record<string, keyof ReturnType<typeof useSiteConfig>['aiConfig']['enabledModes']> = {
+  'Ask Anything': 'askAnything',
+  'Summarize Text': 'summarize',
+  'Compare Countries': 'compareCountries',
+  'Market Explainer': 'marketExplainer',
+  Translate: 'translate',
+  'Short Report': 'shortReport',
+};
+
 export function AiAssistantPage() {
   const { selectedCity } = useCity();
   const { recordView } = usePersonalStore();
+  const { aiConfig } = useSiteConfig();
   const [messages, setMessages] = useState<AiChatMessage[]>([]);
   const [input, setInput] = useState('');
-  const [language, setLanguage] = useState<LanguageOption>('Auto');
+  const [language, setLanguage] = useState<LanguageOption>(aiConfig.defaultLanguage || 'Auto');
   const [taskMode, setTaskMode] = useState<string>('Ask Anything');
-  const [includeLiveContext, setIncludeLiveContext] = useState(true);
+  const [includeLiveContext, setIncludeLiveContext] = useState(aiConfig.includeLiveContextDefault);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
+  const defaultsSyncedRef = useRef(false);
+
+  const enabledTaskModes = TASK_MODES.filter((m) => {
+    const key = MODE_CONFIG_KEY[m.id];
+    return key ? aiConfig.enabledModes[key] !== false : true;
+  });
+
+  useEffect(() => {
+    if (!defaultsSyncedRef.current && aiConfig) {
+      setLanguage(aiConfig.defaultLanguage || 'Auto');
+      setIncludeLiveContext(aiConfig.includeLiveContextDefault);
+      defaultsSyncedRef.current = true;
+    }
+  }, [aiConfig]);
+
+  useEffect(() => {
+    if (enabledTaskModes.length > 0 && !enabledTaskModes.some((m) => m.id === taskMode)) {
+      setTaskMode(enabledTaskModes[0].id);
+    }
+  }, [enabledTaskModes, taskMode]);
 
   useEffect(() => {
     recordView({ title: 'AI Daily Assistant', path: '/ai-assistant', category: 'Intelligence' });
@@ -57,7 +88,7 @@ export function AiAssistantPage() {
 
   const sendMessage = async (promptText?: string) => {
     const text = (promptText ?? input).trim();
-    if (!text || loading) return;
+    if (!text || loading || !aiConfig.enabled) return;
 
     setErrorMsg(null);
     const userMsg: AiChatMessage = {
@@ -136,14 +167,14 @@ export function AiAssistantPage() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">
+            <div className="text-xs font-semibold text-[#3B82F6] mb-1">
               AI Daily Assistant · Search Grounded
             </div>
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
-              <Bot className="w-8 h-8 text-emerald-500 shrink-0" aria-hidden="true" />
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#22C55E] flex items-center gap-2.5">
+              <Bot className="w-8 h-8 text-[#22C55E] shrink-0" aria-hidden="true" />
               <span>AI Daily Research &amp; Briefing Assistant</span>
             </h1>
-            <p className="text-sm text-slate-600 dark:text-zinc-400 mt-1.5">
+            <p className="text-sm text-[#FFFFFF] mt-1.5">
               Supports English, Urdu (اردو), and Roman Urdu · Grounded in live {selectedCity.name} context &amp; Google Search verification.
             </p>
           </div>
@@ -155,7 +186,7 @@ export function AiAssistantPage() {
                 setMessages([]);
                 setErrorMsg(null);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-slate-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 hover:border-rose-500 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg border border-[#EF4444]/50 bg-[#B91C1C] hover:bg-[#991B1B] text-[#FFFFFF] whitespace-nowrap shrink-0"
             >
               <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Clear Conversation</span>
@@ -163,21 +194,28 @@ export function AiAssistantPage() {
           )}
         </div>
 
+        {!aiConfig.enabled && (
+          <div className="rounded-xl bg-zinc-900 border border-[#EF4444]/50 px-4 py-3 text-sm text-[#EF4444] font-medium">
+            AI Daily Assistant is currently paused by the platform administrator. Please check back shortly.
+          </div>
+        )}
+
         {/* Controls Bar */}
-        <div className="rounded-xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-4 space-y-4">
+        <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-4 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap gap-1.5">
-              {TASK_MODES.map((m) => {
+              {enabledTaskModes.map((m) => {
                 const Icon = m.icon;
                 return (
                   <button
                     key={m.id}
                     type="button"
+                    disabled={!aiConfig.enabled}
                     onClick={() => setTaskMode(m.id)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 disabled:opacity-50 ${
                       taskMode === m.id
-                        ? 'bg-emerald-400 text-zinc-950 border-emerald-400 font-semibold'
-                        : 'bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-800 hover:border-emerald-500'
+                        ? 'bg-[#15803D] text-[#FFFFFF] border-[#22C55E] font-semibold'
+                        : 'bg-zinc-950 text-[#FFFFFF] border-zinc-800 hover:border-[#22C55E]'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" aria-hidden="true" />
@@ -188,12 +226,12 @@ export function AiAssistantPage() {
             </div>
 
             <div className="flex flex-wrap items-center gap-3 text-xs">
-              <label className="inline-flex items-center gap-2 text-slate-700 dark:text-zinc-300 cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-[#FFFFFF] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={includeLiveContext}
                   onChange={(e) => setIncludeLiveContext(e.target.checked)}
-                  className="accent-emerald-500 rounded"
+                  className="accent-[#22C55E] rounded"
                 />
                 <span>Ground with Live Platform Data</span>
               </label>
@@ -202,7 +240,7 @@ export function AiAssistantPage() {
                 value={language}
                 onChange={(e) => setLanguage(e.target.value as LanguageOption)}
                 aria-label="Response language"
-                className="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 text-slate-900 dark:text-white text-xs"
+                className="px-2.5 py-1.5 rounded-lg border border-zinc-700 bg-zinc-950 text-[#FFFFFF] text-xs focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
               >
                 <option value="Auto">Language: Auto-Detect</option>
                 <option value="English">English</option>
@@ -214,15 +252,15 @@ export function AiAssistantPage() {
         </div>
 
         {/* Chat Thread */}
-        <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 flex flex-col min-h-[420px]">
+        <div className="rounded-2xl bg-zinc-900 border border-zinc-800 flex flex-col min-h-[420px]">
           <div className="flex-1 p-4 sm:p-6 space-y-5 max-h-[540px] overflow-y-auto">
             {messages.length === 0 ? (
               <div className="py-8 space-y-6">
                 <div className="text-center max-w-xl mx-auto space-y-2">
-                  <div className="text-sm font-semibold text-slate-900 dark:text-white">
+                  <div className="text-sm font-semibold text-[#3B82F6]">
                     Start a Conversation in English, Urdu, or Roman Urdu
                   </div>
-                  <p className="text-xs text-slate-600 dark:text-zinc-400">
+                  <p className="text-xs text-[#FFFFFF]">
                     Responses never fabricate live market prices or breaking news—claims are anchored to live platform snapshots and search grounding citations.
                   </p>
                 </div>
@@ -233,7 +271,7 @@ export function AiAssistantPage() {
                       key={q}
                       type="button"
                       onClick={() => void sendMessage(q)}
-                      className="text-left p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500/70 transition-colors text-xs text-slate-700 dark:text-zinc-300 leading-relaxed"
+                      className="text-left p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 hover:border-[#22C55E] transition-colors text-xs text-[#FFFFFF] leading-relaxed"
                     >
                       {q}
                     </button>
@@ -249,17 +287,17 @@ export function AiAssistantPage() {
                   <div
                     className={`max-w-3xl rounded-2xl px-4 py-3.5 text-sm leading-relaxed whitespace-pre-wrap ${
                       msg.role === 'user'
-                        ? 'bg-emerald-500 text-zinc-950 font-medium'
-                        : 'bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-slate-900 dark:text-zinc-100'
+                        ? 'bg-[#15803D] text-[#FFFFFF] font-medium border border-[#22C55E]/40'
+                        : 'bg-zinc-950 border border-zinc-800 text-[#FFFFFF]'
                     }`}
                   >
                     {msg.text}
                   </div>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-slate-500 dark:text-zinc-500 tabular-nums">
-                    <span>{msg.role === 'user' ? 'You' : 'AI Daily Assistant'}</span>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#FFFFFF] tabular-nums">
+                    <span className="font-semibold text-[#3B82F6]">{msg.role === 'user' ? 'You' : 'AI Daily Assistant'}</span>
                     <span>{formatTimestamp(msg.timestamp)}</span>
                     {msg.usedLiveContext && (
-                      <span className="text-emerald-600 dark:text-emerald-400">Live Context Grounded</span>
+                      <span className="text-[#22C55E] font-medium">Live Context Grounded</span>
                     )}
                   </div>
                   {msg.sources && msg.sources.length > 0 && (
@@ -270,7 +308,7 @@ export function AiAssistantPage() {
                           href={src.uri}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500 text-[11px] text-emerald-700 dark:text-emerald-400"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-zinc-950 border border-zinc-800 hover:border-[#22C55E] text-[11px] text-[#22C55E]"
                         >
                           <span className="max-w-[200px] truncate">{src.title}</span>
                           <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
@@ -283,14 +321,14 @@ export function AiAssistantPage() {
             )}
 
             {loading && (
-              <div className="flex items-center gap-2 text-xs text-emerald-600 dark:text-emerald-400">
+              <div className="flex items-center gap-2 text-xs text-[#22C55E]">
                 <Sparkles className="w-4 h-4 animate-spin" aria-hidden="true" />
                 <span>Researching live data and drafting grounded response...</span>
               </div>
             )}
 
             {errorMsg && (
-              <div className="rounded-xl bg-rose-950/40 border border-rose-500/40 p-4 text-xs text-rose-200 leading-relaxed">
+              <div className="rounded-xl bg-zinc-950 border border-[#EF4444]/60 p-4 text-xs text-[#EF4444] leading-relaxed">
                 {errorMsg}
               </div>
             )}
@@ -299,11 +337,12 @@ export function AiAssistantPage() {
 
           <form
             onSubmit={handleSubmit}
-            className="p-4 border-t border-slate-200 dark:border-zinc-800 flex flex-col sm:flex-row gap-2.5"
+            className="p-4 border-t border-zinc-800 flex flex-col sm:flex-row gap-2.5"
           >
             <textarea
               rows={2}
               value={input}
+              disabled={!aiConfig.enabled}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
@@ -311,13 +350,13 @@ export function AiAssistantPage() {
                   void sendMessage();
                 }
               }}
-              placeholder={activeTask.placeholder}
-              className="flex-1 px-3.5 py-2.5 text-sm text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-xl border border-slate-300 dark:border-zinc-700 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
+              placeholder={aiConfig.enabled ? activeTask.placeholder : 'AI Assistant is currently paused by administrator.'}
+              className="flex-1 px-3.5 py-2.5 text-sm text-[#FFFFFF] bg-zinc-950 rounded-xl border border-zinc-700 placeholder:text-[#FFFFFF]/65 focus:outline-none focus:ring-2 focus:ring-[#22C55E] resize-none disabled:opacity-50"
             />
             <button
               type="submit"
-              disabled={loading || !input.trim()}
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-zinc-950 bg-emerald-400 hover:bg-emerald-300 disabled:opacity-50 rounded-xl transition-colors whitespace-nowrap shrink-0"
+              disabled={loading || !input.trim() || !aiConfig.enabled}
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#FFFFFF] bg-[#15803D] hover:bg-[#166534] disabled:opacity-50 rounded-xl transition-colors whitespace-nowrap shrink-0"
             >
               <Send className="w-4 h-4" aria-hidden="true" />
               <span>Ask Assistant</span>

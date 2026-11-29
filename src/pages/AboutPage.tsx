@@ -13,7 +13,9 @@ import {
   Newspaper,
   Plane,
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { ImageWithFallback } from '../components/ImageWithFallback';
+import { EASE_OUT_EXPO, FadeInSection, StaggerGrid, StaggerItem } from '../components/MotionPrimitives';
 import { SeoHead } from '../components/SeoHead';
 
 const INTERNATIONAL_TOPICS = [
@@ -88,7 +90,7 @@ const WHAT_WE_COVER = [
   },
   {
     title: 'Daily Life Tools',
-    desc: '19 fast browser utilities for arithmetic, currency, units, time zones, world clock, BMI, and loans.',
+    desc: '24 fast browser utilities for arithmetic, currency, units, time zones, world clock, BMI, and loans.',
     to: '/tools',
     icon: Calculator,
     image: '/src/assets/images/category_tech_ai_1795780656237.jpg',
@@ -125,19 +127,24 @@ export function AboutPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16">
         {/* HERO SECTION */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch rounded-2xl bg-zinc-900 border border-zinc-800 overflow-hidden">
+        <motion.section
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.24, ease: EASE_OUT_EXPO }}
+          className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch rounded-2xl bg-zinc-900 border border-zinc-800 overflow-hidden"
+        >
           <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-4">
-            <div className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-400">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#3B82F6]">
               <Globe className="w-4 h-4" aria-hidden="true" />
               <span>About Daily Life Helper</span>
             </div>
-            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-[1.14]">
+            <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-[#22C55E] leading-[1.14]">
               Your Global Gateway to News, Information &amp; Everyday Knowledge
             </h1>
-            <p className="text-base sm:text-lg font-semibold text-emerald-400">
+            <p className="text-base sm:text-lg font-semibold text-[#EF4444]">
               Stay informed. Stay connected. Stay ahead.
             </p>
-            <div className="space-y-3 text-sm sm:text-base text-zinc-300 leading-relaxed pt-1">
+            <div className="space-y-3 text-sm sm:text-base text-[#FFFFFF] leading-relaxed pt-1">
               <p>
                 Welcome to Daily Life Helper, your digital destination for discovering important information, international developments, daily updates, and useful knowledge from around the world.
               </p>
@@ -151,20 +158,20 @@ export function AboutPage() {
             <div className="pt-2 flex flex-wrap gap-3">
               <Link
                 to="/news"
-                className="px-4 py-2.5 text-sm font-semibold text-zinc-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors"
+                className="px-4 py-2.5 text-sm font-semibold text-[#FFFFFF] bg-[#15803D] hover:bg-[#166534] rounded-lg transition-colors"
               >
                 Explore World News
               </Link>
               <Link
                 to="/markets"
-                className="px-4 py-2.5 text-sm font-semibold text-white bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-lg transition-colors"
+                className="px-4 py-2.5 text-sm font-semibold text-[#FFFFFF] bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-lg transition-colors"
               >
                 View Global Markets
               </Link>
             </div>
           </div>
 
-          <div className="lg:col-span-5 min-h-[280px] bg-black">
+          <div className="lg:col-span-5 min-h-[280px] bg-black overflow-hidden">
             <ImageWithFallback
               src="/src/assets/images/poster_global_news_connectivity_1795782225318.jpg"
               alt="Poster 1: Digital globe surrounded by international connectivity arcs and world map elements"
@@ -172,125 +179,134 @@ export function AboutPage() {
               className="w-full h-full object-cover"
             />
           </div>
-        </section>
+        </motion.section>
 
         {/* INTERNATIONAL NEWS & GLOBAL INFORMATION + POSTER 2 */}
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-5">
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">
-              Connecting You With What&apos;s Happening Around the World
-            </h2>
-            <div className="space-y-3 text-sm sm:text-base text-zinc-300 leading-relaxed">
-              <p>
-                The world is constantly changing, and staying informed has never been more important.
-              </p>
-              <p>
-                Daily Life Helper aims to help visitors explore important developments from different countries and industries.
-              </p>
-              <p>
-                From international headlines and global business trends to technology innovations, financial markets, weather developments, and important economic updates, our platform brings different areas of information together.
-              </p>
-            </div>
+        <FadeInSection>
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7 space-y-5">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#3B82F6]">
+                Connecting You With What&apos;s Happening Around the World
+              </h2>
+              <div className="space-y-3 text-sm sm:text-base text-[#FFFFFF] leading-relaxed">
+                <p>
+                  The world is constantly changing, and staying informed has never been more important.
+                </p>
+                <p>
+                  Daily Life Helper aims to help visitors explore important developments from different countries and industries.
+                </p>
+                <p>
+                  From international headlines and global business trends to technology innovations, financial markets, weather developments, and important economic updates, our platform brings different areas of information together.
+                </p>
+              </div>
 
-            <div className="pt-2">
-              <h3 className="text-sm font-semibold text-emerald-400 mb-3">
-                Our international coverage aims to help users discover:
-              </h3>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-zinc-200">
-                {INTERNATIONAL_TOPICS.map((topic) => (
-                  <li key={topic} className="flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
-                    <span>{topic}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5">
-            <div className="rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900">
-              <ImageWithFallback
-                src="/src/assets/images/poster_global_business_finance_1795782224544.jpg"
-                alt="Poster 2: Modern international financial city skyline with glowing economic chart lines"
-                className="w-full aspect-[4/3] object-cover"
-              />
-              <div className="px-4 py-3 text-xs text-zinc-400 border-t border-zinc-800">
-                Global Business &amp; Financial Information
+              <div className="pt-2">
+                <h3 className="text-sm font-semibold text-[#22C55E] mb-3">
+                  Our international coverage aims to help users discover:
+                </h3>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-[#FFFFFF]">
+                  {INTERNATIONAL_TOPICS.map((topic) => (
+                    <li key={topic} className="flex items-center gap-2">
+                      <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0" aria-hidden="true" />
+                      <span>{topic}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-          </div>
-        </section>
+
+            <div className="lg:col-span-5">
+              <div className="interactive-lift rounded-2xl overflow-hidden border border-zinc-800 bg-zinc-900">
+                <ImageWithFallback
+                  src="/src/assets/images/poster_global_business_finance_1795782224544.jpg"
+                  alt="Poster 2: Modern international financial city skyline with glowing economic chart lines"
+                  className="w-full aspect-[4/3] object-cover"
+                />
+                <div className="px-4 py-3 text-xs text-[#FFFFFF] border-t border-zinc-800">
+                  Global Business &amp; Financial Information
+                </div>
+              </div>
+            </div>
+          </section>
+        </FadeInSection>
 
         {/* OUR MISSION & OUR VISION */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-7 space-y-3">
-            <h2 className="font-serif text-2xl font-bold text-white">Our Mission</h2>
-            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-              Our mission is to make important global and everyday information accessible to everyone.
-            </p>
-            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-              We aim to simplify the way people discover news, understand market developments, explore technology, and access useful knowledge.
-            </p>
-            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-              We believe that reliable information should be easy to find, easy to understand, and available in one convenient place.
-            </p>
-          </div>
+        <FadeInSection>
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="interactive-lift rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-[#22C55E] p-7 space-y-3">
+              <h2 className="font-serif text-2xl font-bold text-[#22C55E]">Our Mission</h2>
+              <p className="text-sm sm:text-base text-[#FFFFFF] leading-relaxed">
+                Our mission is to make important global and everyday information accessible to everyone.
+              </p>
+              <p className="text-sm sm:text-base text-[#FFFFFF] leading-relaxed">
+                We aim to simplify the way people discover news, understand market developments, explore technology, and access useful knowledge.
+              </p>
+              <p className="text-sm sm:text-base text-[#FFFFFF] leading-relaxed">
+                We believe that reliable information should be easy to find, easy to understand, and available in one convenient place.
+              </p>
+            </div>
 
-          <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-7 space-y-3">
-            <h2 className="font-serif text-2xl font-bold text-white">Our Vision</h2>
-            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-              Our vision is to develop Daily Life Helper into a trusted international information destination that connects people with useful knowledge and important developments from around the world.
-            </p>
-            <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
-              We continuously aim to improve our platform through better technology, informative content, helpful tools, and an improved user experience.
-            </p>
-          </div>
-        </section>
+            <div className="interactive-lift rounded-2xl bg-zinc-900 border border-zinc-800 hover:border-[#22C55E] p-7 space-y-3">
+              <h2 className="font-serif text-2xl font-bold text-[#3B82F6]">Our Vision</h2>
+              <p className="text-sm sm:text-base text-[#FFFFFF] leading-relaxed">
+                Our vision is to develop Daily Life Helper into a trusted international information destination that connects people with useful knowledge and important developments from around the world.
+              </p>
+              <p className="text-sm sm:text-base text-[#FFFFFF] leading-relaxed">
+                We continuously aim to improve our platform through better technology, informative content, helpful tools, and an improved user experience.
+              </p>
+            </div>
+          </section>
+        </FadeInSection>
 
         {/* WHAT WE COVER (9 CARDS) */}
         <section className="space-y-6">
-          <div>
-            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">What We Cover</h2>
-            <p className="text-sm text-zinc-400 mt-1">
-              Explore every dedicated category and utility across the Daily Life Helper platform.
-            </p>
-          </div>
+          <FadeInSection>
+            <div>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#3B82F6]">What We Cover</h2>
+              <p className="text-sm text-[#FFFFFF] mt-1">
+                Explore every dedicated category and utility across the Daily Life Helper platform.
+              </p>
+            </div>
+          </FadeInSection>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <StaggerGrid className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {WHAT_WE_COVER.map((item) => {
               const Icon = item.icon;
               return (
-                <div
-                  key={item.title}
-                  className="rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden flex flex-col hover:border-emerald-500/60 transition-colors"
-                >
-                  <div className="aspect-[16/10] bg-zinc-950 overflow-hidden">
-                    <ImageWithFallback
-                      src={item.image}
-                      alt={item.imageAlt}
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-center gap-2 text-white font-semibold text-base mb-1.5">
-                        <Icon className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
-                        <h3>{item.title}</h3>
-                      </div>
-                      <p className="text-sm text-zinc-300 leading-relaxed">{item.desc}</p>
+                <StaggerItem key={item.title} className="h-full">
+                  <motion.div
+                    whileHover={{ y: -3 }}
+                    transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
+                    className="group h-full rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden flex flex-col hover:border-[#22C55E] transition-colors"
+                  >
+                    <div className="aspect-[16/10] bg-zinc-950 overflow-hidden">
+                      <ImageWithFallback
+                        src={item.image}
+                        alt={item.imageAlt}
+                        className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out"
+                      />
                     </div>
-                    <Link
-                      to={item.to}
-                      className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:underline"
-                    >
-                      <span>Open Section</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
+                    <div className="p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center gap-2 text-[#3B82F6] font-semibold text-base mb-1.5">
+                          <Icon className="w-4 h-4 text-[#22C55E] shrink-0" aria-hidden="true" />
+                          <h3>{item.title}</h3>
+                        </div>
+                        <p className="text-sm text-[#FFFFFF] leading-relaxed">{item.desc}</p>
+                      </div>
+                      <Link
+                        to={item.to}
+                        className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#22C55E] hover:underline"
+                      >
+                        <span>Open Section</span>
+                        <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform duration-150" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </motion.div>
+                </StaggerItem>
               );
             })}
-          </div>
+          </StaggerGrid>
         </section>
 
         {/* WHY DAILY LIFE HELPER? + POSTERS 3 & 4 */}
@@ -303,26 +319,26 @@ export function AboutPage() {
                   alt="Poster 3: Optical glass pathways and micro-architecture representing technology and future information"
                   className="w-full aspect-[4/3] object-cover"
                 />
-                <div className="px-4 py-3 text-xs text-zinc-400 border-t border-zinc-800">
+                <div className="px-4 py-3 text-xs text-[#FFFFFF] border-t border-zinc-800">
                   Technology &amp; Future Information
                 </div>
               </div>
             </div>
 
             <div className="lg:col-span-7 order-1 lg:order-2 space-y-5">
-              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-white">
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#22C55E]">
                 Why Daily Life Helper?
               </h2>
-              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#FFFFFF] leading-relaxed">
                 Whether you are checking morning weather before commuting, comparing live currency exchange rates, reviewing global bullion benchmarks, or reading practical explainers, Daily Life Helper keeps every essential tool organized cleanly.
               </p>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-zinc-100">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#FFFFFF]">
                 {WHY_POINTS.map((point) => (
                   <li
                     key={point}
                     className="flex items-center gap-2.5 p-3 rounded-lg bg-zinc-900 border border-zinc-800"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
+                    <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0" aria-hidden="true" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -332,22 +348,22 @@ export function AboutPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-2xl bg-zinc-900 border border-zinc-800 overflow-hidden">
             <div className="lg:col-span-6 p-6 sm:p-10 space-y-4">
-              <h3 className="font-serif text-2xl font-bold text-white">
+              <h3 className="font-serif text-2xl font-bold text-[#3B82F6]">
                 Information Designed for Everyday Visitors Worldwide
               </h3>
-              <p className="text-sm sm:text-base text-zinc-300 leading-relaxed">
+              <p className="text-sm sm:text-base text-[#FFFFFF] leading-relaxed">
                 From international travelers and students to small business owners and families, Daily Life Helper presents transparent data sources alongside practical explanations you can apply immediately.
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Link
                   to="/contact"
-                  className="px-4 py-2 text-sm font-semibold text-zinc-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors"
+                  className="px-4 py-2 text-sm font-semibold text-[#FFFFFF] bg-[#15803D] hover:bg-[#166534] rounded-lg transition-colors"
                 >
                   Contact Us
                 </Link>
                 <Link
                   to="/privacy"
-                  className="px-4 py-2 text-sm font-semibold text-white bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-lg transition-colors"
+                  className="px-4 py-2 text-sm font-semibold text-[#FFFFFF] bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-lg transition-colors"
                 >
                   Read Privacy Policy
                 </Link>

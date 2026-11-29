@@ -1,9 +1,12 @@
 import { useState } from 'react';
-import { Bookmark, ExternalLink, Share2 } from 'lucide-react';
+import { Bookmark, ExternalLink, Play, Share2 } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { usePersonalStore } from '../../context/PersonalStoreContext';
 import type { NewsItem } from '../../types';
 import { formatTimestamp } from '../../utils/formatters';
 import { ImageWithFallback } from '../ImageWithFallback';
+import { EASE_OUT_EXPO } from '../MotionPrimitives';
+import { VideoPlayerModal } from '../VideoPlayerModal';
 
 const CATEGORY_IMAGES: Record<string, string> = {
   Breaking: '/src/assets/images/poster_global_news_connectivity_1795782225318.jpg',
@@ -35,8 +38,10 @@ interface NewsCardProps {
 export function NewsCard({ item }: NewsCardProps) {
   const { isBookmarked, toggleBookmark } = usePersonalStore();
   const [copied, setCopied] = useState(false);
+  const [playerOpen, setPlayerOpen] = useState(false);
   const imageSrc = item.image || CATEGORY_IMAGES[item.category] || CATEGORY_IMAGES.World;
   const saved = isBookmarked(item.id);
+  const hasPlayableVideo = item.videoStatus === 'available' && Boolean(item.videoId || item.videoEmbedUrl || item.videoUrl);
 
   const handleShare = async () => {
     try {
@@ -53,99 +58,176 @@ export function NewsCard({ item }: NewsCardProps) {
   };
 
   return (
-    <article className="flex flex-col rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden hover:border-emerald-500/60 transition-colors">
-      <div className="aspect-[16/9] bg-zinc-950 overflow-hidden relative">
-        <ImageWithFallback
-          src={imageSrc}
-          alt={
-            item.isIllustrativeVisual
-              ? `Illustrative ${item.category} graphic for: ${item.title}`
-              : `${item.category} coverage: ${item.title}`
-          }
-          className="w-full h-full object-cover"
-        />
-        {item.isIllustrativeVisual && (
-          <div className="absolute bottom-2 right-2 px-2 py-0.5 text-[10px] font-medium text-zinc-200 bg-black/80 border border-zinc-700 rounded">
-            Illustrative Graphic
-          </div>
-        )}
-      </div>
-      <div className="p-5 flex-1 flex flex-col">
-        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-zinc-400 mb-2">
-          <span className="font-semibold text-emerald-400">{item.category}</span>
-          {item.isBreaking && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="font-semibold text-amber-400">Breaking</span>
-            </>
+    <>
+      <motion.article
+        whileHover={{ y: -3 }}
+        transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
+        className="group flex flex-col rounded-xl bg-zinc-900 border border-zinc-800 overflow-hidden hover:border-[#22C55E]/60 transition-colors"
+      >
+        <div className="aspect-[16/9] bg-zinc-950 overflow-hidden relative">
+          <ImageWithFallback
+            src={imageSrc}
+            alt={
+              item.isIllustrativeVisual
+                ? `Illustrative ${item.category} graphic for: ${item.title}`
+                : `${item.category} coverage: ${item.title}`
+            }
+            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300 ease-out"
+          />
+          {hasPlayableVideo && (
+            <button
+              type="button"
+              onClick={() => setPlayerOpen(true)}
+              aria-label={`Play authorized video: ${item.title}`}
+              className="absolute bottom-2 left-2 inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold text-[#FFFFFF] bg-[#15803D] hover:bg-[#166534] border border-[#22C55E] rounded-md shadow-lg transition-colors"
+            >
+              <Play className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Play Video</span>
+            </button>
           )}
-          {item.badge && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span className="text-zinc-200 font-medium">{item.badge}</span>
-            </>
-          )}
-          {item.country && (
-            <>
-              <span aria-hidden="true">·</span>
-              <span>{item.country}</span>
-            </>
+          {item.isIllustrativeVisual && (
+            <div className="absolute bottom-2 right-2 px-2 py-0.5 text-[10px] font-medium text-[#FFFFFF] bg-black/80 border border-zinc-700 rounded">
+              Illustrative Graphic
+            </div>
           )}
         </div>
-        <h3 className="text-base font-semibold text-white leading-snug mb-2">
-          {item.title}
-        </h3>
-        <p className="text-sm text-zinc-300 leading-relaxed line-clamp-3 mb-4 flex-1">
-          {item.summary}
-        </p>
-        <div className="pt-3 border-t border-zinc-800 space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-400 tabular-nums">
-            <span>{item.sourceName}</span>
-            <time dateTime={item.publishedAt}>Published {formatTimestamp(item.publishedAt)}</time>
+        <div className="p-5 flex-1 flex flex-col">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#FFFFFF] mb-2">
+            <span className="font-bold text-[#3B82F6]">{item.category}</span>
+            {hasPlayableVideo && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="font-bold uppercase tracking-wide text-[#22C55E]">Authorized Video</span>
+              </>
+            )}
+            {item.isBreaking && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="font-bold uppercase tracking-wide text-[#EF4444]">Breaking</span>
+              </>
+            )}
+            {item.verificationStatus ? (
+              <>
+                <span aria-hidden="true">·</span>
+                <span
+                  className={`font-bold uppercase tracking-wide ${
+                    item.verificationStatus === 'VERIFIED' || item.verificationStatus === 'OFFICIAL SOURCE'
+                      ? 'text-[#22C55E]'
+                      : item.verificationStatus === 'DISPUTED' || item.verificationStatus === 'RETRACTED'
+                        ? 'text-[#EF4444]'
+                        : 'text-[#3B82F6]'
+                  }`}
+                >
+                  {item.verificationStatus}
+                  {item.supportingSourcesCount && item.supportingSourcesCount > 1
+                    ? ` (${item.supportingSourcesCount} sources)`
+                    : ''}
+                </span>
+              </>
+            ) : (
+              item.badge && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="text-[#FFFFFF] font-medium">{item.badge}</span>
+                </>
+              )
+            )}
+            {item.country && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span className="text-[#FFFFFF]">{item.country}</span>
+              </>
+            )}
           </div>
-          <div className="flex items-center justify-between gap-2">
-            <a
-              href={item.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
-            >
-              <span>Read Full Story</span>
-              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-            </a>
-            <div className="flex items-center gap-2 shrink-0">
-              <button
-                type="button"
-                onClick={() =>
-                  toggleBookmark({
-                    id: item.id,
-                    type: 'news',
-                    title: item.title,
-                    subtitle: `${item.category} · ${item.sourceName}`,
-                    url: item.url,
-                    isExternal: true,
-                  })
-                }
-                aria-label={`Save story: ${item.title}`}
-                className={`p-1 rounded transition-colors ${
-                  saved ? 'text-emerald-400' : 'text-zinc-400 hover:text-emerald-400'
-                }`}
-              >
-                <Bookmark className={`w-4 h-4 ${saved ? 'fill-emerald-400' : ''}`} />
-              </button>
-              <button
-                type="button"
-                onClick={() => void handleShare()}
-                aria-label={`Share story: ${item.title}`}
-                className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-emerald-400"
-              >
-                <Share2 className="w-3.5 h-3.5" />
-                {copied && <span className="text-[10px] text-emerald-400">Copied</span>}
-              </button>
+          <h3 className={`text-base font-bold leading-snug mb-2 ${item.isBreaking ? 'text-[#EF4444]' : 'text-[#3B82F6]'}`}>
+            {item.title}
+          </h3>
+          <p className="text-sm text-[#FFFFFF] leading-relaxed line-clamp-3 mb-4 flex-1">
+            {item.summary}
+          </p>
+          <div className="pt-3 border-t border-zinc-800 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#FFFFFF] tabular-nums">
+              <span>{item.sourceName}</span>
+              <time dateTime={item.publishedAt}>Published {formatTimestamp(item.publishedAt)}</time>
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-3">
+                {hasPlayableVideo && (
+                  <button
+                    type="button"
+                    onClick={() => setPlayerOpen(true)}
+                    className="inline-flex items-center gap-1 text-sm font-semibold text-[#3B82F6] hover:text-[#22C55E] transition-colors"
+                  >
+                    <Play className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Watch</span>
+                  </button>
+                )}
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#22C55E] hover:text-[#3B82F6] transition-colors"
+                >
+                  <span>{hasPlayableVideo ? 'Source Link' : 'Read Full Story'}</span>
+                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                </a>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.85 }}
+                  onClick={() =>
+                    toggleBookmark({
+                      id: item.id,
+                      type: 'news',
+                      title: item.title,
+                      subtitle: `${item.category} · ${item.sourceName}`,
+                      url: item.url,
+                      isExternal: true,
+                    })
+                  }
+                  aria-label={`Save story: ${item.title}`}
+                  className={`p-1 rounded transition-colors ${
+                    saved ? 'text-[#22C55E]' : 'text-[#FFFFFF] hover:text-[#22C55E]'
+                  }`}
+                >
+                  <motion.span
+                    className="block"
+                    animate={saved ? { scale: [1, 1.25, 1] } : { scale: 1 }}
+                    transition={{ duration: 0.22, ease: EASE_OUT_EXPO }}
+                  >
+                    <Bookmark className={`w-4 h-4 ${saved ? 'fill-[#22C55E]' : ''}`} />
+                  </motion.span>
+                </motion.button>
+                <motion.button
+                  type="button"
+                  whileTap={{ scale: 0.9 }}
+                  onClick={() => void handleShare()}
+                  aria-label={`Share story: ${item.title}`}
+                  className="inline-flex items-center gap-1 text-xs text-[#FFFFFF] hover:text-[#22C55E] transition-colors"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <AnimatePresence>
+                    {copied && (
+                      <motion.span
+                        initial={{ opacity: 0, x: -4 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        exit={{ opacity: 0, x: -4 }}
+                        transition={{ duration: 0.14 }}
+                        className="text-[10px] font-semibold text-[#22C55E]"
+                      >
+                        Copied
+                      </motion.span>
+                    )}
+                  </AnimatePresence>
+                </motion.button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </article>
+      </motion.article>
+
+      {playerOpen && <VideoPlayerModal item={item} onClose={() => setPlayerOpen(false)} />}
+    </>
   );
 }

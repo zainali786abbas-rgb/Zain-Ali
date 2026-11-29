@@ -19,13 +19,13 @@ export function SparklineChart({
   height = 140,
   unitPrefix = '',
   unitSuffix = '',
-  strokeColor = '#34d399',
+  strokeColor = '#22C55E',
 }: SparklineChartProps) {
   const [hoverIndex, setHoverIndex] = useState<number | null>(null);
 
   if (!data || data.length < 2) {
     return (
-      <div className="flex items-center justify-center h-28 rounded-lg border border-zinc-800 bg-zinc-950 text-xs text-zinc-400">
+      <div className="flex items-center justify-center h-28 rounded-lg border border-zinc-800 bg-zinc-950 text-xs text-[#FFFFFF]">
         Historical chart data unavailable for this series.
       </div>
     );
@@ -54,9 +54,9 @@ export function SparklineChart({
 
   return (
     <div className="w-full">
-      <div className="flex items-baseline justify-between text-xs text-zinc-400 mb-2 tabular-nums">
+      <div className="flex items-baseline justify-between text-xs text-[#FFFFFF] mb-2 tabular-nums">
         <span>{activePoint.label}</span>
-        <span className="font-mono font-semibold text-emerald-400">
+        <span className="font-mono font-bold text-[#22C55E]">
           {unitPrefix}
           {formatNumber(activePoint.value, activePoint.value < 10 ? 4 : 2)}
           {unitSuffix}
@@ -103,7 +103,7 @@ export function SparklineChart({
           </g>
         ))}
       </svg>
-      <div className="flex items-center justify-between text-[11px] text-zinc-500 mt-1 tabular-nums">
+      <div className="flex items-center justify-between text-[11px] text-[#FFFFFF] mt-1 tabular-nums">
         <span>
           Low: {unitPrefix}
           {formatNumber(minVal, minVal < 10 ? 4 : 2)}

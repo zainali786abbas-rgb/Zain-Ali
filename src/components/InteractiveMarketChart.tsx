@@ -69,7 +69,7 @@ export function InteractiveMarketChart({
               value={selectedSymbol}
               onChange={(e) => setSelectedSymbol(e.target.value)}
               aria-label="Select chart benchmark series"
-              className="px-3 py-2 text-xs font-semibold text-white bg-zinc-950 border border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="px-3 py-2 text-xs font-semibold text-[#FFFFFF] bg-zinc-950 border border-zinc-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
             >
               {symbols.map((s) => (
                 <option key={s.symbol} value={s.symbol}>
@@ -78,13 +78,13 @@ export function InteractiveMarketChart({
               ))}
             </select>
           ) : (
-            <span className="text-sm font-semibold text-white">{symbols[0]?.label}</span>
+            <span className="text-sm font-bold text-[#3B82F6]">{symbols[0]?.label}</span>
           )}
 
           {periodChangePct !== null && (
             <span
-              className={`text-xs font-mono font-semibold tabular-nums ${
-                periodChangePct >= 0 ? 'text-emerald-400' : 'text-rose-400'
+              className={`text-xs font-mono font-bold tabular-nums ${
+                periodChangePct >= 0 ? 'text-[#22C55E]' : 'text-[#EF4444]'
               }`}
             >
               {range} Move: {periodChangePct >= 0 ? '+' : ''}
@@ -101,8 +101,8 @@ export function InteractiveMarketChart({
               onClick={() => setRange(r)}
               className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 ${
                 range === r
-                  ? 'bg-emerald-400 text-zinc-950'
-                  : 'text-zinc-300 hover:text-white'
+                  ? 'bg-[#15803D] text-[#FFFFFF]'
+                  : 'text-[#FFFFFF] hover:text-[#3B82F6]'
               }`}
             >
               {r}
@@ -112,22 +112,22 @@ export function InteractiveMarketChart({
       </div>
 
       {loading ? (
-        <div className="h-44 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-center text-xs text-zinc-400">
+        <div className="h-44 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-center text-xs text-[#FFFFFF]">
           Loading {range} historical series for {selectedSymbol}...
         </div>
       ) : pts.length > 1 ? (
         <SparklineChart
           data={pts}
           height={180}
-          strokeColor={periodChangePct !== null && periodChangePct < 0 ? '#fb7185' : '#34d399'}
+          strokeColor={periodChangePct !== null && periodChangePct < 0 ? '#EF4444' : '#22C55E'}
         />
       ) : (
-        <div className="h-36 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-center px-4 text-center text-xs text-zinc-400">
+        <div className="h-36 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-center px-4 text-center text-xs text-[#FFFFFF]">
           Historical intraday/multi-month series temporarily unavailable for {selectedSymbol} on the {range} interval.
         </div>
       )}
 
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-500 pt-2 border-t border-zinc-800">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#FFFFFF] pt-2 border-t border-zinc-800">
         <span>
           Source: {history?.sourceName || 'Market Feed'} · Status: {formatDataModeLabel(history?.dataMode || 'unavailable')}
         </span>

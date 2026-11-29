@@ -16,10 +16,10 @@ export function ImageWithFallback({ src, alt, className = '', eager = false }: I
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-zinc-950 via-zinc-900 to-emerald-950 text-zinc-200 p-4 ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-zinc-950 via-zinc-900 to-zinc-950 text-[#FFFFFF] p-4 ${className}`}
       >
-        <Globe className="w-8 h-8 text-emerald-400 mb-2" aria-hidden="true" />
-        <span className="text-xs font-medium text-center text-zinc-300 line-clamp-2 max-w-[200px]">
+        <Globe className="w-8 h-8 text-[#22C55E] mb-2" aria-hidden="true" />
+        <span className="text-xs font-medium text-center text-[#FFFFFF] line-clamp-2 max-w-[200px]">
           {alt}
         </span>
       </div>
@@ -32,6 +32,8 @@ export function ImageWithFallback({ src, alt, className = '', eager = false }: I
       alt={alt}
       referrerPolicy="no-referrer"
       loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchPriority={eager ? 'high' : undefined}
       onError={() => setFailed(true)}
       className={className}
     />

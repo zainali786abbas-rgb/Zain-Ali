@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
+import { useSiteConfig } from '../context/SiteConfigContext';
 
 interface SeoHeadProps {
   title: string;
   description: string;
   path?: string;
+  noIndex?: boolean;
   schema?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
@@ -17,18 +19,45 @@ function setMetaTag(attr: 'name' | 'property', key: string, content: string) {
   el.setAttribute('content', content);
 }
 
-export function SeoHead({ title, description, path, schema }: SeoHeadProps) {
-  useEffect(() => {
-    document.title = title;
-    const origin = window.location.origin;
-    const canonicalUrl = `${origin}${path ?? window.location.pathname}`;
+export function SeoHead({ title, description, path, noIndex, schema }: SeoHeadProps) {
+  const { siteConfig, seoConfig } = useSiteConfig();
 
-    setMetaTag('name', 'description', description);
-    setMetaTag('property', 'og:title', title);
-    setMetaTag('property', 'og:description', description);
+  useEffect(() => {
+    const currentPath = path ?? window.location.pathname;
+    const override = seoConfig.routeOverrides?.[currentPath];
+
+    const finalTitle = override?.title?.trim() || title;
+    const finalDescription = override?.description?.trim() || description || seoConfig.siteDescription || siteConfig.siteDescription;
+    const finalKeywords = override?.keywords?.trim() || seoConfig.keywords;
+    const shouldIndex = !noIndex && seoConfig.indexingEnabled && !override?.noIndex;
+
+    document.title = finalTitle;
+    const origin = window.location.origin;
+    const canonicalUrl = `${origin}${currentPath}`;
+
+    setMetaTag('name', 'description', finalDescription);
+    if (finalKeywords) setMetaTag('name', 'keywords', finalKeywords);
+    setMetaTag('name', 'robots', shouldIndex ? 'index, follow' : 'noindex, nofollow');
+    if (seoConfig.googleSiteVerification) {
+      setMetaTag('name', 'google-site-verification', seoConfig.googleSiteVerification);
+    }
+
+    setMetaTag('property', 'og:title', finalTitle);
+    setMetaTag('property', 'og:description', finalDescription);
     setMetaTag('property', 'og:url', canonicalUrl);
-    setMetaTag('name', 'twitter:title', title);
-    setMetaTag('name', 'twitter:description', description);
+    if (seoConfig.defaultOgImage) {
+      const ogImg = seoConfig.defaultOgImage.startsWith('/')
+        ? `${origin}${seoConfig.defaultOgImage}`
+        : seoConfig.defaultOgImage;
+      setMetaTag('property', 'og:image', ogImg);
+      setMetaTag('name', 'twitter:image', ogImg);
+    }
+
+    setMetaTag('name', 'twitter:title', finalTitle);
+    setMetaTag('name', 'twitter:description', finalDescription);
+    if (seoConfig.twitterHandle) {
+      setMetaTag('name', 'twitter:site', seoConfig.twitterHandle);
+    }
 
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
@@ -50,21 +79,33 @@ export function SeoHead({ title, description, path, schema }: SeoHeadProps) {
     const baseOrganization = {
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      name: 'Daily Life Helper',
+      name: siteConfig.siteTitle || 'Daily Life Helper',
       url: origin,
-      email: 'zainali786abbas@gmail.com',
-      telephone: '0340735858568',
-      description: 'Your Everyday Information Companion — global weather, markets, news, guides, articles, and tools.',
+      email: siteConfig.contactEmail || 'zainali786abbas@gmail.com',
+      telephone: siteConfig.contactPhone || '03078378871',
+      description: seoConfig.siteDescription || siteConfig.siteDescription,
+    };
+
+    const baseWebSite = {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: siteConfig.siteTitle || 'Daily Life Helper',
+      url: origin,
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${origin}/search?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
     };
 
     const payload = schema
       ? Array.isArray(schema)
-        ? [baseOrganization, ...schema]
-        : [baseOrganization, schema]
-      : [baseOrganization];
+        ? [baseOrganization, baseWebSite, ...schema]
+        : [baseOrganization, baseWebSite, schema]
+      : [baseOrganization, baseWebSite];
 
     scriptEl.textContent = JSON.stringify(payload);
-  }, [title, description, path, schema]);
+  }, [title, description, path, noIndex, schema, siteConfig, seoConfig]);
 
   return null;
 }

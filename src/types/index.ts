@@ -251,6 +251,15 @@ export type NewsCategory =
   | 'Energy'
   | 'Travel & Tourism';
 
+export type VerificationStatus =
+  | 'VERIFIED'
+  | 'OFFICIAL SOURCE'
+  | 'DEVELOPING'
+  | 'UNCONFIRMED'
+  | 'DISPUTED'
+  | 'CORRECTED'
+  | 'RETRACTED';
+
 export interface NewsItem {
   id: string;
   title: string;
@@ -266,6 +275,14 @@ export interface NewsItem {
   badge?: 'Trending' | 'Developing' | 'Updated' | 'Verified';
   image?: string;
   isIllustrativeVisual?: boolean;
+  videoId?: string;
+  videoUrl?: string;
+  videoEmbedUrl?: string;
+  videoStatus?: 'available' | 'unavailable';
+  verificationStatus?: VerificationStatus;
+  supportingSourcesCount?: number;
+  supportingSources?: Array<{ sourceName: string; domain: string; url: string }>;
+  correctionCount?: number;
 }
 
 export interface NewsResponse {
@@ -274,6 +291,74 @@ export interface NewsResponse {
   lastUpdated: string;
   dataMode: DataMode;
   error?: string;
+}
+
+export interface ArchivedNewsItem {
+  id: string;
+  headline: string;
+  summary: string;
+  category: NewsCategory;
+  country: string;
+  region: string;
+  sourceName: string;
+  sourceDomain: string;
+  url: string;
+  publishedAt: string;
+  eventDate: string;
+  collectedAt: string;
+  verifiedAt: string | null;
+  verificationStatus: VerificationStatus;
+  publishState: 'published' | 'held_for_review' | 'rejected' | 'retracted';
+  supportingSources: Array<{ sourceName: string; domain: string; url: string; collectedAt: string }>;
+  correctionHistory: Array<{
+    id: string;
+    editedBy: string;
+    previousStatus: VerificationStatus;
+    newStatus: VerificationStatus;
+    note: string;
+    editedAt: string;
+  }>;
+}
+
+export interface MarketArchivePoint {
+  id: string;
+  assetKey: string;
+  assetLabel: string;
+  category: string;
+  unit: string;
+  currency: string;
+  value: number;
+  previousValue: number | null;
+  changePct: number | null;
+  sourceName: string;
+  timestamp: string;
+  date: string;
+  anomalyFlag?: string;
+}
+
+export interface DailyBriefingDoc {
+  id: string;
+  date: string;
+  generatedAt: string;
+  aiEnhanced: boolean;
+  executiveSummary: string;
+  totalVerifiedStories: number;
+  totalMarketAssets: number;
+  desks: Array<{
+    deskId: string;
+    deskTitle: string;
+    categories: string[];
+    summaryBullets: string[];
+    highlights: Array<{
+      id?: string;
+      title: string;
+      sourceName: string;
+      url?: string;
+      verificationStatus?: VerificationStatus;
+      publishedAt?: string;
+      metricValue?: string;
+    }>;
+  }>;
 }
 
 export interface EmergencyIncident {
@@ -313,11 +398,15 @@ export interface SportsScoreItem {
   title: string;
   teamA: string;
   teamB: string;
+  scoreA?: string;
+  scoreB?: string;
   statusText: string;
+  matchState: 'live' | 'upcoming' | 'completed';
   isLive: boolean;
   sport: 'Cricket' | 'Football' | 'Tennis' | 'International Sports';
   tournament: string;
   venue?: string;
+  detailText?: string;
   sourceName: string;
   url: string;
   publishedAt: string;
@@ -679,4 +768,50 @@ export interface IntelligenceFeedResponse {
   lastUpdated: string;
   dataMode: DataMode;
 }
+
+export interface ShippingPortItem {
+  name: string;
+  country: string;
+  code: string;
+  role: string;
+  url: string;
+  lat: number;
+  lon: number;
+}
+
+export interface TravelDestinationResponse {
+  query: string;
+  destination: {
+    name: string;
+    region?: string;
+    country: string;
+    countryCode: string;
+    lat: number;
+    lon: number;
+    timezone: string;
+    population?: number;
+  } | null;
+  summary: string | null;
+  guideSourceName: string;
+  guideUrl: string;
+  thumbnailUrl?: string;
+  currency?: {
+    code: string;
+    name: string;
+    perUsd: number | null;
+    pkrPerUnit: number | null;
+  } | null;
+  weather: {
+    temperature: number;
+    condition: string;
+    humidity: number;
+    windSpeed: number;
+    daily: Array<{ date: string; tempMin: number; tempMax: number; condition: string }>;
+  } | null;
+  iataVisaUrl: string;
+  lastUpdated: string;
+  dataMode: DataMode;
+  error?: string;
+}
+
 

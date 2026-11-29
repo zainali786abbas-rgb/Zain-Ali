@@ -111,8 +111,8 @@ export function CurrencyConverterWidget({ showHistoryChart = true }: CurrencyCon
     <div className="rounded-xl bg-zinc-900 border border-zinc-800 p-6 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-semibold text-white">Live Currency Converter</h3>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <h3 className="text-lg font-bold text-[#3B82F6]">Live Currency Converter</h3>
+          <p className="text-xs text-[#FFFFFF] mt-0.5">
             Source: {fxData?.sourceName ?? 'Loading...'} · Updated: {formatTimestamp(fxData?.lastUpdated)}
           </p>
         </div>
@@ -120,22 +120,22 @@ export function CurrencyConverterWidget({ showHistoryChart = true }: CurrencyCon
           type="button"
           onClick={loadRates}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-zinc-200 bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-lg transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#FFFFFF] bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-lg transition-colors"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`w-3.5 h-3.5 text-[#22C55E] ${loading ? 'animate-spin' : ''}`} />
           <span>Refresh</span>
         </button>
       </div>
 
       {fxData?.dataMode === 'unavailable' ? (
-        <div className="p-4 rounded-lg border border-amber-500/40 bg-amber-950/40 text-sm text-amber-200">
+        <div className="p-4 rounded-lg border border-[#EF4444]/60 bg-zinc-950 text-sm text-[#EF4444]">
           Currency feed unavailable: {fxData.error || 'Cannot reach live exchange provider right now.'}
         </div>
       ) : (
         <>
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
             <div className="md:col-span-3">
-              <label htmlFor="fx-amount" className="block text-xs font-medium text-zinc-400 mb-1.5">
+              <label htmlFor="fx-amount" className="block text-xs font-medium text-[#FFFFFF] mb-1.5">
                 Amount
               </label>
               <input
@@ -145,19 +145,19 @@ export function CurrencyConverterWidget({ showHistoryChart = true }: CurrencyCon
                 step="any"
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums text-white bg-zinc-950 rounded-lg border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full px-3.5 py-2.5 text-sm font-mono tabular-nums text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
               />
             </div>
 
             <div className="md:col-span-4">
-              <label htmlFor="fx-from" className="block text-xs font-medium text-zinc-400 mb-1.5">
+              <label htmlFor="fx-from" className="block text-xs font-medium text-[#FFFFFF] mb-1.5">
                 From Currency
               </label>
               <select
                 id="fx-from"
                 value={from}
                 onChange={(e) => setFrom(e.target.value)}
-                className="w-full px-3 py-2.5 text-sm text-white rounded-lg border border-zinc-700 bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full px-3 py-2.5 text-sm text-[#FFFFFF] rounded-lg border border-zinc-700 bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
               >
                 {allCurrencyCodes.map((code) => {
                   const label = POPULAR_CURRENCIES.find((p) => p.code === code)?.name;
@@ -175,21 +175,21 @@ export function CurrencyConverterWidget({ showHistoryChart = true }: CurrencyCon
                 type="button"
                 onClick={swap}
                 aria-label="Swap currencies"
-                className="p-2.5 rounded-lg border border-zinc-700 bg-zinc-950 hover:border-emerald-500 text-emerald-400 transition-colors"
+                className="p-2.5 rounded-lg border border-zinc-700 bg-zinc-950 hover:border-[#22C55E] text-[#22C55E] transition-colors"
               >
                 <ArrowLeftRight className="w-4 h-4" />
               </button>
             </div>
 
             <div className="md:col-span-4">
-              <label htmlFor="fx-to" className="block text-xs font-medium text-zinc-400 mb-1.5">
+              <label htmlFor="fx-to" className="block text-xs font-medium text-[#FFFFFF] mb-1.5">
                 To Currency
               </label>
               <select
                 id="fx-to"
                 value={to}
                 onChange={(e) => setTo(e.target.value)}
-                className="w-full px-3 py-2.5 text-sm text-white rounded-lg border border-zinc-700 bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full px-3 py-2.5 text-sm text-[#FFFFFF] rounded-lg border border-zinc-700 bg-zinc-950 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
               >
                 {allCurrencyCodes.map((code) => {
                   const label = POPULAR_CURRENCIES.find((p) => p.code === code)?.name;
@@ -205,19 +205,19 @@ export function CurrencyConverterWidget({ showHistoryChart = true }: CurrencyCon
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-zinc-800">
             <div>
-              <div className="text-xs text-zinc-400">Converted Result</div>
-              <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-emerald-400 mt-0.5">
+              <div className="text-xs text-[#FFFFFF]">Converted Result</div>
+              <div className="text-2xl sm:text-3xl font-bold font-mono tabular-nums text-[#22C55E] mt-0.5">
                 {convertedValue !== null ? `${formatNumber(convertedValue, 2)} ${to}` : '—'}
               </div>
               {unitRate !== null && (
-                <div className="text-xs text-zinc-400 font-mono tabular-nums mt-1">
+                <div className="text-xs text-[#FFFFFF] font-mono tabular-nums mt-1">
                   1 {from} = {formatNumber(unitRate, 4)} {to}
                 </div>
               )}
             </div>
 
             <div className="sm:w-56">
-              <label htmlFor="fx-filter" className="block text-xs text-zinc-400 mb-1">
+              <label htmlFor="fx-filter" className="block text-xs text-[#FFFFFF] mb-1">
                 Filter currency list
               </label>
               <input
@@ -226,7 +226,7 @@ export function CurrencyConverterWidget({ showHistoryChart = true }: CurrencyCon
                 value={currencySearch}
                 onChange={(e) => setCurrencySearch(e.target.value)}
                 placeholder="Type code (e.g. PKR, AED)"
-                className="w-full px-3 py-1.5 text-xs text-white bg-zinc-950 rounded-lg border border-zinc-700 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full px-3 py-1.5 text-xs text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700 placeholder:text-[#FFFFFF]/65 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
               />
             </div>
           </div>
@@ -236,10 +236,10 @@ export function CurrencyConverterWidget({ showHistoryChart = true }: CurrencyCon
       {showHistoryChart && (
         <div className="pt-4 border-t border-zinc-800">
           <div className="flex items-center justify-between mb-2">
-            <h4 className="text-sm font-semibold text-white">
+            <h4 className="text-sm font-bold text-[#3B82F6]">
               30-Day Historical Trend ({from} to {to})
             </h4>
-            <span className="text-xs text-zinc-400">{historyData?.sourceName ?? 'ECB Reference'}</span>
+            <span className="text-xs text-[#FFFFFF]">{historyData?.sourceName ?? 'ECB Reference'}</span>
           </div>
           {historyData && historyData.series.length > 1 ? (
             <SparklineChart
@@ -247,7 +247,7 @@ export function CurrencyConverterWidget({ showHistoryChart = true }: CurrencyCon
               unitSuffix={` ${to}`}
             />
           ) : (
-            <p className="text-xs text-zinc-400 bg-zinc-950 border border-zinc-800 rounded-lg p-3">
+            <p className="text-xs text-[#FFFFFF] bg-zinc-950 border border-zinc-800 rounded-lg p-3">
               {historyData?.note ||
                 'Historical 30-day ECB reference series is available for major central bank pairs (EUR, USD, GBP, JPY, CAD, AUD, CHF, SGD, TRY).'}
             </p>

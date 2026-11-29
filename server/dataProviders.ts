@@ -41,15 +41,31 @@ const xmlParser = new XMLParser({
   trimValues: true,
 });
 
+const MAX_CACHE_ENTRIES = 400;
+
 function getCached<T>(key: string): T | null {
   const entry = cache.get(key);
   if (!entry) return null;
-  if (Date.now() > entry.expiresAt) return null;
+  if (Date.now() > entry.expiresAt) {
+    cache.delete(key);
+    return null;
+  }
   return entry.data as T;
 }
 
 function setCached<T>(key: string, data: T, ttlMs: number): void {
-  cache.set(key, { data, expiresAt: Date.now() + ttlMs });
+  const now = Date.now();
+  if (cache.size >= MAX_CACHE_ENTRIES) {
+    for (const [k, v] of cache.entries()) {
+      if (now > v.expiresAt) cache.delete(k);
+    }
+    while (cache.size >= MAX_CACHE_ENTRIES) {
+      const oldestKey = cache.keys().next().value;
+      if (oldestKey === undefined) break;
+      cache.delete(oldestKey);
+    }
+  }
+  cache.set(key, { data, expiresAt: now + ttlMs });
 }
 
 export function clearDataCaches(): { cleared: boolean; cooldownRemainingSec: number } {
@@ -574,9 +590,11 @@ async function fetchYahooSymbol(
     const isMetaStale = Boolean(latestHist && metaTimeMs > 0 && latestHistMs - metaTimeMs > 7 * 24 * 60 * 60 * 1000);
 
     const rawPrice = isMetaStale ? latestHist.close : meta.regularMarketPrice;
+    const matchedLastBar = latestHist && Math.abs(latestHist.close - rawPrice) <= Math.max(0.05, rawPrice * 0.002);
+    const priorTradingClose = matchedLastBar ? prevHist?.close : latestHist?.close;
     const prev = isMetaStale
       ? (prevHist?.close ?? latestHist.close)
-      : (meta.previousClose ?? meta.chartPreviousClose ?? prevHist?.close ?? meta.regularMarketPrice);
+      : (meta.previousClose ?? priorTradingClose ?? meta.chartPreviousClose ?? meta.regularMarketPrice);
     const price = Number(rawPrice.toFixed(2));
     const change = Number((price - prev).toFixed(2));
     const changePercent = prev > 0 ? Number(((change / prev) * 100).toFixed(2)) : 0;
@@ -1335,6 +1353,50 @@ const RSS_SOURCES: RssSourceConfig[] = [
   { url: 'https://www.dawn.com/feeds/home', sourceName: 'Dawn Pakistan', category: 'Pakistan', defaultCountry: 'Pakistan', defaultRegion: 'Pakistan' },
 ];
 
+interface YoutubeAtomSourceConfig {
+  channelId: string;
+  sourceName: string;
+  category: NewsCategory;
+  defaultCountry?: string;
+  defaultRegion?: string;
+}
+
+const YOUTUBE_ATOM_CHANNELS: YoutubeAtomSourceConfig[] = [
+  { channelId: 'UC16niRr50-MSBwiO3YDb3RA', sourceName: 'BBC News Video', category: 'World' },
+  { channelId: 'UCNye-wNBqNL5ZzHSJj3l8Bg', sourceName: 'Al Jazeera English Video', category: 'World' },
+  { channelId: 'UCknLrEdhRCp1aegoMqRaCZg', sourceName: 'DW News Video', category: 'World' },
+  { channelId: 'UCaxR-D8FjZ-2otbU0_Y2grg', sourceName: 'DawnNews TV', category: 'Pakistan', defaultCountry: 'Pakistan', defaultRegion: 'Pakistan' },
+  { channelId: 'UCLA_DiR1FfKNvjuUpBHmylQ', sourceName: 'NASA Official Video', category: 'Science' },
+  { channelId: 'UCAuUUnT6oDeKwE6v1NGQxug', sourceName: 'TED Talks Video', category: 'Education' },
+  { channelId: 'UCgRQHK8Ttr1j9xCEpCAlgbQ', sourceName: 'Variety Entertainment Video', category: 'Entertainment' },
+];
+
+function classifyNewsCategory(base: NewsCategory, title: string, summary: string): NewsCategory {
+  let category: NewsCategory = base;
+  const lowerTitle = `${title} ${summary}`.toLowerCase();
+
+  if (/\b(earthquake|flood|wildfire|crash|derail|plane crash|emergency alert|cyclone|landslide|explosion|rescue)\b/i.test(lowerTitle)) {
+    category = 'Accident & Emergency';
+  } else if ((category === 'Technology' || category === 'World' || category === 'Education') && /\b(ai|artificial intelligence|llm|openai|gemini|claude|neural|robot|deepmind)\b/i.test(lowerTitle)) {
+    category = 'AI';
+  } else if (/\b(agriculture|wheat|rice crop|farmer|harvest|grain|fertilizer|food prices|cotton)\b/i.test(lowerTitle)) {
+    category = 'Agriculture';
+  } else if (/\b(crude oil|brent|natural gas|opec|petrol|diesel|refinery|solar power|electricity grid|lng|energy)\b/i.test(lowerTitle)) {
+    category = 'Energy';
+  } else if (/\b(tourism|airline|airport|visa|travel|cruise|hotel|unesco heritage)\b/i.test(lowerTitle)) {
+    category = 'Travel & Tourism';
+  } else if (category === 'Business' && /\b(stock|markets?|gold|oil|bitcoin|shares|wall street|ftse|inflation|interest rate|imf|central bank|bank)\b/i.test(lowerTitle)) {
+    category = 'Financial';
+  } else if (category === 'Science' && /\b(climate|emissions|environment|solar|glacier|wildfire|warming|conservation)\b/i.test(lowerTitle)) {
+    category = 'Environment';
+  } else if (category === 'World' && /\b(election|parliament|summit|treaty|diplomacy|president|prime minister|senate|nato|un )\b/i.test(lowerTitle)) {
+    category = 'International Politics';
+  } else if (category === 'Sports' && /\b(cricket|t20|odi|test match|psl|ipl|babar|pcb|icc)\b/i.test(lowerTitle)) {
+    category = 'Cricket';
+  }
+  return category;
+}
+
 function extractRssThumbnail(entry: Record<string, unknown>): string | undefined {
   const mediaThumb = entry['media:thumbnail'] as { '@_url'?: string } | undefined;
   const mediaContent = entry['media:content'] as { '@_url'?: string } | undefined;
@@ -1374,29 +1436,7 @@ async function parseSingleRss(cfg: RssSourceConfig): Promise<NewsItem[]> {
       const publishedAt = validTime.toISOString();
       const ageHours = (nowMs - validTime.getTime()) / (1000 * 60 * 60);
 
-      let category: NewsCategory = cfg.category;
-      const lowerTitle = `${title} ${summary}`.toLowerCase();
-
-      if (/\b(earthquake|flood|wildfire|crash|derail|plane crash|emergency alert|cyclone|landslide|explosion|rescue)\b/i.test(lowerTitle)) {
-        category = 'Accident & Emergency';
-      } else if (category === 'Technology' && /\b(ai|artificial intelligence|llm|openai|gemini|claude|neural|robot|deepmind)\b/i.test(lowerTitle)) {
-        category = 'AI';
-      } else if (/\b(agriculture|wheat|rice crop|farmer|harvest|grain|fertilizer|food prices|cotton)\b/i.test(lowerTitle)) {
-        category = 'Agriculture';
-      } else if (/\b(crude oil|brent|natural gas|opec|petrol|diesel|refinery|solar power|electricity grid|lng|energy)\b/i.test(lowerTitle)) {
-        category = 'Energy';
-      } else if (/\b(tourism|airline|airport|visa|travel|cruise|hotel|unesco heritage)\b/i.test(lowerTitle)) {
-        category = 'Travel & Tourism';
-      } else if (category === 'Business' && /\b(stock|markets?|gold|oil|bitcoin|shares|wall street|ftse|inflation|interest rate|imf|central bank|bank)\b/i.test(lowerTitle)) {
-        category = 'Financial';
-      } else if (category === 'Science' && /\b(climate|emissions|environment|solar|glacier|wildfire|warming|conservation)\b/i.test(lowerTitle)) {
-        category = 'Environment';
-      } else if (category === 'World' && /\b(election|parliament|summit|treaty|diplomacy|president|prime minister|senate|nato|un )\b/i.test(lowerTitle)) {
-        category = 'International Politics';
-      } else if (category === 'Sports' && /\b(cricket|t20|odi|test match|psl|ipl|babar|pcb|icc)\b/i.test(lowerTitle)) {
-        category = 'Cricket';
-      }
-
+      const category = classifyNewsCategory(cfg.category, title, summary);
       const geo = inferGeo(`${title} ${summary}`, cfg.defaultCountry ?? 'International', cfg.defaultRegion ?? 'Worldwide');
       const isBreaking = ageHours >= 0 && ageHours <= 18 && ['World', 'Pakistan', 'International Politics', 'Accident & Emergency', 'Business', 'Financial'].includes(category);
 
@@ -1405,6 +1445,8 @@ async function parseSingleRss(cfg: RssSourceConfig): Promise<NewsItem[]> {
       else if (ageHours > 4 && ageHours <= 16) badge = 'Updated';
 
       const rssThumb = extractRssThumbnail(entry);
+      const enclosure = entry['enclosure'] as { '@_url'?: string; '@_type'?: string } | undefined;
+      const directVideoUrl = enclosure?.['@_type']?.startsWith('video/') ? sanitizeHttpUrl(enclosure['@_url']) : undefined;
 
       return [
         {
@@ -1422,6 +1464,75 @@ async function parseSingleRss(cfg: RssSourceConfig): Promise<NewsItem[]> {
           badge,
           image: rssThumb,
           isIllustrativeVisual: !rssThumb,
+          videoUrl: directVideoUrl,
+          videoStatus: directVideoUrl ? 'available' : 'unavailable',
+        },
+      ];
+    });
+  } catch {
+    return [];
+  }
+}
+
+async function fetchYouTubeChannelAtom(cfg: YoutubeAtomSourceConfig): Promise<NewsItem[]> {
+  try {
+    const res = await fetch(`https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(cfg.channelId)}`, {
+      headers: { 'User-Agent': 'DailyLifeHelper/1.0' },
+      signal: AbortSignal.timeout(7000),
+    });
+    if (!res.ok) return [];
+    const xml = await res.text();
+    const parsed = xmlParser.parse(xml) as {
+      feed?: { entry?: unknown };
+    };
+    const rawEntries = parsed?.feed?.entry;
+    const list = Array.isArray(rawEntries) ? rawEntries : rawEntries ? [rawEntries] : [];
+    const nowMs = Date.now();
+
+    return list.slice(0, 6).flatMap((entry: Record<string, unknown>): NewsItem[] => {
+      const videoIdRaw = typeof entry['yt:videoId'] === 'string' ? entry['yt:videoId'].trim() : '';
+      if (!/^[A-Za-z0-9_-]{11}$/.test(videoIdRaw)) return [];
+
+      const title = stripHtmlTags(entry.title).replace(/\s+/g, ' ').trim();
+      if (!title) return [];
+
+      const mediaGroup = entry['media:group'] as Record<string, unknown> | undefined;
+      const rawDesc = mediaGroup ? stripHtmlTags(mediaGroup['media:description']) : '';
+      const summary = rawDesc.replace(/\s+/g, ' ').trim().slice(0, 220);
+
+      const thumbObj = mediaGroup?.['media:thumbnail'] as { '@_url'?: string } | undefined;
+      const thumbUrl = sanitizeHttpUrl(thumbObj?.['@_url']) || `https://i.ytimg.com/vi/${videoIdRaw}/hqdefault.jpg`;
+
+      const pubRaw = typeof entry.published === 'string' ? entry.published : '';
+      const dt = pubRaw ? new Date(pubRaw) : new Date();
+      const validTime = !Number.isNaN(dt.getTime()) ? dt : new Date();
+      const ageHours = (nowMs - validTime.getTime()) / (1000 * 60 * 60);
+
+      const category = classifyNewsCategory(cfg.category, title, summary);
+      const geo = inferGeo(`${title} ${summary}`, cfg.defaultCountry ?? 'International', cfg.defaultRegion ?? 'Worldwide');
+      const watchUrl = `https://www.youtube.com/watch?v=${videoIdRaw}`;
+      const embedUrl = `https://www.youtube-nocookie.com/embed/${videoIdRaw}?rel=0`;
+
+      return [
+        {
+          id: `yt-${cfg.channelId.slice(0, 6)}-${videoIdRaw}`,
+          title,
+          summary: summary || `Official video broadcast from ${cfg.sourceName}. Watch in-app or on the publisher channel.`,
+          category,
+          country: geo.country,
+          region: geo.region,
+          sourceName: cfg.sourceName,
+          url: watchUrl,
+          publishedAt: validTime.toISOString(),
+          verifiedAt: new Date().toISOString(),
+          isBreaking: ageHours >= 0 && ageHours <= 12 && ['World', 'Pakistan', 'Accident & Emergency'].includes(category),
+          badge: ageHours <= 6 ? 'Developing' : 'Verified',
+          image: thumbUrl,
+          isIllustrativeVisual: false,
+          videoId: videoIdRaw,
+          videoUrl: watchUrl,
+          videoEmbedUrl: embedUrl,
+          videoStatus: 'available',
         },
       ];
     });
@@ -1464,6 +1575,7 @@ async function fetchHackerNewsAi(): Promise<NewsItem[]> {
           isBreaking: false,
           badge: (h.points ?? 0) >= 150 ? 'Trending' : 'Verified',
           isIllustrativeVisual: true,
+          videoStatus: 'unavailable',
         },
       ];
     });
@@ -1478,15 +1590,16 @@ export async function fetchNewsFeed(
   regionFilter?: string,
   dateFilter?: string,
 ): Promise<NewsResponse> {
-  const cacheKey = 'news:aggregated_v2';
+  const cacheKey = 'news:aggregated_v3';
   let allItems = getCached<NewsItem[]>(cacheKey);
 
   if (!allItems) {
-    const [rssResults, hnResults] = await Promise.all([
+    const [rssResults, ytResults, hnResults] = await Promise.all([
       Promise.all(RSS_SOURCES.map(parseSingleRss)),
+      Promise.all(YOUTUBE_ATOM_CHANNELS.map(fetchYouTubeChannelAtom)),
       fetchHackerNewsAi(),
     ]);
-    const combined = [...rssResults.flat(), ...hnResults];
+    const combined = [...rssResults.flat(), ...ytResults.flat(), ...hnResults];
     const seenUrls = new Set<string>();
     const seenTitles = new Set<string>();
     allItems = combined
@@ -1546,10 +1659,10 @@ export async function fetchNewsFeed(
 
   return {
     items: filtered,
-    sourceSummary: 'BBC News RSS, Dawn Pakistan RSS, ESPNcricinfo RSS, and Hacker News Publisher Links',
+    sourceSummary: 'BBC News & Video, Al Jazeera, DW News, Dawn & DawnNews TV, ESPNcricinfo, NASA, TED, Variety, Hacker News',
     lastUpdated: new Date().toISOString(),
     dataMode: allItems.length > 0 ? 'live' : 'unavailable',
-    error: allItems.length === 0 ? 'Live news RSS feeds are currently unreachable.' : undefined,
+    error: allItems.length === 0 ? 'Live news RSS and video feeds are currently unreachable.' : undefined,
   };
 }
 
@@ -1718,15 +1831,18 @@ export async function fetchEmergencyIncidents(regionFilter?: string, typeFilter?
 }
 
 export async function fetchSportsCenter(): Promise<SportsResponse> {
-  const cacheKey = 'sports:center';
+  const cacheKey = 'sports:center_v2';
   const hit = getCached<SportsResponse>(cacheKey);
   if (hit) return hit;
 
   const liveScores: SportsScoreItem[] = [];
+
+  // 1. ESPNcricinfo Live Scores & Fixtures RSS
+  let cricketCount = 0;
   try {
     const res = await fetch('https://static.cricinfo.com/rss/livescores.xml', {
-      headers: { 'User-Agent': 'DailyLifeHelper/1.0' },
-      signal: AbortSignal.timeout(6000),
+      headers: { 'User-Agent': 'Mozilla/5.0 DailyLifeHelper/1.0' },
+      signal: AbortSignal.timeout(9000),
     });
     if (res.ok) {
       const xml = await res.text();
@@ -1734,33 +1850,142 @@ export async function fetchSportsCenter(): Promise<SportsResponse> {
       const feedPub = parsed?.rss?.channel?.pubDate ? new Date(parsed.rss.channel.pubDate).toISOString() : new Date().toISOString();
       const raw = parsed?.rss?.channel?.item;
       const arr = Array.isArray(raw) ? raw : raw ? [raw] : [];
-      for (const [idx, entry] of (arr as Array<Record<string, unknown>>).slice(0, 12).entries()) {
-        const title = stripHtmlTags(entry.title);
+      for (const [idx, entry] of (arr as Array<Record<string, unknown>>).slice(0, 16).entries()) {
+        const title = stripHtmlTags(entry.title).replace(/\s+/g, ' ').trim();
+        const desc = stripHtmlTags(entry.description).replace(/\s+/g, ' ').trim();
         const url = sanitizeHttpUrl(entry.link);
         if (!title || !url) continue;
-        // Cricinfo marks active innings/matches in RSS feed with trailing/inline '*'
+
         const isLive = title.includes('*');
+        const hasScores = /\d+\/\d+|\b\d+\s*\*/.test(title);
+        const matchState: SportsScoreItem['matchState'] = isLive
+          ? 'live'
+          : hasScores
+            ? 'completed'
+            : 'upcoming';
+
         const parts = title.split(/\s+v\s+/i);
-        const teamA = parts[0]?.trim() || title;
-        const teamB = parts[1]?.trim() || '';
+        const rawA = parts[0]?.trim() || title;
+        const rawB = parts[1]?.trim() || '';
+        const teamA = rawA.replace(/\s*\d.*$/, '').trim() || rawA;
+        const teamB = rawB.replace(/\s*\d.*$/, '').trim() || rawB;
+        const scoreAMatch = rawA.match(/(\d+\/\d+(?:\s*&\s*\d+\/\d+)?\s*\*?)/);
+        const scoreBMatch = rawB.match(/(\d+\/\d+(?:\s*&\s*\d+\/\d+)?\s*\*?)/);
+
         liveScores.push({
           id: `cric-score-${idx}`,
           title,
           teamA,
           teamB,
-          statusText: isLive ? 'Live Match In Progress' : 'Latest Scorecard / Scheduled Fixture',
+          scoreA: scoreAMatch?.[1]?.trim(),
+          scoreB: scoreBMatch?.[1]?.trim(),
+          statusText:
+            matchState === 'live'
+              ? 'Live Match In Progress'
+              : matchState === 'completed'
+                ? 'Completed Scorecard'
+                : 'Upcoming / Scheduled Fixture',
+          matchState,
           isLive,
           sport: 'Cricket',
-          tournament: 'ESPNcricinfo Match Feed',
+          tournament: 'ESPNcricinfo International & Domestic',
+          detailText:
+            desc && desc !== title
+              ? desc
+              : matchState === 'live'
+                ? 'Active match innings with live runs and wickets updated via ESPNcricinfo.'
+                : matchState === 'completed'
+                  ? 'Completed cricket scorecard retrieved from ESPNcricinfo match feed.'
+                  : 'Scheduled cricket fixture on ESPNcricinfo; toss and live scores appear once play begins.',
           sourceName: 'ESPNcricinfo Live Scores RSS',
           url,
           publishedAt: feedPub,
         });
+        cricketCount += 1;
       }
     }
   } catch {
     // Fallback gracefully
   }
+
+  // 2. ESPN Public Football Scoreboards (Premier League & UEFA Champions League)
+  const footballFeeds: Array<{ url: string; leagueLabel: string }> = [
+    { url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard', leagueLabel: 'English Premier League' },
+    { url: 'https://site.api.espn.com/apis/site/v2/sports/soccer/uefa.champions/scoreboard', leagueLabel: 'UEFA Champions League' },
+  ];
+
+  await Promise.all(
+    footballFeeds.map(async (cfg) => {
+      try {
+        const res = await fetch(cfg.url, {
+          headers: { 'User-Agent': 'DailyLifeHelper/1.0' },
+          signal: AbortSignal.timeout(6000),
+        });
+        if (!res.ok) return;
+        const json = (await res.json()) as {
+          leagues?: Array<{ name?: string }>;
+          events?: Array<{
+            id?: string;
+            name?: string;
+            date?: string;
+            links?: Array<{ href?: string }>;
+            status?: { type?: { state?: string; detail?: string; shortDetail?: string } };
+            competitions?: Array<{
+              venue?: { fullName?: string; address?: { city?: string } };
+              competitors?: Array<{
+                homeAway?: string;
+                score?: string;
+                team?: { shortDisplayName?: string; displayName?: string };
+              }>;
+            }>;
+          }>;
+        };
+        const leagueName = json.leagues?.[0]?.name || cfg.leagueLabel;
+        for (const ev of (json.events ?? []).slice(0, 8)) {
+          const comp = ev.competitions?.[0];
+          const home = comp?.competitors?.find((c) => c.homeAway === 'home') ?? comp?.competitors?.[0];
+          const away = comp?.competitors?.find((c) => c.homeAway === 'away') ?? comp?.competitors?.[1];
+          const teamA = home?.team?.shortDisplayName || home?.team?.displayName || ev.name || 'Home';
+          const teamB = away?.team?.shortDisplayName || away?.team?.displayName || 'Away';
+          const rawState = ev.status?.type?.state;
+          const matchState: SportsScoreItem['matchState'] =
+            rawState === 'in' ? 'live' : rawState === 'post' ? 'completed' : 'upcoming';
+          const detail = ev.status?.type?.shortDetail || ev.status?.type?.detail || 'Scheduled';
+          const showScore = matchState !== 'upcoming';
+          const scoreA = showScore ? home?.score : undefined;
+          const scoreB = showScore ? away?.score : undefined;
+          const url = sanitizeHttpUrl(ev.links?.[0]?.href) || 'https://www.espn.com/soccer/scoreboard';
+          const venueParts = [comp?.venue?.fullName, comp?.venue?.address?.city].filter(Boolean);
+
+          liveScores.push({
+            id: `espn-fb-${ev.id || `${teamA}-${teamB}`}`,
+            title: showScore && scoreA !== undefined && scoreB !== undefined
+              ? `${teamA} ${scoreA} - ${scoreB} ${teamB}`
+              : `${teamA} vs ${teamB}`,
+            teamA,
+            teamB,
+            scoreA,
+            scoreB,
+            statusText: matchState === 'live' ? `Live · ${detail}` : matchState === 'completed' ? `Result · ${detail}` : `Upcoming · ${detail}`,
+            matchState,
+            isLive: matchState === 'live',
+            sport: 'Football',
+            tournament: leagueName,
+            venue: venueParts.length > 0 ? venueParts.join(', ') : undefined,
+            detailText: ev.status?.type?.detail || `${leagueName} fixture`,
+            sourceName: 'ESPN Football Scoreboard',
+            url,
+            publishedAt: ev.date ? new Date(ev.date).toISOString() : new Date().toISOString(),
+          });
+        }
+      } catch {
+        // Non-fatal
+      }
+    }),
+  );
+
+  const stateRank: Record<SportsScoreItem['matchState'], number> = { live: 0, upcoming: 1, completed: 2 };
+  liveScores.sort((a, b) => stateRank[a.matchState] - stateRank[b.matchState]);
 
   const [cricketNewsRes, sportsNewsRes] = await Promise.all([
     fetchNewsFeed('Cricket'),
@@ -1775,12 +2000,12 @@ export async function fetchSportsCenter(): Promise<SportsResponse> {
     cricketNews: cricketNewsRes.items.slice(0, 12),
     footballNews: footballNews.slice(0, 9),
     otherSportsNews: otherSportsNews.slice(0, 9),
-    sourceSummary: 'ESPNcricinfo Live Scores RSS, ESPNcricinfo News, BBC Sport Cricket & Football',
+    sourceSummary: 'ESPNcricinfo Live Scores RSS, ESPN Public Football Scoreboards, BBC Sport Cricket & Football',
     lastUpdated: new Date().toISOString(),
     dataMode: liveScores.length > 0 || cricketNewsRes.items.length > 0 ? 'live' : 'unavailable',
   };
 
-  setCached(cacheKey, payload, 5 * 60 * 1000);
+  setCached(cacheKey, payload, cricketCount > 0 ? 2 * 60 * 1000 : 20 * 1000);
   return payload;
 }
 

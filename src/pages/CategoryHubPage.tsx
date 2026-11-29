@@ -123,26 +123,26 @@ export function CategoryHubPage({ hubId }: { hubId: HubConfig['id'] }) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch rounded-2xl bg-zinc-900 border border-zinc-800 overflow-hidden">
           <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center space-y-4">
-            <div className="text-xs font-semibold text-emerald-400">Category Guide Hub</div>
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-white">
+            <div className="text-xs font-semibold text-[#3B82F6]">Category Guide Hub</div>
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#22C55E]">
               {cfg.title}
             </h1>
-            <p className="text-base text-zinc-300 leading-relaxed max-w-2xl">{cfg.subtitle}</p>
+            <p className="text-base text-[#FFFFFF] leading-relaxed max-w-2xl">{cfg.subtitle}</p>
             {cfg.notice && (
-              <p className="text-xs text-zinc-300 bg-zinc-950 border border-zinc-800 rounded-lg p-3">
+              <p className="text-xs text-[#EF4444] bg-zinc-950 border border-[#EF4444]/40 rounded-lg p-3 font-medium">
                 {cfg.notice}
               </p>
             )}
             <div className="pt-2 flex flex-wrap gap-3">
               <Link
                 to="/tools"
-                className="px-4 py-2 text-sm font-semibold text-zinc-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors"
+                className="px-4 py-2 text-sm font-semibold text-[#FFFFFF] bg-[#15803D] hover:bg-[#166534] rounded-lg transition-colors"
               >
                 Open Related Tools
               </Link>
               <Link
                 to="/articles"
-                className="px-4 py-2 text-sm font-semibold text-white bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-lg transition-colors"
+                className="px-4 py-2 text-sm font-semibold text-[#FFFFFF] bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 rounded-lg transition-colors"
               >
                 Browse Knowledge Hub
               </Link>
@@ -160,7 +160,7 @@ export function CategoryHubPage({ hubId }: { hubId: HubConfig['id'] }) {
 
         <section id={hubId === 'travel' ? 'lifestyle' : undefined} className="space-y-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h2 className="font-serif text-2xl font-bold text-white">
+            <h2 className="font-serif text-2xl font-bold text-[#3B82F6]">
               Key Guides &amp; Practical Resources
             </h2>
             <div className="flex flex-wrap gap-1.5">
@@ -171,8 +171,8 @@ export function CategoryHubPage({ hubId }: { hubId: HubConfig['id'] }) {
                   onClick={() => setSelectedSub(sub)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
                     selectedSub === sub
-                      ? 'bg-emerald-400 text-zinc-950 border-emerald-400 font-semibold'
-                      : 'bg-zinc-900 text-zinc-300 border-zinc-800 hover:border-emerald-500'
+                      ? 'bg-[#15803D] text-[#FFFFFF] border-[#22C55E] font-semibold'
+                      : 'bg-zinc-900 text-[#FFFFFF] border-zinc-800 hover:border-[#22C55E]'
                   }`}
                 >
                   {sub}
@@ -190,8 +190,8 @@ export function CategoryHubPage({ hubId }: { hubId: HubConfig['id'] }) {
 
         <section className="space-y-5 pt-4 border-t border-zinc-800">
           <div className="flex items-center justify-between">
-            <h2 className="font-serif text-2xl font-bold text-white">In-Depth Articles</h2>
-            <Link to="/articles" className="text-sm font-semibold text-emerald-400 hover:underline">
+            <h2 className="font-serif text-2xl font-bold text-[#3B82F6]">In-Depth Articles</h2>
+            <Link to="/articles" className="text-sm font-semibold text-[#22C55E] hover:underline">
               View All Articles
             </Link>
           </div>
@@ -205,10 +205,10 @@ export function CategoryHubPage({ hubId }: { hubId: HubConfig['id'] }) {
         {relatedNews.length > 0 && (
           <section className="space-y-5 pt-4 border-t border-zinc-800">
             <div className="flex items-center justify-between">
-              <h2 className="font-serif text-2xl font-bold text-white">
+              <h2 className="font-serif text-2xl font-bold text-[#EF4444]">
                 Recent {cfg.newsCategory} Headlines
               </h2>
-              <Link to="/news" className="text-sm font-semibold text-emerald-400 hover:underline">
+              <Link to="/news" className="text-sm font-semibold text-[#22C55E] hover:underline">
                 All News
               </Link>
             </div>

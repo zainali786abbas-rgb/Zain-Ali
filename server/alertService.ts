@@ -74,7 +74,9 @@ function ensureStoreFile(): AlertStoreFile {
 
 function saveStoreFile(store: AlertStoreFile) {
   if (!STORE_PATH.startsWith(DATA_DIR + path.sep)) return;
-  fs.writeFileSync(STORE_PATH, JSON.stringify(store, null, 2), 'utf8');
+  const tmpPath = `${STORE_PATH}.${process.pid}.${Date.now()}.tmp`;
+  fs.writeFileSync(tmpPath, JSON.stringify(store, null, 2), 'utf8');
+  fs.renameSync(tmpPath, STORE_PATH);
 }
 
 export async function getCurrentAssetPrices(): Promise<Record<string, number>> {
@@ -137,12 +139,13 @@ export async function runScheduledAlertCheck(): Promise<{
   newlyTriggered: AlertTriggerNotification[];
   lastMonitorRunAt: string;
 }> {
-  const store = ensureStoreFile();
   const prices = await getCurrentAssetPrices();
+  const snapshotStore = ensureStoreFile();
   const nowIso = new Date().toISOString();
   const newlyTriggered: AlertTriggerNotification[] = [];
+  const emailPayloads: Array<{ alert: PriceAlertRule; notif: AlertTriggerNotification }> = [];
 
-  for (const alert of store.alerts) {
+  for (const alert of snapshotStore.alerts) {
     if (!alert.active) continue;
     const current = prices[alert.assetKey];
     if (typeof current !== 'number' || !Number.isFinite(current)) continue;
@@ -184,19 +187,36 @@ export async function runScheduledAlertCheck(): Promise<{
           triggeredAt: nowIso,
           read: false,
         };
-        notif.emailSent = await sendAlertEmailIfConfigured(alert, notif);
-        store.notifications.unshift(notif);
+        emailPayloads.push({ alert, notif });
         newlyTriggered.push(notif);
       }
     }
   }
 
-  store.notifications = store.notifications.slice(0, 100);
-  store.lastMonitorRunAt = nowIso;
-  saveStoreFile(store);
+  for (const item of emailPayloads) {
+    item.notif.emailSent = await sendAlertEmailIfConfigured(item.alert, item.notif);
+  }
+
+  // Re-read latest store before saving so concurrent POST/DELETE operations are preserved
+  const latestStore = ensureStoreFile();
+  const updatedById = new Map(snapshotStore.alerts.map((a) => [a.id, a]));
+  latestStore.alerts = latestStore.alerts.map((existing) => {
+    const checkedCopy = updatedById.get(existing.id);
+    if (!checkedCopy) return existing;
+    return {
+      ...existing,
+      lastCheckedAt: checkedCopy.lastCheckedAt ?? existing.lastCheckedAt,
+      lastObservedValue: checkedCopy.lastObservedValue ?? existing.lastObservedValue,
+      triggeredCount: Math.max(existing.triggeredCount, checkedCopy.triggeredCount),
+      lastTriggeredAt: checkedCopy.lastTriggeredAt ?? existing.lastTriggeredAt,
+    };
+  });
+  latestStore.notifications = [...newlyTriggered, ...latestStore.notifications].slice(0, 100);
+  latestStore.lastMonitorRunAt = nowIso;
+  saveStoreFile(latestStore);
 
   return {
-    checked: store.alerts.filter((a) => a.active).length,
+    checked: latestStore.alerts.filter((a) => a.active).length,
     newlyTriggered,
     lastMonitorRunAt: nowIso,
   };
@@ -232,6 +252,15 @@ export async function createPriceAlert(input: {
   if (!Number.isFinite(input.targetValue) || input.targetValue <= 0) {
     throw new Error('Target value must be a positive number.');
   }
+  const cleanedEmail = input.emailAddress ? input.emailAddress.trim().slice(0, 140) : '';
+  if (input.notifyEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanedEmail)) {
+    throw new Error('Please enter a valid email address for email notifications.');
+  }
+
+  const existingStore = ensureStoreFile();
+  if (existingStore.alerts.length >= 100) {
+    throw new Error('Maximum limit of 100 saved price alerts reached. Remove an existing alert first.');
+  }
 
   const prices = await getCurrentAssetPrices();
   const baseline = prices[def.assetKey] ?? null;
@@ -248,7 +277,7 @@ export async function createPriceAlert(input: {
     baselineValue: baseline,
     notifyBrowser: Boolean(input.notifyBrowser),
     notifyEmail: Boolean(input.notifyEmail),
-    emailAddress: input.emailAddress ? input.emailAddress.trim().slice(0, 140) : undefined,
+    emailAddress: cleanedEmail || undefined,
     active: true,
     createdAt: new Date().toISOString(),
     lastObservedValue: baseline,

@@ -6,6 +6,8 @@ import type {
   KnowledgeCardItem,
   LiveFlightState,
   QuizQuestionItem,
+  ShippingPortItem,
+  TravelDestinationResponse,
   WorldCountryItem,
 } from '../src/types/index.ts';
 import {
@@ -23,6 +25,8 @@ interface CacheItem<T> {
 }
 const memCache = new Map<string, CacheItem<unknown>>();
 
+const MAX_CACHE_ITEMS = 400;
+
 function getCached<T>(key: string): T | null {
   const hit = memCache.get(key);
   if (!hit) return null;
@@ -34,7 +38,31 @@ function getCached<T>(key: string): T | null {
 }
 
 function setCached<T>(key: string, value: T, ttlMs: number) {
-  memCache.set(key, { value, expiresAt: Date.now() + ttlMs });
+  const now = Date.now();
+  if (memCache.size >= MAX_CACHE_ITEMS) {
+    for (const [k, v] of memCache.entries()) {
+      if (now > v.expiresAt) memCache.delete(k);
+    }
+    while (memCache.size >= MAX_CACHE_ITEMS) {
+      const oldestKey = memCache.keys().next().value;
+      if (oldestKey === undefined) break;
+      memCache.delete(oldestKey);
+    }
+  }
+  memCache.set(key, { value, expiresAt: now + ttlMs });
+}
+
+function sanitizeHttpUrl(raw: unknown): string | undefined {
+  if (typeof raw !== 'string') return undefined;
+  try {
+    const parsed = new URL(raw.trim());
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return parsed.toString();
+    }
+    return undefined;
+  } catch {
+    return undefined;
+  }
 }
 
 function decodeHtmlEntities(str: string): string {
@@ -657,7 +685,7 @@ export async function fetchKnowledgeHub(): Promise<{
           fact: ev.text,
           explanation: page?.extract?.slice(0, 220) || 'Verified historical event recorded for today’s calendar date.',
           sourceName: 'Wikipedia On This Day API',
-          sourceUrl: page?.content_urls?.desktop?.page,
+          sourceUrl: sanitizeHttpUrl(page?.content_urls?.desktop?.page),
           yearLabel: ev.year ? String(ev.year) : undefined,
         });
       }
@@ -929,26 +957,39 @@ export async function fetchFlightsFeed(region = 'Pakistan', query = ''): Promise
 }
 
 export async function fetchShippingIntelligence() {
-  const news = await fetchNewsFeed('Business');
-  const maritimeNews = news.items.filter((n) =>
-    /\b(ship|shipping|port|cargo|vessel|container|red sea|suez|panama|maritime|freight|logistics|gwadar|karachi port)\b/i.test(
+  const [bizNews, worldNews, energyNews] = await Promise.all([
+    fetchNewsFeed('Business'),
+    fetchNewsFeed('World'),
+    fetchNewsFeed('Energy'),
+  ]);
+  const combined = [...bizNews.items, ...worldNews.items, ...energyNews.items];
+  const seen = new Set<string>();
+  const maritimeNews = combined.filter((n) => {
+    const key = (n.url || n.title).toLowerCase();
+    if (seen.has(key)) return false;
+    const matches = /\b(ship|shipping|port|ports|cargo|vessel|container|red sea|suez|panama|strait|hormuz|maritime|freight|logistics|supply chain|sea route|tanker|gwadar|karachi port|export|import)\b/i.test(
       `${n.title} ${n.summary}`,
-    ),
-  );
+    );
+    if (!matches) return false;
+    seen.add(key);
+    return true;
+  });
+
+  const majorPorts: ShippingPortItem[] = [
+    { name: 'Karachi Port (KPT)', country: 'Pakistan', code: 'PKKHI', role: 'Primary commercial container & bulk gateway of Pakistan', url: 'https://kpt.gov.pk/', lat: 24.841, lon: 66.988 },
+    { name: 'Port Qasim', country: 'Pakistan', code: 'PKBQM', role: 'Deep-water industrial, LNG terminal, and bulk cargo port', url: 'https://www.pqa.gov.pk/', lat: 24.773, lon: 67.334 },
+    { name: 'Gwadar Port', country: 'Pakistan', code: 'PKGWD', role: 'Deep-sea Arabian Sea corridor port', url: 'https://gwadarport.gov.pk/', lat: 25.121, lon: 62.345 },
+    { name: 'Jebel Ali Port (DP World)', country: 'United Arab Emirates', code: 'AEJEA', role: 'Largest transshipment container hub in the Middle East', url: 'https://www.dpworld.com/uae', lat: 25.008, lon: 55.061 },
+    { name: 'Port of Singapore (PSA)', country: 'Singapore', code: 'SGSIN', role: 'World’s busiest container transshipment maritime hub', url: 'https://www.mpa.gov.sg/', lat: 1.264, lon: 103.822 },
+    { name: 'Port of Rotterdam', country: 'Netherlands / EU', code: 'NLRTM', role: 'Europe’s largest deep-water energy and container gateway', url: 'https://www.portofrotterdam.com/', lat: 51.908, lon: 4.462 },
+    { name: 'Port of Shanghai', country: 'China', code: 'CNSHA', role: 'World’s highest-volume container throughput port', url: 'https://www.portshanghai.com.cn/', lat: 31.366, lon: 121.615 },
+    { name: 'Port of Los Angeles', country: 'United States', code: 'USLAX', role: 'Primary US Pacific container trade gateway', url: 'https://www.portoflosangeles.org/', lat: 33.742, lon: -118.27 },
+  ];
 
   return {
     aisConfigured: Boolean(process.env.AISSTREAM_API_KEY?.trim() || process.env.MARINETRAFFIC_API_KEY?.trim()),
     maritimeNews: maritimeNews.slice(0, 8),
-    majorPorts: [
-      { name: 'Karachi Port (KPT)', country: 'Pakistan', code: 'PKKHI', role: 'Primary commercial container & bulk gateway of Pakistan', url: 'https://kpt.gov.pk/' },
-      { name: 'Port Qasim', country: 'Pakistan', code: 'PKBQM', role: 'Deep-water industrial, LNG terminal, and bulk cargo port', url: 'https://www.pqa.gov.pk/' },
-      { name: 'Gwadar Port', country: 'Pakistan', code: 'PKGWD', role: 'Deep-sea Arabian Sea corridor port', url: 'https://gwadarport.gov.pk/' },
-      { name: 'Jebel Ali Port (DP World)', country: 'United Arab Emirates', code: 'AEJEA', role: 'Largest transshipment container hub in the Middle East', url: 'https://www.dpworld.com/uae' },
-      { name: 'Port of Singapore (PSA)', country: 'Singapore', code: 'SGSIN', role: 'World’s busiest container transshipment maritime hub', url: 'https://www.mpa.gov.sg/' },
-      { name: 'Port of Rotterdam', country: 'Netherlands / EU', code: 'NLRTM', role: 'Europe’s largest deep-water energy and container gateway', url: 'https://www.portofrotterdam.com/' },
-      { name: 'Port of Shanghai', country: 'China', code: 'CNSHA', role: 'World’s highest-volume container throughput port', url: 'https://www.portshanghai.com.cn/' },
-      { name: 'Port of Los Angeles', country: 'United States', code: 'USLAX', role: 'Primary US Pacific container trade gateway', url: 'https://www.portoflosangeles.org/' },
-    ],
+    majorPorts,
     carrierPortals: [
       { name: 'Maersk Container Tracking', url: 'https://www.maersk.com/tracking' },
       { name: 'MSC Bill of Lading & Container Track', url: 'https://www.msc.com/en/track-a-shipment' },
@@ -958,6 +999,173 @@ export async function fetchShippingIntelligence() {
     ],
     lastUpdated: new Date().toISOString(),
   };
+}
+
+export async function fetchTravelDestinationInfo(rawQuery: string): Promise<TravelDestinationResponse> {
+  const query = rawQuery.trim().replace(/\s+/g, ' ').slice(0, 80) || 'Dubai';
+  const cacheKey = `travel:dest_v1:${query.toLowerCase()}`;
+  const cached = getCached<TravelDestinationResponse>(cacheKey);
+  if (cached) return cached;
+
+  try {
+    const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=1&language=en&format=json`;
+    const geoRes = await fetch(geoUrl, { signal: AbortSignal.timeout(6500) });
+    if (!geoRes.ok) throw new Error(`Geocoding HTTP ${geoRes.status}`);
+    const geoJson = (await geoRes.json()) as {
+      results?: Array<{
+        name: string;
+        country?: string;
+        country_code?: string;
+        admin1?: string;
+        latitude: number;
+        longitude: number;
+        timezone?: string;
+        population?: number;
+      }>;
+    };
+
+    const place = geoJson.results?.[0];
+    if (!place) {
+      return {
+        query,
+        destination: null,
+        summary: null,
+        guideSourceName: 'Wikivoyage / Open-Meteo Geocoding',
+        guideUrl: `https://en.wikivoyage.org/wiki/${encodeURIComponent(query.replace(/\s+/g, '_'))}`,
+        currency: null,
+        weather: null,
+        iataVisaUrl: 'https://www.iatatravelcentre.com/',
+        lastUpdated: new Date().toISOString(),
+        dataMode: 'unavailable',
+        error: `No verified destination coordinates found for "${query}". Try searching a city or hub such as Dubai, London, Istanbul, or Skardu.`,
+      };
+    }
+
+    const citySlug = place.name.replace(/\s+/g, '_');
+    const [weatherData, countriesData, fxData, wvRes] = await Promise.all([
+      fetchWeatherData({
+        city: place.name,
+        country: place.country || '',
+        lat: place.latitude,
+        lon: place.longitude,
+      }),
+      fetchWorldCountries(),
+      fetchCurrencyRates('USD'),
+      fetch(`https://en.wikivoyage.org/api/rest_v1/page/summary/${encodeURIComponent(citySlug)}`, {
+        headers: { 'User-Agent': 'DailyLifeHelper/1.0' },
+        signal: AbortSignal.timeout(5500),
+      }).catch(() => null),
+    ]);
+
+    let summary: string | null = null;
+    let thumbnailUrl: string | undefined;
+    let guideSourceName = 'Wikivoyage Travel Guide';
+    let guideUrl = `https://en.wikivoyage.org/wiki/${encodeURIComponent(citySlug)}`;
+
+    if (wvRes && wvRes.ok) {
+      const wvJson = (await wvRes.json()) as {
+        extract?: string;
+        thumbnail?: { source?: string };
+        content_urls?: { desktop?: { page?: string } };
+      };
+      if (wvJson.extract) {
+        summary = wvJson.extract;
+        thumbnailUrl = sanitizeHttpUrl(wvJson.thumbnail?.source);
+        guideUrl = sanitizeHttpUrl(wvJson.content_urls?.desktop?.page) || guideUrl;
+      }
+    }
+
+    if (!summary) {
+      const wpRes = await fetch(
+        `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(citySlug)}`,
+        {
+          headers: { 'User-Agent': 'DailyLifeHelper/1.0' },
+          signal: AbortSignal.timeout(5000),
+        },
+      ).catch(() => null);
+      if (wpRes && wpRes.ok) {
+        const wpJson = (await wpRes.json()) as {
+          extract?: string;
+          thumbnail?: { source?: string };
+          content_urls?: { desktop?: { page?: string } };
+        };
+        if (wpJson.extract) {
+          summary = wpJson.extract;
+          thumbnailUrl = sanitizeHttpUrl(wpJson.thumbnail?.source);
+          guideSourceName = 'Wikipedia Destination Overview';
+          guideUrl = sanitizeHttpUrl(wpJson.content_urls?.desktop?.page) || guideUrl;
+        }
+      }
+    }
+
+    const countryCode = (place.country_code || '').toUpperCase();
+    const matchedCountry = countriesData.countries.find((c) => c.cca2 === countryCode);
+    const curMeta = matchedCountry?.currencies[0];
+    const perUsd = curMeta && fxData.rates[curMeta.code] ? Number(fxData.rates[curMeta.code].toFixed(3)) : null;
+    const pkrPerUsd = fxData.rates['PKR'] ?? null;
+    const pkrPerUnit =
+      perUsd && pkrPerUsd ? Number((pkrPerUsd / perUsd).toFixed(2)) : null;
+
+    const payload: TravelDestinationResponse = {
+      query,
+      destination: {
+        name: place.name,
+        region: place.admin1,
+        country: place.country || matchedCountry?.name || 'International',
+        countryCode,
+        lat: Number(place.latitude.toFixed(4)),
+        lon: Number(place.longitude.toFixed(4)),
+        timezone: place.timezone || 'UTC',
+        population: place.population,
+      },
+      summary,
+      guideSourceName,
+      guideUrl,
+      thumbnailUrl,
+      currency: curMeta
+        ? {
+            code: curMeta.code,
+            name: curMeta.name,
+            perUsd,
+            pkrPerUnit,
+          }
+        : null,
+      weather: weatherData.current
+        ? {
+            temperature: weatherData.current.temperature,
+            condition: weatherData.current.condition,
+            humidity: weatherData.current.humidity,
+            windSpeed: weatherData.current.windSpeed,
+            daily: weatherData.daily.slice(0, 4).map((d) => ({
+              date: d.date,
+              tempMin: d.tempMin,
+              tempMax: d.tempMax,
+              condition: d.condition,
+            })),
+          }
+        : null,
+      iataVisaUrl: 'https://www.iatatravelcentre.com/',
+      lastUpdated: new Date().toISOString(),
+      dataMode: 'live',
+    };
+
+    setCached(cacheKey, payload, 20 * 60 * 1000);
+    return payload;
+  } catch {
+    return {
+      query,
+      destination: null,
+      summary: null,
+      guideSourceName: 'Wikivoyage / Open-Meteo Geocoding',
+      guideUrl: 'https://en.wikivoyage.org/',
+      currency: null,
+      weather: null,
+      iataVisaUrl: 'https://www.iatatravelcentre.com/',
+      lastUpdated: new Date().toISOString(),
+      dataMode: 'unavailable',
+      error: 'Travel destination providers are temporarily unreachable.',
+    };
+  }
 }
 
 export async function fetchPersonalizedIntelligenceFeed(

@@ -4,11 +4,14 @@ import {
   CloudSun,
   ExternalLink,
   Globe,
+  MapPin,
   Newspaper,
   Search,
   Star,
   X,
 } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { OpenStreetMapEmbed } from '../components/OpenStreetMapEmbed';
 import { SeoHead } from '../components/SeoHead';
 import { useCity } from '../context/CityContext';
 import { usePersonalStore } from '../context/PersonalStoreContext';
@@ -42,6 +45,7 @@ export function WorldExplorerPage() {
   const [countryNews, setCountryNews] = useState<NewsItem[]>([]);
   const [countryEvents, setCountryEvents] = useState<GlobalEventItem[]>([]);
   const [usdRates, setUsdRates] = useState<Record<string, number>>({});
+  const [showOsmMap, setShowOsmMap] = useState(false);
 
   useEffect(() => {
     recordView({ title: 'Interactive World Explorer', path: '/world-explorer', category: 'World' });
@@ -146,14 +150,14 @@ export function WorldExplorerPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
           <div>
-            <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">
+            <div className="text-xs font-semibold text-[#3B82F6] mb-1">
               Interactive World Explorer
             </div>
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
-              <Globe className="w-8 h-8 text-emerald-500 shrink-0" aria-hidden="true" />
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#22C55E] flex items-center gap-2.5">
+              <Globe className="w-8 h-8 text-[#22C55E] shrink-0" aria-hidden="true" />
               <span>Global Country Profiles &amp; Comparison Directory</span>
             </h1>
-            <p className="text-sm text-slate-600 dark:text-zinc-400 mt-1.5">
+            <p className="text-sm text-[#FFFFFF] mt-1.5">
               ISO-3166 registry with live exchange rates, Open-Meteo capital forecasts, Wikipedia facts, holidays, and filtered news.
             </p>
           </div>
@@ -163,8 +167,8 @@ export function WorldExplorerPage() {
             onClick={() => setCompareMode((v) => !v)}
             className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
               compareMode
-                ? 'bg-emerald-400 text-zinc-950 border-emerald-400'
-                : 'bg-white dark:bg-zinc-900 text-slate-900 dark:text-white border-slate-300 dark:border-zinc-700 hover:border-emerald-500'
+                ? 'bg-[#15803D] text-[#FFFFFF] border-[#22C55E]'
+                : 'bg-zinc-900 text-[#FFFFFF] border-zinc-700 hover:border-[#22C55E]'
             }`}
           >
             <ArrowLeftRight className="w-4 h-4" aria-hidden="true" />
@@ -173,9 +177,9 @@ export function WorldExplorerPage() {
         </div>
 
         {/* Interactive Regional World Map + Quick Region Filter */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-5">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center rounded-2xl bg-zinc-900 border border-zinc-800 p-5">
           <div className="lg:col-span-5 space-y-3">
-            <h2 className="text-base font-semibold text-slate-900 dark:text-white">
+            <h2 className="text-base font-bold text-[#3B82F6]">
               Select a World Region or Search Countries
             </h2>
             <div className="flex flex-wrap gap-1.5">
@@ -186,8 +190,8 @@ export function WorldExplorerPage() {
                   onClick={() => setRegionFilter(r)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 ${
                     regionFilter === r
-                      ? 'bg-emerald-400 text-zinc-950 border-emerald-400 font-semibold'
-                      : 'bg-slate-50 dark:bg-zinc-950 text-slate-700 dark:text-zinc-300 border-slate-200 dark:border-zinc-800 hover:border-emerald-500'
+                      ? 'bg-[#15803D] text-[#FFFFFF] border-[#22C55E] font-semibold'
+                      : 'bg-zinc-950 text-[#FFFFFF] border-zinc-800 hover:border-[#22C55E]'
                   }`}
                 >
                   {r}
@@ -195,32 +199,32 @@ export function WorldExplorerPage() {
               ))}
             </div>
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 dark:text-zinc-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-[#FFFFFF] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search country, capital, currency (e.g. Pakistan, PKR, Tokyo)..."
-                className="w-full pl-9 pr-8 py-2.5 text-sm text-slate-900 dark:text-white rounded-lg border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 placeholder:text-slate-400 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full pl-9 pr-8 py-2.5 text-sm text-[#FFFFFF] rounded-lg border border-zinc-700 bg-zinc-950 placeholder:text-[#FFFFFF]/65 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
               />
               {query && (
                 <button
                   type="button"
                   onClick={() => setQuery('')}
                   aria-label="Clear country search"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#FFFFFF] hover:text-[#EF4444]"
                 >
                   <X className="w-4 h-4" />
                 </button>
               )}
             </div>
-            <div className="text-xs text-slate-500 dark:text-zinc-400 tabular-nums">
+            <div className="text-xs text-[#FFFFFF] tabular-nums">
               Showing {filteredCountries.length} sovereign countries &amp; territories
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <svg viewBox="0 0 600 260" className="w-full h-auto rounded-xl bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 p-2">
+            <svg viewBox="0 0 600 260" className="w-full h-auto rounded-xl bg-zinc-950 border border-zinc-800 p-2">
               {REGION_MAP_BLOBS.map((reg) => {
                 const active = regionFilter === reg.id;
                 return (
@@ -233,8 +237,8 @@ export function WorldExplorerPage() {
                       d={reg.d}
                       className={
                         active
-                          ? 'fill-emerald-400/35 stroke-emerald-400'
-                          : 'fill-zinc-300/60 dark:fill-zinc-800 stroke-zinc-400 dark:stroke-zinc-700 hover:fill-emerald-500/20'
+                          ? 'fill-[#15803D]/45 stroke-[#22C55E]'
+                          : 'fill-zinc-800 stroke-zinc-700 hover:fill-[#3B82F6]/25'
                       }
                       strokeWidth="1.5"
                     />
@@ -242,7 +246,7 @@ export function WorldExplorerPage() {
                       x={reg.cx}
                       y={reg.cy}
                       textAnchor="middle"
-                      className="fill-slate-900 dark:fill-white text-[11px] font-semibold pointer-events-none"
+                      className="fill-[#FFFFFF] text-[11px] font-semibold pointer-events-none"
                     >
                       {reg.label}
                     </text>
@@ -254,7 +258,7 @@ export function WorldExplorerPage() {
                   cx={((selectedCountry.latlng[1] + 180) / 360) * 580 + 10}
                   cy={((90 - selectedCountry.latlng[0]) / 180) * 240 + 10}
                   r="5"
-                  className="fill-emerald-400 stroke-black"
+                  className="fill-[#22C55E] stroke-black"
                   strokeWidth="1.5"
                 />
               )}
@@ -264,22 +268,22 @@ export function WorldExplorerPage() {
 
         {/* Comparison Table if Active */}
         {compareMode && comparedCountries.length > 0 && (
-          <section className="rounded-2xl bg-white dark:bg-zinc-900 border border-emerald-500/40 p-6 space-y-4">
+          <section className="rounded-2xl bg-zinc-900 border border-[#22C55E]/40 p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white">
+              <h2 className="font-serif text-xl font-bold text-[#3B82F6]">
                 Side-by-Side Country Comparison
               </h2>
-              <span className="text-xs text-slate-500 dark:text-zinc-400">
+              <span className="text-xs text-[#FFFFFF]">
                 Click &ldquo;Compare&rdquo; on any country card below to swap up to 3 countries
               </span>
             </div>
             <div className="overflow-x-auto">
               <table className="w-full text-sm text-left">
                 <thead>
-                  <tr className="border-b border-slate-200 dark:border-zinc-800 text-xs text-slate-500 dark:text-zinc-400">
-                    <th className="py-2 pr-4">Metric</th>
+                  <tr className="border-b border-zinc-800 text-xs text-[#3B82F6]">
+                    <th className="py-2 pr-4 font-semibold">Metric</th>
                     {comparedCountries.map((c) => (
-                      <th key={c.cca2} className="py-2 px-3 text-slate-900 dark:text-white font-semibold">
+                      <th key={c.cca2} className="py-2 px-3 text-[#3B82F6] font-semibold">
                         <div className="flex items-center gap-2">
                           <img src={c.flagUrl} alt={`${c.name} flag`} className="w-5 h-3.5 object-cover rounded-xs" referrerPolicy="no-referrer" />
                           <span>{c.name}</span>
@@ -288,17 +292,17 @@ export function WorldExplorerPage() {
                     ))}
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 dark:divide-zinc-800 text-xs">
+                <tbody className="divide-y divide-zinc-800 text-xs text-[#FFFFFF]">
                   <tr>
-                    <td className="py-2.5 pr-4 text-slate-500 dark:text-zinc-400">Capital</td>
+                    <td className="py-2.5 pr-4 text-[#FFFFFF]">Capital</td>
                     {comparedCountries.map((c) => <td key={c.cca2} className="py-2.5 px-3 font-medium">{c.capital}</td>)}
                   </tr>
                   <tr>
-                    <td className="py-2.5 pr-4 text-slate-500 dark:text-zinc-400">Region / Subregion</td>
+                    <td className="py-2.5 pr-4 text-[#FFFFFF]">Region / Subregion</td>
                     {comparedCountries.map((c) => <td key={c.cca2} className="py-2.5 px-3">{c.subregion}</td>)}
                   </tr>
                   <tr>
-                    <td className="py-2.5 pr-4 text-slate-500 dark:text-zinc-400">Population</td>
+                    <td className="py-2.5 pr-4 text-[#FFFFFF]">Population</td>
                     {comparedCountries.map((c) => (
                       <td key={c.cca2} className="py-2.5 px-3 font-mono tabular-nums">
                         {c.population ? formatInteger(c.population) : 'Unavailable'}
@@ -306,7 +310,7 @@ export function WorldExplorerPage() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2.5 pr-4 text-slate-500 dark:text-zinc-400">Area (km²)</td>
+                    <td className="py-2.5 pr-4 text-[#FFFFFF]">Area (km²)</td>
                     {comparedCountries.map((c) => (
                       <td key={c.cca2} className="py-2.5 px-3 font-mono tabular-nums">
                         {c.areaKm2 > 0 ? formatInteger(c.areaKm2) : 'N/A'}
@@ -314,19 +318,19 @@ export function WorldExplorerPage() {
                     ))}
                   </tr>
                   <tr>
-                    <td className="py-2.5 pr-4 text-slate-500 dark:text-zinc-400">Currency &amp; 1 USD Rate</td>
+                    <td className="py-2.5 pr-4 text-[#FFFFFF]">Currency &amp; 1 USD Rate</td>
                     {comparedCountries.map((c) => {
                       const cur = c.currencies[0];
                       const rate = cur && usdRates[cur.code] ? `${formatNumber(usdRates[cur.code], 2)} ${cur.code}` : '';
                       return (
-                        <td key={c.cca2} className="py-2.5 px-3 font-mono tabular-nums">
+                        <td key={c.cca2} className="py-2.5 px-3 font-mono tabular-nums text-[#22C55E]">
                           {cur ? `${cur.code} (${cur.name})${rate ? ` · ${rate}` : ''}` : 'N/A'}
                         </td>
                       );
                     })}
                   </tr>
                   <tr>
-                    <td className="py-2.5 pr-4 text-slate-500 dark:text-zinc-400">Languages</td>
+                    <td className="py-2.5 pr-4 text-[#FFFFFF]">Languages</td>
                     {comparedCountries.map((c) => <td key={c.cca2} className="py-2.5 px-3">{c.languages.join(', ') || 'N/A'}</td>)}
                   </tr>
                 </tbody>
@@ -337,11 +341,11 @@ export function WorldExplorerPage() {
 
         {/* Main Split: Directory List + Country Detail Workspace */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-4 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 max-h-[680px] overflow-y-auto divide-y divide-slate-200 dark:divide-zinc-800">
+          <div className="lg:col-span-4 rounded-2xl bg-zinc-900 border border-zinc-800 max-h-[680px] overflow-y-auto divide-y divide-zinc-800">
             {loading ? (
-              <div className="p-6 text-sm text-slate-500 dark:text-zinc-400">Loading country directory...</div>
+              <div className="p-6 text-sm text-[#FFFFFF]">Loading country directory...</div>
             ) : filteredCountries.length === 0 ? (
-              <div className="p-6 text-sm text-slate-500 dark:text-zinc-400">No countries match your search filter.</div>
+              <div className="p-6 text-sm text-[#FFFFFF]">No countries match your search filter.</div>
             ) : (
               filteredCountries.map((c) => {
                 const isSelected = c.cca2 === selectedCountry?.cca2;
@@ -351,7 +355,7 @@ export function WorldExplorerPage() {
                   <div
                     key={c.cca2}
                     className={`p-3.5 flex items-center justify-between gap-2 transition-colors ${
-                      isSelected ? 'bg-emerald-500/10' : 'hover:bg-slate-50 dark:hover:bg-zinc-800/50'
+                      isSelected ? 'bg-[#15803D]/20' : 'hover:bg-zinc-800/60'
                     }`}
                   >
                     <button
@@ -362,12 +366,14 @@ export function WorldExplorerPage() {
                       <img
                         src={c.flagUrl}
                         alt={`${c.name} flag`}
-                        className="w-8 h-5 object-cover rounded border border-slate-300 dark:border-zinc-700 shrink-0"
+                        className="w-8 h-5 object-cover rounded border border-zinc-700 shrink-0"
                         referrerPolicy="no-referrer"
                       />
                       <div className="min-w-0">
-                        <div className="text-sm font-semibold text-slate-900 dark:text-white truncate">{c.name}</div>
-                        <div className="text-[11px] text-slate-500 dark:text-zinc-400 truncate">
+                        <div className={`text-sm font-semibold truncate ${isSelected ? 'text-[#22C55E]' : 'text-[#3B82F6]'}`}>
+                          {c.name}
+                        </div>
+                        <div className="text-[11px] text-[#FFFFFF] truncate">
                           {c.capital} · {c.currencies[0]?.code || c.region}
                         </div>
                       </div>
@@ -379,8 +385,8 @@ export function WorldExplorerPage() {
                         title="Toggle in side-by-side comparison"
                         className={`px-2 py-1 text-[10px] font-semibold rounded border ${
                           isComp
-                            ? 'bg-emerald-400 text-zinc-950 border-emerald-400'
-                            : 'border-slate-300 dark:border-zinc-700 text-slate-600 dark:text-zinc-400 hover:border-emerald-500'
+                            ? 'bg-[#15803D] text-[#FFFFFF] border-[#22C55E]'
+                            : 'border-zinc-700 text-[#FFFFFF] hover:border-[#22C55E]'
                         }`}
                       >
                         {isComp ? 'Added' : 'Compare'}
@@ -389,9 +395,9 @@ export function WorldExplorerPage() {
                         type="button"
                         onClick={() => toggleFavouriteCountry(c.cca2)}
                         aria-label={`Favourite ${c.name}`}
-                        className={`p-1.5 rounded ${isFav ? 'text-amber-400' : 'text-slate-400 dark:text-zinc-600 hover:text-amber-400'}`}
+                        className={`p-1.5 rounded ${isFav ? 'text-[#22C55E]' : 'text-[#FFFFFF]/65 hover:text-[#22C55E]'}`}
                       >
-                        <Star className={`w-3.5 h-3.5 ${isFav ? 'fill-amber-400' : ''}`} />
+                        <Star className={`w-3.5 h-3.5 ${isFav ? 'fill-[#22C55E]' : ''}`} />
                       </button>
                     </div>
                   </div>
@@ -402,60 +408,88 @@ export function WorldExplorerPage() {
 
           <div className="lg:col-span-8 space-y-6">
             {selectedCountry && (
-              <div className="rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-6 space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-zinc-800">
+              <div className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-zinc-800">
                   <div className="flex items-center gap-4">
                     <img
                       src={selectedCountry.flagUrl}
                       alt={`${selectedCountry.name} national flag`}
-                      className="w-16 h-11 object-cover rounded-lg border border-slate-300 dark:border-zinc-700"
+                      className="w-16 h-11 object-cover rounded-lg border border-zinc-700"
                       referrerPolicy="no-referrer"
                     />
                     <div>
-                      <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                      <div className="text-xs font-semibold text-[#3B82F6]">
                         {selectedCountry.subregion} · {selectedCountry.cca2}/{selectedCountry.cca3}
                       </div>
-                      <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                      <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#22C55E]">
                         {selectedCountry.name}
                       </h2>
-                      <div className="text-xs text-slate-500 dark:text-zinc-400">{selectedCountry.officialName}</div>
+                      <div className="text-xs text-[#FFFFFF]">{selectedCountry.officialName}</div>
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setCity({
-                        name: selectedCountry.capital !== 'N/A' ? selectedCountry.capital : selectedCountry.name,
-                        country: selectedCountry.name,
-                        lat: selectedCountry.latlng[0],
-                        lon: selectedCountry.latlng[1],
-                        timezone: 'auto',
-                      })
-                    }
-                    className="px-4 py-2 text-xs font-semibold text-zinc-950 bg-emerald-400 hover:bg-emerald-300 rounded-lg transition-colors whitespace-nowrap shrink-0"
-                  >
-                    Set Active Platform Location
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => setShowOsmMap((v) => !v)}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-[#3B82F6] bg-zinc-950 border border-zinc-700 hover:border-[#22C55E] rounded-lg transition-colors"
+                    >
+                      <MapPin className="w-3.5 h-3.5 text-[#22C55E]" aria-hidden="true" />
+                      <span>{showOsmMap ? 'Hide Map' : 'Interactive Map'}</span>
+                    </button>
+                    <Link
+                      to={`/travel?dest=${encodeURIComponent(
+                        selectedCountry.capital !== 'N/A' ? selectedCountry.capital : selectedCountry.name,
+                      )}`}
+                      className="px-3 py-2 text-xs font-semibold text-[#FFFFFF] bg-zinc-950 border border-zinc-700 hover:border-[#22C55E] rounded-lg transition-colors"
+                    >
+                      Travel Briefing
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setCity({
+                          name: selectedCountry.capital !== 'N/A' ? selectedCountry.capital : selectedCountry.name,
+                          country: selectedCountry.name,
+                          lat: selectedCountry.latlng[0],
+                          lon: selectedCountry.latlng[1],
+                          timezone: 'auto',
+                        })
+                      }
+                      className="px-4 py-2 text-xs font-semibold text-[#FFFFFF] bg-[#15803D] hover:bg-[#166534] rounded-lg transition-colors whitespace-nowrap shrink-0"
+                    >
+                      Set Active Platform Location
+                    </button>
+                  </div>
                 </div>
+
+                {showOsmMap && (
+                  <OpenStreetMapEmbed
+                    lat={selectedCountry.latlng[0]}
+                    lon={selectedCountry.latlng[1]}
+                    label={`${selectedCountry.name} (${selectedCountry.capital})`}
+                    zoom={5}
+                    heightClass="h-64 sm:h-72"
+                  />
+                )}
 
                 {/* Fact Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
-                    <div className="text-slate-500 dark:text-zinc-400">Capital City</div>
-                    <div className="text-sm font-semibold text-slate-900 dark:text-white mt-1">{selectedCountry.capital}</div>
+                  <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800">
+                    <div className="text-[#FFFFFF]">Capital City</div>
+                    <div className="text-sm font-semibold text-[#FFFFFF] mt-1">{selectedCountry.capital}</div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
-                    <div className="text-slate-500 dark:text-zinc-400">
+                  <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800">
+                    <div className="text-[#FFFFFF]">
                       Population {selectedCountry.populationYear ? `(${selectedCountry.populationYear})` : ''}
                     </div>
-                    <div className="text-sm font-mono font-semibold text-slate-900 dark:text-white mt-1 tabular-nums">
+                    <div className="text-sm font-mono font-semibold text-[#FFFFFF] mt-1 tabular-nums">
                       {selectedCountry.population ? formatInteger(selectedCountry.population) : 'Unavailable'}
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
-                    <div className="text-slate-500 dark:text-zinc-400">Currency &amp; Rate</div>
-                    <div className="text-sm font-mono font-semibold text-emerald-600 dark:text-emerald-400 mt-1 tabular-nums">
+                  <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800">
+                    <div className="text-[#FFFFFF]">Currency &amp; Rate</div>
+                    <div className="text-sm font-mono font-semibold text-[#22C55E] mt-1 tabular-nums">
                       {selectedCountry.currencies[0]
                         ? `${selectedCountry.currencies[0].code}${
                             usdRates[selectedCountry.currencies[0].code]
@@ -465,24 +499,24 @@ export function WorldExplorerPage() {
                         : 'N/A'}
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
-                    <div className="text-slate-500 dark:text-zinc-400">Languages</div>
-                    <div className="text-sm font-medium text-slate-900 dark:text-white mt-1 truncate">
+                  <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800">
+                    <div className="text-[#FFFFFF]">Languages</div>
+                    <div className="text-sm font-medium text-[#FFFFFF] mt-1 truncate">
                       {selectedCountry.languages.join(', ') || 'N/A'}
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
-                    <div className="text-slate-500 dark:text-zinc-400">Solar Timezone Est.</div>
-                    <div className="text-sm font-mono font-medium text-slate-900 dark:text-white mt-1">
+                  <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800">
+                    <div className="text-[#FFFFFF]">Solar Timezone Est.</div>
+                    <div className="text-sm font-mono font-medium text-[#FFFFFF] mt-1">
                       {selectedCountry.timezones[0]}
                     </div>
                   </div>
-                  <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800">
-                    <div className="text-slate-500 dark:text-zinc-400 flex items-center gap-1">
-                      <CloudSun className="w-3.5 h-3.5 text-emerald-500" aria-hidden="true" />
+                  <div className="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800">
+                    <div className="text-[#FFFFFF] flex items-center gap-1">
+                      <CloudSun className="w-3.5 h-3.5 text-[#3B82F6]" aria-hidden="true" />
                       <span>Capital Weather</span>
                     </div>
-                    <div className="text-sm font-mono font-semibold text-slate-900 dark:text-white mt-1 tabular-nums">
+                    <div className="text-sm font-mono font-semibold text-[#FFFFFF] mt-1 tabular-nums">
                       {capitalWeather?.current
                         ? `${Math.round(capitalWeather.current.temperature)}°C · ${capitalWeather.current.condition}`
                         : 'Loading...'}
@@ -493,28 +527,28 @@ export function WorldExplorerPage() {
                 {/* Encyclopedia & Industries */}
                 {(selectedCountry.overview || wikiSummary) && (
                   <div className="space-y-2">
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">Country Overview</h3>
-                    <p className="text-sm text-slate-700 dark:text-zinc-300 leading-relaxed">
+                    <h3 className="text-sm font-bold text-[#3B82F6]">Country Overview</h3>
+                    <p className="text-sm text-[#FFFFFF] leading-relaxed">
                       {selectedCountry.overview || wikiSummary}
                     </p>
                     {selectedCountry.overview && wikiSummary && (
-                      <p className="text-xs text-slate-500 dark:text-zinc-400 leading-relaxed">{wikiSummary}</p>
+                      <p className="text-xs text-[#FFFFFF] leading-relaxed">{wikiSummary}</p>
                     )}
                   </div>
                 )}
 
                 {selectedCountry.industries && (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
-                    <div className="p-4 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-2">
-                      <div className="font-semibold text-emerald-600 dark:text-emerald-400">Key Industries</div>
-                      <ul className="space-y-1 text-slate-700 dark:text-zinc-300 list-disc list-inside">
+                    <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
+                      <div className="font-bold text-[#3B82F6]">Key Industries</div>
+                      <ul className="space-y-1 text-[#FFFFFF] list-disc list-inside">
                         {selectedCountry.industries.map((ind) => <li key={ind}>{ind}</li>)}
                       </ul>
                     </div>
-                    <div className="p-4 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-2">
-                      <div className="font-semibold text-emerald-600 dark:text-emerald-400">Tourism &amp; Education</div>
-                      <p className="text-slate-700 dark:text-zinc-300">{selectedCountry.educationHighlight}</p>
-                      <div className="text-slate-500 dark:text-zinc-400">
+                    <div className="p-4 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
+                      <div className="font-bold text-[#3B82F6]">Tourism &amp; Education</div>
+                      <p className="text-[#FFFFFF]">{selectedCountry.educationHighlight}</p>
+                      <div className="text-[#FFFFFF]">
                         Highlights: {selectedCountry.tourismHighlights?.join(' · ')}
                       </div>
                     </div>
@@ -522,10 +556,10 @@ export function WorldExplorerPage() {
                 )}
 
                 {/* Holidays & Country News */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-slate-200 dark:border-zinc-800">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2 border-t border-zinc-800">
                   <div className="space-y-2">
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
-                      <Newspaper className="w-4 h-4 text-emerald-500" aria-hidden="true" />
+                    <h3 className="text-sm font-bold text-[#3B82F6] flex items-center gap-1.5">
+                      <Newspaper className="w-4 h-4 text-[#3B82F6]" aria-hidden="true" />
                       <span>Related Verified Headlines</span>
                     </h3>
                     {countryNews.length > 0 ? (
@@ -536,33 +570,33 @@ export function WorldExplorerPage() {
                               href={n.url}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="flex items-start justify-between gap-2 p-2.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500 text-slate-800 dark:text-zinc-200"
+                              className="flex items-start justify-between gap-2 p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 hover:border-[#22C55E] text-[#FFFFFF]"
                             >
                               <span className="line-clamp-2">{n.title}</span>
-                              <ExternalLink className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
+                              <ExternalLink className="w-3.5 h-3.5 text-[#22C55E] shrink-0 mt-0.5" />
                             </a>
                           </li>
                         ))}
                       </ul>
                     ) : (
-                      <p className="text-xs text-slate-500 dark:text-zinc-400">
+                      <p className="text-xs text-[#FFFFFF]">
                         No recent country-specific RSS items matched; browse Global News for full coverage.
                       </p>
                     )}
                   </div>
 
                   <div className="space-y-2">
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-bold text-[#3B82F6]">
                       Holidays &amp; Global Observances
                     </h3>
                     <ul className="space-y-2 text-xs">
                       {countryEvents.slice(0, 4).map((ev) => (
                         <li
                           key={ev.id}
-                          className="p-2.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 flex items-center justify-between gap-2"
+                          className="p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-between gap-2"
                         >
-                          <span className="font-medium text-slate-900 dark:text-white truncate">{ev.title}</span>
-                          <span className="font-mono text-emerald-600 dark:text-emerald-400 shrink-0 tabular-nums">{ev.date}</span>
+                          <span className="font-medium text-[#FFFFFF] truncate">{ev.title}</span>
+                          <span className="font-mono text-[#3B82F6] shrink-0 tabular-nums">{ev.date}</span>
                         </li>
                       ))}
                     </ul>

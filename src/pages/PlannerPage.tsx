@@ -164,20 +164,20 @@ export function PlannerPage() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <div className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mb-1">
+            <div className="text-xs font-semibold text-[#3B82F6] mb-1">
               Personal Productivity Suite · Instant Guest Persistence
             </div>
-            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+            <h1 className="font-serif text-3xl sm:text-4xl font-bold text-[#22C55E]">
               Personal Daily Planner &amp; Organizer
             </h1>
-            <p className="text-xs text-slate-500 dark:text-zinc-400 mt-1.5">
+            <p className="text-xs text-[#FFFFFF] mt-1.5">
               Saved privately in your browser&apos;s local storage—no account wall required. Export JSON backup anytime.
             </p>
           </div>
           <button
             type="button"
             onClick={handleExportBackup}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-emerald-400 text-zinc-950 hover:bg-emerald-300 whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-lg bg-[#15803D] text-[#FFFFFF] hover:bg-[#166534] whitespace-nowrap shrink-0"
           >
             <Download className="w-4 h-4" />
             <span>Export JSON Backup</span>
@@ -187,8 +187,8 @@ export function PlannerPage() {
         {/* Tasks & Monthly Calendar Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* To-Do Manager */}
-          <section className="lg:col-span-7 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-6 space-y-4">
-            <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white">
+          <section className="lg:col-span-7 rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
+            <h2 className="font-serif text-xl font-bold text-[#3B82F6]">
               Daily Tasks &amp; Reminders ({tasks.filter((t) => !t.completed).length} pending)
             </h2>
 
@@ -198,12 +198,12 @@ export function PlannerPage() {
                 value={taskTitle}
                 onChange={(e) => setTaskTitle(e.target.value)}
                 placeholder="Add a daily task or reminder..."
-                className="sm:col-span-5 px-3 py-2 text-sm text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700"
+                className="sm:col-span-5 px-3 py-2 text-sm text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700 placeholder:text-[#FFFFFF]/65 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
               />
               <select
                 value={taskPriority}
                 onChange={(e) => setTaskPriority(e.target.value as 'High' | 'Medium' | 'Low')}
-                className="sm:col-span-2 px-2.5 py-2 text-xs text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700"
+                className="sm:col-span-2 px-2.5 py-2 text-xs text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
               >
                 <option value="High">High</option>
                 <option value="Medium">Medium</option>
@@ -213,35 +213,35 @@ export function PlannerPage() {
                 type="date"
                 value={taskDue}
                 onChange={(e) => setTaskDue(e.target.value)}
-                className="sm:col-span-3 px-2.5 py-2 text-xs font-mono text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700"
+                className="sm:col-span-3 px-2.5 py-2 text-xs font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
               />
               <button
                 type="submit"
-                className="sm:col-span-2 inline-flex items-center justify-center gap-1 px-3 py-2 text-xs font-semibold rounded-lg bg-emerald-400 text-zinc-950 hover:bg-emerald-300"
+                className="sm:col-span-2 inline-flex items-center justify-center gap-1 px-3 py-2 text-xs font-semibold rounded-lg bg-[#15803D] text-[#FFFFFF] hover:bg-[#166534]"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add</span>
               </button>
-              <div className="sm:col-span-12 flex flex-wrap items-center gap-3 text-xs text-slate-500 dark:text-zinc-400">
+              <div className="sm:col-span-12 flex flex-wrap items-center gap-3 text-xs text-[#FFFFFF]">
                 <input
                   type="text"
                   value={taskCategory}
                   onChange={(e) => setTaskCategory(e.target.value)}
                   placeholder="Category"
-                  className="w-28 px-2.5 py-1 rounded border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 text-slate-900 dark:text-white"
+                  className="w-28 px-2.5 py-1 rounded border border-zinc-700 bg-zinc-950 text-[#FFFFFF] placeholder:text-[#FFFFFF]/65 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
                 />
                 <input
                   type="time"
                   value={taskTime}
                   onChange={(e) => setTaskTime(e.target.value)}
-                  className="px-2.5 py-1 rounded border border-slate-300 dark:border-zinc-700 bg-slate-50 dark:bg-zinc-950 font-mono text-slate-900 dark:text-white"
+                  className="px-2.5 py-1 rounded border border-zinc-700 bg-zinc-950 font-mono text-[#FFFFFF] focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
                 />
                 <label className="inline-flex items-center gap-1.5 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={taskReminder}
                     onChange={(e) => setTaskReminder(e.target.checked)}
-                    className="accent-emerald-500"
+                    className="accent-[#22C55E]"
                   />
                   <span>Schedule Reminder</span>
                 </label>
@@ -249,7 +249,7 @@ export function PlannerPage() {
             </form>
 
             {tasks.length === 0 ? (
-              <p className="text-xs text-slate-500 dark:text-zinc-400">
+              <p className="text-xs text-[#FFFFFF]">
                 No tasks scheduled yet. Add your top priorities above.
               </p>
             ) : (
@@ -257,7 +257,7 @@ export function PlannerPage() {
                 {tasks.map((task) => (
                   <li
                     key={task.id}
-                    className="p-3 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 flex items-center justify-between gap-3"
+                    className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 flex items-center justify-between gap-3"
                   >
                     <button
                       type="button"
@@ -265,22 +265,25 @@ export function PlannerPage() {
                       className="flex items-start gap-2.5 text-left min-w-0 flex-1"
                     >
                       {task.completed ? (
-                        <CheckSquare className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                        <CheckSquare className="w-4 h-4 text-[#22C55E] shrink-0 mt-0.5" />
                       ) : (
-                        <Square className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
+                        <Square className="w-4 h-4 text-[#FFFFFF] shrink-0 mt-0.5" />
                       )}
                       <div className="min-w-0">
                         <div
                           className={`text-sm font-medium ${
                             task.completed
-                              ? 'line-through text-slate-400 dark:text-zinc-500'
-                              : 'text-slate-900 dark:text-white'
+                              ? 'line-through text-[#FFFFFF]/60'
+                              : 'text-[#FFFFFF]'
                           }`}
                         >
                           {task.title}
                         </div>
-                        <div className="text-[11px] text-slate-500 dark:text-zinc-400 font-mono tabular-nums">
-                          {task.priority} · {task.category} · {task.dueDate} {task.dueTime || ''}
+                        <div className="text-[11px] font-mono tabular-nums text-[#FFFFFF]">
+                          <span className={task.priority === 'High' ? 'text-[#EF4444] font-semibold' : 'text-[#3B82F6] font-semibold'}>
+                            {task.priority}
+                          </span>{' '}
+                          · {task.category} · {task.dueDate} {task.dueTime || ''}
                         </div>
                       </div>
                     </button>
@@ -288,7 +291,7 @@ export function PlannerPage() {
                       type="button"
                       onClick={() => deleteTask(task.id)}
                       aria-label={`Delete task ${task.title}`}
-                      className="p-1 text-slate-400 hover:text-rose-500"
+                      className="p-1 text-[#FFFFFF] hover:text-[#EF4444]"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -299,9 +302,9 @@ export function PlannerPage() {
           </section>
 
           {/* Interactive Monthly Calendar & Day Schedule */}
-          <section className="lg:col-span-5 rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-6 space-y-4">
-            <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Calendar className="w-5 h-5 text-emerald-500" aria-hidden="true" />
+          <section className="lg:col-span-5 rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
+            <h2 className="font-serif text-xl font-bold text-[#3B82F6] flex items-center gap-2">
+              <Calendar className="w-5 h-5 text-[#22C55E]" aria-hidden="true" />
               <span>Monthly Calendar &amp; Schedule</span>
             </h2>
             <div className="grid grid-cols-7 gap-1.5 text-center text-xs font-mono">
@@ -318,25 +321,25 @@ export function PlannerPage() {
                     }}
                     className={`py-2 rounded-lg border transition-colors ${
                       active
-                        ? 'bg-emerald-400 text-zinc-950 border-emerald-400 font-bold'
-                        : 'bg-slate-50 dark:bg-zinc-950 border-slate-200 dark:border-zinc-800 text-slate-800 dark:text-zinc-200 hover:border-emerald-500'
+                        ? 'bg-[#15803D] text-[#FFFFFF] border-[#22C55E] font-bold'
+                        : 'bg-zinc-950 border-zinc-800 text-[#FFFFFF] hover:border-[#22C55E]'
                     }`}
                   >
                     <div>{day.slice(-2)}</div>
-                    {count > 0 && <div className="text-[9px] text-emerald-600 dark:text-emerald-400 font-bold">{count}t</div>}
+                    {count > 0 && <div className="text-[9px] text-[#22C55E] font-bold">{count}t</div>}
                   </button>
                 );
               })}
             </div>
-            <div className="pt-3 border-t border-slate-200 dark:border-zinc-800 text-xs space-y-2">
-              <div className="font-semibold text-slate-900 dark:text-white">
+            <div className="pt-3 border-t border-zinc-800 text-xs space-y-2">
+              <div className="font-semibold text-[#3B82F6]">
                 Schedule for {selectedDay} ({dayTasks.length} item{dayTasks.length === 1 ? '' : 's'})
               </div>
               {dayTasks.length === 0 ? (
-                <p className="text-slate-500 dark:text-zinc-400">No tasks pinned on this date.</p>
+                <p className="text-[#FFFFFF]">No tasks pinned on this date.</p>
               ) : (
                 dayTasks.map((t) => (
-                  <div key={t.id} className="text-slate-700 dark:text-zinc-300 font-mono">
+                  <div key={t.id} className="text-[#FFFFFF] font-mono">
                     {t.dueTime || '--:--'} · {t.title}
                   </div>
                 ))
@@ -348,9 +351,9 @@ export function PlannerPage() {
         {/* Goals, Expenses, Notes Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
           {/* Goals Tracker */}
-          <section className="rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-6 space-y-4">
-            <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Target className="w-5 h-5 text-emerald-500" aria-hidden="true" />
+          <section className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
+            <h2 className="font-serif text-xl font-bold text-[#22C55E] flex items-center gap-2">
+              <Target className="w-5 h-5 text-[#22C55E]" aria-hidden="true" />
               <span>Personal Goals</span>
             </h2>
             <form onSubmit={handleAddGoal} className="space-y-2">
@@ -359,7 +362,7 @@ export function PlannerPage() {
                 value={goalTitle}
                 onChange={(e) => setGoalTitle(e.target.value)}
                 placeholder="Goal title (e.g. Emergency Fund)"
-                className="w-full px-3 py-2 text-xs text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700"
+                className="w-full px-3 py-2 text-xs text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700 placeholder:text-[#FFFFFF]/65 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
               />
               <div className="flex gap-2">
                 <input
@@ -367,30 +370,30 @@ export function PlannerPage() {
                   value={goalTarget}
                   onChange={(e) => setGoalTarget(e.target.value)}
                   placeholder="Target metric"
-                  className="flex-1 px-3 py-2 text-xs text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700"
+                  className="flex-1 px-3 py-2 text-xs text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700 placeholder:text-[#FFFFFF]/65 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
                 />
                 <input
                   type="date"
                   value={goalDeadline}
                   onChange={(e) => setGoalDeadline(e.target.value)}
-                  className="px-2 py-2 text-xs font-mono text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700"
+                  className="px-2 py-2 text-xs font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
                 />
-                <button type="submit" className="px-3 py-2 text-xs font-semibold rounded-lg bg-emerald-400 text-zinc-950">
+                <button type="submit" className="px-3 py-2 text-xs font-semibold rounded-lg bg-[#15803D] hover:bg-[#166534] text-[#FFFFFF]">
                   Add
                 </button>
               </div>
             </form>
             <div className="space-y-3">
               {goals.map((g) => (
-                <div key={g.id} className="p-3 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-2">
+                <div key={g.id} className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 space-y-2">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-semibold text-slate-900 dark:text-white">{g.title}</span>
-                    <button type="button" onClick={() => deleteGoal(g.id)} className="text-slate-400 hover:text-rose-500">
+                    <span className="font-semibold text-[#3B82F6]">{g.title}</span>
+                    <button type="button" onClick={() => deleteGoal(g.id)} className="text-[#FFFFFF] hover:text-[#EF4444]">
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
-                  <div className="text-[11px] text-slate-500 dark:text-zinc-400">
-                    {g.targetLabel} · Due {g.deadline} · {g.progressPct}%
+                  <div className="text-[11px] text-[#FFFFFF]">
+                    {g.targetLabel} · Due {g.deadline} · <span className="text-[#22C55E] font-semibold">{g.progressPct}%</span>
                   </div>
                   <input
                     type="range"
@@ -398,7 +401,7 @@ export function PlannerPage() {
                     max="100"
                     value={g.progressPct}
                     onChange={(e) => updateGoalProgress(g.id, Number(e.target.value))}
-                    className="w-full accent-emerald-400"
+                    className="w-full accent-[#22C55E]"
                   />
                 </div>
               ))}
@@ -406,9 +409,9 @@ export function PlannerPage() {
           </section>
 
           {/* Daily Expense Tracker */}
-          <section className="rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-6 space-y-4">
-            <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <Wallet className="w-5 h-5 text-emerald-500" aria-hidden="true" />
+          <section className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
+            <h2 className="font-serif text-xl font-bold text-[#3B82F6] flex items-center gap-2">
+              <Wallet className="w-5 h-5 text-[#22C55E]" aria-hidden="true" />
               <span>Expense Tracker</span>
             </h2>
             <form onSubmit={handleAddExpense} className="space-y-2">
@@ -417,7 +420,7 @@ export function PlannerPage() {
                 value={expTitle}
                 onChange={(e) => setExpTitle(e.target.value)}
                 placeholder="Item (e.g. Fuel, Groceries)"
-                className="w-full px-3 py-2 text-xs text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700"
+                className="w-full px-3 py-2 text-xs text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700 placeholder:text-[#FFFFFF]/65 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
               />
               <div className="grid grid-cols-3 gap-2">
                 <input
@@ -427,19 +430,19 @@ export function PlannerPage() {
                   value={expAmount}
                   onChange={(e) => setExpAmount(e.target.value)}
                   placeholder="Amount"
-                  className="px-2.5 py-2 text-xs font-mono text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700"
+                  className="px-2.5 py-2 text-xs font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700 placeholder:text-[#FFFFFF]/65 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
                 />
                 <select
                   value={expCurrency}
                   onChange={(e) => setExpCurrency(e.target.value)}
-                  className="px-2 py-2 text-xs text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700"
+                  className="px-2 py-2 text-xs text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
                 >
                   <option value="PKR">PKR</option>
                   <option value="USD">USD</option>
                   <option value="GBP">GBP</option>
                   <option value="AED">AED</option>
                 </select>
-                <button type="submit" className="px-3 py-2 text-xs font-semibold rounded-lg bg-emerald-400 text-zinc-950">
+                <button type="submit" className="px-3 py-2 text-xs font-semibold rounded-lg bg-[#15803D] hover:bg-[#166534] text-[#FFFFFF]">
                   Log
                 </button>
               </div>
@@ -448,19 +451,19 @@ export function PlannerPage() {
                   type="text"
                   value={expCategory}
                   onChange={(e) => setExpCategory(e.target.value)}
-                  className="px-2.5 py-1.5 text-xs text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700"
+                  className="px-2.5 py-1.5 text-xs text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
                 />
                 <input
                   type="date"
                   value={expDate}
                   onChange={(e) => setExpDate(e.target.value)}
-                  className="px-2.5 py-1.5 text-xs font-mono text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700"
+                  className="px-2.5 py-1.5 text-xs font-mono text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
                 />
               </div>
             </form>
 
             {Object.keys(totalExpenseByCurrency).length > 0 && (
-              <div className="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs font-mono tabular-nums text-emerald-700 dark:text-emerald-300">
+              <div className="p-3 rounded-lg bg-zinc-950 border border-[#22C55E]/40 text-xs font-mono tabular-nums text-[#22C55E]">
                 Totals:{' '}
                 {Object.entries(totalExpenseByCurrency)
                   .map(([cur, amt]) => `${cur} ${formatNumber(amt, 0)}`)
@@ -470,16 +473,16 @@ export function PlannerPage() {
 
             <div className="space-y-2 max-h-56 overflow-y-auto">
               {expenses.map((ex) => (
-                <div key={ex.id} className="p-2.5 rounded-lg bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 flex items-center justify-between text-xs">
+                <div key={ex.id} className="p-2.5 rounded-lg bg-zinc-950 border border-zinc-800 flex items-center justify-between text-xs">
                   <div>
-                    <div className="font-medium text-slate-900 dark:text-white">{ex.title}</div>
-                    <div className="text-[11px] text-slate-500 dark:text-zinc-400">{ex.category} · {ex.date}</div>
+                    <div className="font-medium text-[#FFFFFF]">{ex.title}</div>
+                    <div className="text-[11px] text-[#FFFFFF] opacity-85">{ex.category} · {ex.date}</div>
                   </div>
                   <div className="flex items-center gap-2 font-mono tabular-nums">
-                    <span className="font-semibold text-emerald-600 dark:text-emerald-400">
+                    <span className="font-semibold text-[#22C55E]">
                       {ex.currency} {formatNumber(ex.amount, 0)}
                     </span>
-                    <button type="button" onClick={() => deleteExpense(ex.id)} className="text-slate-400 hover:text-rose-500">
+                    <button type="button" onClick={() => deleteExpense(ex.id)} className="text-[#FFFFFF] hover:text-[#EF4444]">
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -489,9 +492,9 @@ export function PlannerPage() {
           </section>
 
           {/* Important Notes */}
-          <section className="rounded-2xl bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-6 space-y-4">
-            <h2 className="font-serif text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-              <StickyNote className="w-5 h-5 text-emerald-500" aria-hidden="true" />
+          <section className="rounded-2xl bg-zinc-900 border border-zinc-800 p-6 space-y-4">
+            <h2 className="font-serif text-xl font-bold text-[#3B82F6] flex items-center gap-2">
+              <StickyNote className="w-5 h-5 text-[#22C55E]" aria-hidden="true" />
               <span>Pinned Notes</span>
             </h2>
             <form onSubmit={handleAddNote} className="space-y-2">
@@ -500,16 +503,16 @@ export function PlannerPage() {
                 value={noteTitle}
                 onChange={(e) => setNoteTitle(e.target.value)}
                 placeholder="Note heading..."
-                className="w-full px-3 py-2 text-xs text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700"
+                className="w-full px-3 py-2 text-xs text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700 placeholder:text-[#FFFFFF]/65 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
               />
               <textarea
                 rows={2}
                 value={noteContent}
                 onChange={(e) => setNoteContent(e.target.value)}
                 placeholder="Quick note, study reminder, or checklist..."
-                className="w-full px-3 py-2 text-xs text-slate-900 dark:text-white bg-slate-50 dark:bg-zinc-950 rounded-lg border border-slate-300 dark:border-zinc-700"
+                className="w-full px-3 py-2 text-xs text-[#FFFFFF] bg-zinc-950 rounded-lg border border-zinc-700 placeholder:text-[#FFFFFF]/65 focus:outline-none focus:ring-2 focus:ring-[#22C55E]"
               />
-              <button type="submit" className="w-full py-2 text-xs font-semibold rounded-lg bg-emerald-400 text-zinc-950">
+              <button type="submit" className="w-full py-2 text-xs font-semibold rounded-lg bg-[#15803D] hover:bg-[#166534] text-[#FFFFFF]">
                 Save Note
               </button>
             </form>
@@ -518,24 +521,24 @@ export function PlannerPage() {
               {[...notes]
                 .sort((a, b) => Number(b.pinned) - Number(a.pinned))
                 .map((n) => (
-                  <div key={n.id} className="p-3 rounded-xl bg-slate-50 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 space-y-1 text-xs">
+                  <div key={n.id} className="p-3 rounded-xl bg-zinc-950 border border-zinc-800 space-y-1 text-xs">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-semibold text-slate-900 dark:text-white">{n.title}</span>
+                      <span className="font-semibold text-[#3B82F6]">{n.title}</span>
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => toggleNotePin(n.id)}
                           aria-label="Pin note"
-                          className={n.pinned ? 'text-emerald-500' : 'text-slate-400 hover:text-emerald-500'}
+                          className={n.pinned ? 'text-[#22C55E]' : 'text-[#FFFFFF] hover:text-[#22C55E]'}
                         >
                           <Pin className="w-3.5 h-3.5" />
                         </button>
-                        <button type="button" onClick={() => deleteNote(n.id)} className="text-slate-400 hover:text-rose-500">
+                        <button type="button" onClick={() => deleteNote(n.id)} className="text-[#FFFFFF] hover:text-[#EF4444]">
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
                       </div>
                     </div>
-                    <p className="text-slate-600 dark:text-zinc-300 whitespace-pre-wrap">{n.content}</p>
+                    <p className="text-[#FFFFFF] whitespace-pre-wrap">{n.content}</p>
                   </div>
                 ))}
             </div>
